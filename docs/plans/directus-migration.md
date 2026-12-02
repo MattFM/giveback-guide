@@ -11,7 +11,7 @@
 
 **Current state.** Phase 1 is live on `giveback.guide`: all 71 posts are served from Directus, and the build deploys through the existing GitHub Action. The read-only build token is in GitHub secrets. SvelteCMS and the preview route are removed. MDX posts remain in the repo for the two-week rollback window.
 
-**Next action.** Run the trial and rebuild with `workflow_dispatch` when a batch of edits is ready. Then add the minimal "Publish site" button (Phase 2), and after two weeks decide whether to delete the MDX files and the `directus-pilot` branch.
+**Next action.** Use the **Publish site** button on Globals to rebuild when a batch of edits is ready. Run the two-week trial, then decide whether to delete the MDX files and the `directus-pilot` branch.
 
 **Do not start without approval:**
 
@@ -249,7 +249,7 @@ No-go if the build is fragile, the HTML conversion loses structure, or the writi
 - Add `DIRECTUS_URL` and `DIRECTUS_TOKEN` secrets.
 - Rebuilds use `workflow_dispatch` during the trial. No Flows yet.
 - Keep MDX posts for the two-week rollback window.
-- Add the manual "Publish site" button (Phase 2, minimal) immediately after the first deploy.
+- **Publish button (done).** A manual Flow `Publish site` on `globals`, hidden from the normal flow buttons (`location: none`), triggered from a Button Links field on the Globals item. It POSTs a `repository_dispatch` (`directus-publish`) to GitHub, with a confirmation dialog. The request operation currently uses the maintainer's `gh` OAuth token (repo scope); replace it with a dedicated fine-grained PAT when convenient by re-running `scripts/directus/publish-flow.mjs` with `GITHUB_TOKEN`.
 
 ### 4.7 Verification
 
@@ -402,3 +402,4 @@ PocketBase is untouched throughout.
 | 1 Dec 2026 | 0 | Projects schema completed for the pilot: `summary` and `booking_url` removed; name, URL, maps, Instagram, Get Involved, three dates and a `project_types` taxonomy added. All 20 projects imported from Notion with bodies and SEO. Instagram and Get Involved have genuine source gaps. | Agent |
 | 2 Dec 2026 | 1 | Blog migrated: all 71 posts imported from MDX with bodies, SEO, tags, authors and pinned listings. The site reads the blog from Directus through a custom loader; the build is green (1,302 pages). SvelteCMS and the preview route removed. Awaiting a read-only build token in CI, then the first production deploy. | Agent |
 | 2 Dec 2026 | 1 | Deployed live. CI reads Directus through the Pikapods origin because Cloudflare challenges GitHub Actions on the custom domain. Live checks: 71 posts, RSS 71 items, pinned listings, responsive images, YouTube facade, buttons; `/cms/` and `/directus-preview/` return 404. Two-week trial started. | Agent |
+| 2 Dec 2026 | 1 | Publish site button added on Globals (Button Links + manual Flow). It dispatches `repository_dispatch` and the dispatched deploy succeeded. Uses the `gh` OAuth token for now; rotate to a dedicated PAT. | Agent |
