@@ -222,6 +222,13 @@ No-go if the build is fragile, the HTML conversion loses structure, or the writi
   - Map to the existing blog data shape plus `html`.
   - Snapshot to `.cache/directus/blog.json`; fall back when the API is unavailable.
   - **Junction reads matter.** The build policy must have read access to `blog_posts_tags`, `blog_posts_authors`, `blog_posts_related_projects` and the other junctions; without it Directus silently omits the relations. The loader now fails loudly if no published post has tags or authors.
+
+### 4.2.1 Editor settings and dates
+
+- **Body:** `noContainerParagraphs` and `keepLegacyAttributes` accept the imported Markdown (tight lists, table cells, iframe attributes), so the WYSIWYG no longer locks read-only.
+- **`updated_at`:** uses the `date-updated` special, so it changes on every save.
+- **`published_at`:** set on first publication by the `Set first published date` flow — event hook on `items.create`/`items.update` → Run Script (current time) → Update Items (published posts with a null date). Tested for create-as-published and draft → publish.
+- **Destinations:** interim JSON place data; a field note explains it is replaced by Locations.
 - `src/content.config.ts`: replace the `glob` loader with `directusLoader`; add `html`.
 - Projects and stays stay on `notionLoader`.
 
@@ -406,3 +413,4 @@ PocketBase is untouched throughout.
 | 2 Dec 2026 | 1 | Publish site button added on Globals (Button Links + manual Flow). It dispatches `repository_dispatch` and the dispatched deploy succeeded. Uses the `gh` OAuth token for now; rotate to a dedicated PAT. | Agent |
 | 2 Dec 2026 | 1 | Fixed the empty categories and authors: the build token lacked read on the M2M junction collections, so Directus stripped them silently. Granted junction reads to the build and MCP policies and added a loader guard. | Agent |
 | 2 Dec 2026 | 1 | SEO polish: `no_follow` now reaches the robots meta (verified), the Article schema uses the SEO description, tag slugs strip punctuation (`News & Updates` → `/blog/news-updates/`), and tag pages emit an ItemList. | Agent |
+| 2 Dec 2026 | 1 | Content settings: the WYSIWYG accepts tight lists and legacy iframe attributes; `updated_at` auto-updates; `published_at` is stamped on first publication by a Flow (tested on create and draft → publish); Destinations note added. | Agent |
