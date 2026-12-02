@@ -47,6 +47,7 @@ const blog = defineCollection({
         title: z.string().nullable().optional(),
         meta_description: z.string().nullable().optional(),
         no_index: z.boolean().nullable().optional(),
+        no_follow: z.boolean().nullable().optional(),
       })
       .passthrough()
       .nullable()

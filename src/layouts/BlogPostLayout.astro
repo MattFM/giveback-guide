@@ -34,6 +34,12 @@ const {
 
 const seoTitle = seo?.title?.trim() || buildTitle(title, { alwaysBrand: true });
 const seoDescription = seo?.meta_description?.trim() || description;
+const robotsDirective =
+    seo?.no_index === true || seo?.no_follow === true
+        ? `${seo?.no_index === true ? "noindex" : "index"}, ${
+              seo?.no_follow === true ? "nofollow" : "follow"
+          }`
+        : undefined;
 
 // Each post gets a route into the directory and a route into the archive.
 // Both blocks are derived, not hand-maintained, so new posts inherit them.
@@ -105,7 +111,7 @@ const schema = articleSchema({
     site,
     url: new URL(Astro.url.pathname, site).href,
     headline: title,
-    description,
+    description: seoDescription,
     image: coverImage,
     published,
     updated: lastUpdated,
@@ -117,7 +123,7 @@ const schema = articleSchema({
     title={seoTitle}
     description={seoDescription}
     image={coverImage}
-    noindex={seo?.no_index === true || undefined}
+    robots={robotsDirective}
     ogType="article"
     published={published}
     modified={lastUpdated}

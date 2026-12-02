@@ -8,6 +8,7 @@ import Pagination from "../../../components/ui/Pagination.astro";
 import PageHeader from "../../../components/layout/PageHeader.astro";
 import { isValidBlogTag, getTagSlug, getTagDescription } from "../../../lib/blog-tags";
 import { buildTitle } from "../../../utils/seo";
+import { itemListSchema } from "../../../utils/schema";
 
 export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
   // Fetch all blog posts from MDX collection
@@ -53,28 +54,34 @@ const { tag } = Astro.params; // Get the current tag from the URL
 const { page } = Astro.props; // Get the paginated data
 const tagName = Astro.props.tag; // Original tag name from props
 
-// Convert the tag slug back to a readable format
-const readableTag = tag
-  .split("-")
-  .map((word: string) => word.charAt(0).toUpperCase() + word.slice(1))
-  .join(" ");
-
 const tagDescription = getTagDescription(tagName);
 
-// The description already falls back to a written sentence, so only the title
-// needs building. The tag name alone is enough: it is also the H1.
-const title = buildTitle(readableTag, {
+// The tag name is also the H1 and the schema name; the slug is only the URL.
+const title = buildTitle(tagName, {
   page: page.currentPage,
   total: page.lastPage,
 });
+
+const site = Astro.site ?? new URL("https://giveback.guide");
+const schema = itemListSchema({
+  site,
+  url: new URL(Astro.url.pathname, site).href,
+  name: tagName,
+  items: page.data.map((post) => ({
+    name: post.data.title,
+    url: `/blog/${post.data.slug}/`,
+  })),
+  start: page.start,
+  total: page.total,
+});
 ---
 
-<MainLayout title={title} description={tagDescription || `All of our blog posts that have the ${readableTag} tag.`}>
+<MainLayout title={title} description={tagDescription || `All of our blog posts that have the ${tagName} tag.`} schema={schema}>
   <section class="bg-white dark:bg-gray-900">
     <div class="py-8 px-4 mx-auto max-w-screen-xl sm:py-16 lg:px-6">
       <PageHeader
-        title={readableTag}
-        subtitle={tagDescription || `All of our blog posts that have the <span class="italic">${readableTag}</span> tag.`}
+        title={tagName}
+        subtitle={tagDescription || `All of our blog posts that have the <span class="italic">${tagName}</span> tag.`}
       />
       <div class="flex flex-col items-start justify-between p-2 space-y-3 flex-row space-y-0 mb-4">
         <div ><span class="text-sm font-normal text-gray-500 dark:text-gray-400"

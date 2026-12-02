@@ -36,7 +36,12 @@ export function getValidTags(tags: string[]): BlogTag[] {
 
 /** Create a URL slug from a tag name */
 export function getTagSlug(tag: string): string {
-  return tag.toLowerCase().replace(/\s+/g, "-");
+  return tag
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }
 
 /** Get the full entry for a tag name */
