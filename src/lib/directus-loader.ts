@@ -79,7 +79,16 @@ export function directusBlogLoader(): Loader {
       } catch (error) {
         const message =
           error instanceof Error ? error.message : String(error);
-        logger.error(`Directus blog fetch failed: ${message}`);
+        const details = error as {
+          status?: number;
+          errors?: unknown;
+          response?: { status?: number };
+        };
+        logger.error(
+          `Directus blog fetch failed: ${message || "(empty)"} status=${
+            details.status ?? details.response?.status ?? "?"
+          } errors=${JSON.stringify(details.errors ?? null)}`,
+        );
 
         const snapshot = await readSnapshot();
         if (!snapshot) throw error;
