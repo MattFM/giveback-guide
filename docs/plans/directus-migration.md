@@ -271,7 +271,7 @@ No-go if the build is fragile, the HTML conversion loses structure, or the writi
 
 **Exit criteria:** all 71 posts render from Directus, the build is green, no URL or SEO regressions, and MDX remains available as the rollback path.
 
-**Deferred:** the button rich-text extension for authoring new buttons. The six imported buttons are exact; new ones use the native Custom Format until the extension is built.
+**Deferred:** the button rich-text extension is **built** at `directus-extensions/gb-button`; it awaits SFTP upload and enabling on the body field. The six imported buttons remain plain anchors.
 
 ---
 
@@ -416,3 +416,4 @@ PocketBase is untouched throughout.
 | 2 Dec 2026 | 1 | SEO polish: `no_follow` now reaches the robots meta (verified), the Article schema uses the SEO description, tag slugs strip punctuation (`News & Updates` → `/blog/news-updates/`), and tag pages emit an ItemList. | Agent |
 | 2 Dec 2026 | 1 | Content settings: the WYSIWYG accepts tight lists and legacy iframe attributes; `updated_at` auto-updates; `published_at` is stamped on first publication by a Flow (tested on create and draft → publish); Destinations note added. | Agent |
 | 2 Dec 2026 | 1 | Added `created_at` (auto-fill on create) and backfilled the 71 posts from their published dates. Restored the original `updated_at` values after the backfill touched them. | Agent |
+| 2 Dec 2026 | 1 | Built the GB Button rich-text extension: a toolbar action prompts for URL and label and stores a Bearnie-styled anchor. Packaged for SFTP; awaiting upload and field enablement. | Agent |
