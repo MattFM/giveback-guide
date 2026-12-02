@@ -417,3 +417,4 @@ PocketBase is untouched throughout.
 | 2 Dec 2026 | 1 | Content settings: the WYSIWYG accepts tight lists and legacy iframe attributes; `updated_at` auto-updates; `published_at` is stamped on first publication by a Flow (tested on create and draft → publish); Destinations note added. | Agent |
 | 2 Dec 2026 | 1 | Added `created_at` (auto-fill on create) and backfilled the 71 posts from their published dates. Restored the original `updated_at` values after the backfill touched them. | Agent |
 | 2 Dec 2026 | 1 | Built the GB Button rich-text extension: a toolbar action prompts for URL and label and stores a Bearnie-styled anchor. Packaged for SFTP; awaiting upload and field enablement. | Agent |
+| 2 Dec 2026 | 1 | Updated `AGENTS.md` and `README.md` for the Directus content layer, publishing flow, environment variables and extension; refreshed the plans index and a stale code comment. | Agent |

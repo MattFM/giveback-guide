@@ -11,7 +11,7 @@ import { buildTitle } from "../../../utils/seo";
 import { itemListSchema } from "../../../utils/schema";
 
 export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
-  // Fetch all blog posts from MDX collection
+  // Fetch all blog posts from the Directus-backed collection
   const posts = await getCollection("blog");
 
   // Extract unique valid tags from all posts

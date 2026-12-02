@@ -5,7 +5,7 @@ should be able to open a single file and know what to do next.
 
 | Plan | State | Last updated |
 |---|---|---|
-| [Technical SEO](./technical-seo-plan.md) | Verified, ready to start at Phase 0 | 11 Nov 2026 |
+| [Technical SEO](./technical-seo-plan.md) | Phases 0–5 complete; Phase 7 queued | 2 Dec 2026 |
 | [Notion reorganisation](./notion-reorganisation.md) | Ready to run, ~60–75 minutes | 11 Nov 2026 |
 | [Roadmap and backlog](./roadmap.md) | Living document | 9 Nov 2026 |
 | [Directus migration](./directus-migration.md) | Phase 1 live, two-week trial | 2 Dec 2026 |
