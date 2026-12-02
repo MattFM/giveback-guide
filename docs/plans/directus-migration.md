@@ -227,6 +227,7 @@ No-go if the build is fragile, the HTML conversion loses structure, or the writi
 
 - **Body:** `noContainerParagraphs` and `keepLegacyAttributes` accept the imported Markdown (tight lists, table cells, iframe attributes), so the WYSIWYG no longer locks read-only.
 - **`updated_at`:** uses the `date-updated` special, so it changes on every save.
+- **`created_at`:** uses `date-created`, read-only, backfilled from each post's published date. (The backfill touched `updated_at`; the original values were restored from the import cache.)
 - **`published_at`:** set on first publication by the `Set first published date` flow — event hook on `items.create`/`items.update` → Run Script (current time) → Update Items (published posts with a null date). Tested for create-as-published and draft → publish.
 - **Destinations:** interim JSON place data; a field note explains it is replaced by Locations.
 - `src/content.config.ts`: replace the `glob` loader with `directusLoader`; add `html`.
@@ -414,3 +415,4 @@ PocketBase is untouched throughout.
 | 2 Dec 2026 | 1 | Fixed the empty categories and authors: the build token lacked read on the M2M junction collections, so Directus stripped them silently. Granted junction reads to the build and MCP policies and added a loader guard. | Agent |
 | 2 Dec 2026 | 1 | SEO polish: `no_follow` now reaches the robots meta (verified), the Article schema uses the SEO description, tag slugs strip punctuation (`News & Updates` → `/blog/news-updates/`), and tag pages emit an ItemList. | Agent |
 | 2 Dec 2026 | 1 | Content settings: the WYSIWYG accepts tight lists and legacy iframe attributes; `updated_at` auto-updates; `published_at` is stamped on first publication by a Flow (tested on create and draft → publish); Destinations note added. | Agent |
+| 2 Dec 2026 | 1 | Added `created_at` (auto-fill on create) and backfilled the 71 posts from their published dates. Restored the original `updated_at` values after the backfill touched them. | Agent |

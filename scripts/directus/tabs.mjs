@@ -18,6 +18,7 @@ const LAYOUTS = {
       "slug",
       "description",
       "body",
+      "created_at",
       "published_at",
       "updated_at",
       "cover_image",
