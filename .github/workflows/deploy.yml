@@ -42,6 +42,8 @@ jobs:
           echo "PROJECTS_NOTION_DATABASE_ID exists: ${{ secrets.PROJECTS_NOTION_DATABASE_ID != '' }}"
           echo "BLOG_NOTION_DATABASE_ID exists: ${{ secrets.BLOG_NOTION_DATABASE_ID != '' }}"
           echo "STAYS_NOTION_DATABASE_ID exists: ${{ secrets.STAYS_NOTION_DATABASE_ID != '' }}"
+          echo "DIRECTUS_URL exists: ${{ secrets.DIRECTUS_URL != '' }}"
+          echo "DIRECTUS_TOKEN exists: ${{ secrets.DIRECTUS_TOKEN != '' }}"
 
       - name: Restore Astro content store and incremental build cache
         id: cache-content
@@ -51,7 +53,8 @@ jobs:
             .astro/data-store.json
             node_modules/.astro/
             .cache/notion-render/
-          key: astro-content-db-${{ hashFiles('src/content.config.ts', 'src/lib/notion-loader.ts', 'astro.config.mjs', 'package.json') }}
+            .cache/directus/
+          key: astro-content-db-${{ hashFiles('src/content.config.ts', 'src/lib/notion-loader.ts', 'src/lib/directus-loader.ts', 'astro.config.mjs', 'package.json') }}
           restore-keys: |
             astro-content-db-
 
@@ -69,6 +72,8 @@ jobs:
           PROJECTS_NOTION_DATABASE_ID: ${{ secrets.PROJECTS_NOTION_DATABASE_ID }}
           BLOG_NOTION_DATABASE_ID: ${{ secrets.BLOG_NOTION_DATABASE_ID }}
           STAYS_NOTION_DATABASE_ID: ${{ secrets.STAYS_NOTION_DATABASE_ID }}
+          DIRECTUS_URL: ${{ secrets.DIRECTUS_URL }}
+          DIRECTUS_TOKEN: ${{ secrets.DIRECTUS_TOKEN }}
           PUBLIC_POCKETBASE_URL: ${{ vars.PUBLIC_POCKETBASE_URL }}
           PUBLIC_WORKER_URL: ${{ vars.PUBLIC_WORKER_URL }}
         run: pnpm run build
