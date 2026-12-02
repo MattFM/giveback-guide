@@ -1,0 +1,135 @@
+/**
+ * Astro content loader for the Directus blog.
+ *
+ * Fetches published posts with their relations, writes a snapshot to
+ * .cache/directus/, and falls back to it when the API is unavailable.
+ * The site keeps using getCollection("blog").
+ */
+
+import type { Loader } from "astro/loaders";
+import { readItems } from "@directus/sdk";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { directus, type DirectusBlogPost } from "./directus";
+
+const cacheFile = path.join(process.cwd(), ".cache", "directus", "blog.json");
+
+const FIELDS = [
+  "*",
+  { tags: [{ blog_tags_id: ["name"] }] },
+  { authors: [{ authors_id: ["name"] }] },
+  {
+    related_projects: [
+      {
+        projects_id: [
+          "id",
+          "name",
+          "title",
+          "slug",
+          "image",
+          "country",
+          "locale",
+        ],
+      },
+    ],
+  },
+  {
+    related_stays: [
+      {
+        stays_id: ["id", "title", "slug", "image", "country", "locale"],
+      },
+    ],
+  },
+];
+
+async function fetchPosts(): Promise<DirectusBlogPost[]> {
+  const posts = await directus.request(
+    readItems("blog_posts", {
+      filter: { status: { _eq: "published" } },
+      sort: ["-published_at"],
+      fields: FIELDS,
+    }),
+  );
+
+  return posts as unknown as DirectusBlogPost[];
+}
+
+async function readSnapshot(): Promise<DirectusBlogPost[] | null> {
+  try {
+    return JSON.parse(await readFile(cacheFile, "utf8")) as DirectusBlogPost[];
+  } catch {
+    return null;
+  }
+}
+
+async function writeSnapshot(posts: DirectusBlogPost[]): Promise<void> {
+  await mkdir(path.dirname(cacheFile), { recursive: true });
+  await writeFile(cacheFile, JSON.stringify(posts));
+}
+
+export function directusBlogLoader(): Loader {
+  return {
+    name: "directus-blog",
+    async load({ store, logger, parseData, generateDigest }) {
+      let posts: DirectusBlogPost[];
+
+      try {
+        posts = await fetchPosts();
+        await writeSnapshot(posts);
+      } catch (error) {
+        const snapshot = await readSnapshot();
+        if (!snapshot) throw error;
+        logger.warn(
+          "Directus API unavailable; using the cached blog snapshot.",
+        );
+        posts = snapshot;
+      }
+
+      store.clear();
+
+      for (const post of posts) {
+        const publishedAt = post.published_at ?? post.updated_at ?? null;
+
+        const data = {
+          title: post.title,
+          description: post.description ?? "",
+          slug: post.slug,
+          published: new Date(publishedAt ?? Date.now()),
+          lastUpdated: new Date(
+            post.updated_at ?? publishedAt ?? Date.now(),
+          ),
+          tags: (post.tags ?? [])
+            .map((relation) => relation.blog_tags_id?.name)
+            .filter((name): name is string => Boolean(name)),
+          authors: (post.authors ?? [])
+            .map((relation) => relation.authors_id?.name)
+            .filter((name): name is string => Boolean(name)),
+          coverImage: post.cover_image ?? undefined,
+          destinations: post.destinations ?? [],
+          html: post.body ?? "",
+          seo: post.seo ?? null,
+          relatedProjects: (post.related_projects ?? [])
+            .map((relation) => relation.projects_id)
+            .filter(
+              (
+                project,
+              ): project is NonNullable<typeof project> => Boolean(project),
+            ),
+          relatedStays: (post.related_stays ?? [])
+            .map((relation) => relation.stays_id)
+            .filter(
+              (stay): stay is NonNullable<typeof stay> => Boolean(stay),
+            ),
+        };
+
+        const parsed = await parseData({ id: post.slug, data });
+
+        store.set({
+          id: post.slug,
+          data: parsed,
+          digest: generateDigest(parsed),
+        });
+      }
+    },
+  };
+}

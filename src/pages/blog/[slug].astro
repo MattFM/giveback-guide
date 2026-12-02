@@ -1,7 +1,7 @@
 ---
-import { type CollectionEntry, getCollection, render } from 'astro:content';
+import { type CollectionEntry, getCollection } from 'astro:content';
 import BlogPostLayout from '../../layouts/BlogPostLayout.astro';
-import { components } from '../../mdx-components.ts';
+import { transformBodyHtml } from '../../lib/directus-html';
 
 export async function getStaticPaths() {
 	const blogPosts = await getCollection('blog');
@@ -15,9 +15,9 @@ export async function getStaticPaths() {
 type Props = CollectionEntry<'blog'>;
 
 const post = Astro.props;
-const { Content } = await render(post);
+const html = transformBodyHtml(post.data.html);
 ---
 
 <BlogPostLayout {...post.data}>
-	<Content components={components} />
+	<div set:html={html} />
 </BlogPostLayout>

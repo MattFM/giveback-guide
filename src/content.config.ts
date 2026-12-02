@@ -1,7 +1,7 @@
 import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
-import { glob } from "astro/loaders";
 import { notionLoader } from "./lib/notion-loader";
+import { directusBlogLoader } from "./lib/directus-loader";
 
 // Safely access environment variables with fallbacks for type generation
 function getEnvVar(name: string): string {
@@ -12,9 +12,9 @@ function getEnvVar(name: string): string {
   }
 }
 
-// MDX Blog Collection (content managed in codebase)
+// Directus Blog Collection (content managed in Directus)
 const blog = defineCollection({
-  loader: glob({ pattern: "**/*.mdx", base: "./src/content/blog" }),
+  loader: directusBlogLoader(),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -36,6 +36,44 @@ const blog = defineCollection({
           country: z.string(),
           region: z.string().optional(),
           city: z.string().optional(),
+        }),
+      )
+      .default([]),
+    /** Rendered HTML body from the Directus WYSIWYG. */
+    html: z.string(),
+    /** Directus SEO plugin payload. */
+    seo: z
+      .object({
+        title: z.string().nullable().optional(),
+        meta_description: z.string().nullable().optional(),
+        no_index: z.boolean().nullable().optional(),
+      })
+      .passthrough()
+      .nullable()
+      .default(null),
+    /** Pinned listings from the old inline ListingEmbed components. */
+    relatedProjects: z
+      .array(
+        z.object({
+          id: z.number(),
+          name: z.string().nullable().optional(),
+          title: z.string(),
+          slug: z.string(),
+          image: z.string().nullable(),
+          country: z.string().nullable(),
+          locale: z.string().nullable(),
+        }),
+      )
+      .default([]),
+    relatedStays: z
+      .array(
+        z.object({
+          id: z.number(),
+          title: z.string(),
+          slug: z.string(),
+          image: z.string().nullable(),
+          country: z.string().nullable(),
+          locale: z.string().nullable(),
         }),
       )
       .default([]),

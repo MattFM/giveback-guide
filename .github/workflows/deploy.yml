@@ -6,7 +6,7 @@ on:
       - main
   workflow_dispatch:
   repository_dispatch:
-    types: [sveltia-cms-publish]
+    types: [directus-publish]
 
 jobs:
   deploy:

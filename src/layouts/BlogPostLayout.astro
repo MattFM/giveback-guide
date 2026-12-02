@@ -13,6 +13,7 @@ import { getValidTags, getTagSlug } from "../lib/blog-tags";
 import { buildTitle } from "../utils/seo";
 import { articleSchema } from "../utils/schema";
 import { findRelatedListings, findRelatedPosts } from "../utils/related";
+import "lite-youtube-embed/src/lite-yt-embed.css";
 
 type Props = CollectionEntry<"blog">["data"];
 
@@ -26,7 +27,13 @@ const {
     authors,
     slug,
     destinations = [],
+    seo = null,
+    relatedProjects = [],
+    relatedStays = [],
 } = Astro.props;
+
+const seoTitle = seo?.title?.trim() || buildTitle(title, { alwaysBrand: true });
+const seoDescription = seo?.meta_description?.trim() || description;
 
 // Each post gets a route into the directory and a route into the archive.
 // Both blocks are derived, not hand-maintained, so new posts inherit them.
@@ -35,12 +42,40 @@ const [relatedListings, relatedPosts] = await Promise.all([
     findRelatedPosts(slug, destinations, tags),
 ]);
 
+const pinnedListings = [
+    ...relatedProjects.map((project) => ({
+        kind: "project" as const,
+        title: project.name ?? project.title,
+        slug: project.slug,
+        href: `/projects/${project.slug}/`,
+        image: project.image ?? "/giveback-guide-placeholder.jpg",
+        place: [project.locale, project.country].filter(Boolean).join(", "),
+    })),
+    ...relatedStays.map((stay) => ({
+        kind: "stay" as const,
+        title: stay.title,
+        slug: stay.slug,
+        href: `/stays/${stay.slug}/`,
+        image: stay.image ?? "/giveback-guide-placeholder.jpg",
+        place: [stay.locale, stay.country].filter(Boolean).join(", "),
+    })),
+];
+
+const mergedListings = [
+    ...pinnedListings,
+    ...relatedListings.listings.filter(
+        (listing) => !pinnedListings.some((pinned) => pinned.slug === listing.slug),
+    ),
+].slice(0, 3);
+
 const relatedPlace =
     relatedListings.hub?.label || destinations[0]?.country || "";
 const relatedHeading =
     destinations.length > 1
         ? "Places to give back on this trip"
-        : `Places to give back in ${relatedPlace}`;
+        : relatedPlace
+          ? `Places to give back in ${relatedPlace}`
+          : "Places to give back";
 const hubLabel = relatedListings.hub
     ? relatedListings.hub.href.startsWith("/stays/")
         ? "See all stays in"
@@ -79,9 +114,10 @@ const schema = articleSchema({
 ---
 
 <MainLayout
-    title={buildTitle(title, { alwaysBrand: true })}
-    description={description}
+    title={seoTitle}
+    description={seoDescription}
     image={coverImage}
+    noindex={seo?.no_index === true || undefined}
     ogType="article"
     published={published}
     modified={lastUpdated}
@@ -225,7 +261,7 @@ const schema = articleSchema({
                 <AboutCallout />
             </div>
 
-            {relatedListings.listings.length > 0 && (
+            {mergedListings.length > 0 && (
                 <section
                     class="mt-12 border-t border-gray-200 pt-8 dark:border-gray-700"
                     aria-labelledby="related-listings-heading"
@@ -240,7 +276,7 @@ const schema = articleSchema({
                         Directory listings connected to this guide.
                     </p>
                     <ul class="space-y-6">
-                        {relatedListings.listings.map((listing) => (
+                        {mergedListings.map((listing) => (
                             <li>
                                 <CompactListingCard
                                     href={listing.href}
@@ -324,4 +360,8 @@ const schema = articleSchema({
             insertAboutCallout();
         }
     })();
+</script>
+
+<script>
+    import "lite-youtube-embed";
 </script>

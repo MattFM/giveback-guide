@@ -1,13 +1,22 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "bearnie": {
-      "type": "local",
-      "command": ["npx", "@bearnie/mcp"],
-      "enabled": true,
-      "environment": {
-        "BEARNIE_REGISTRY_URL": "https://bearnie.dev/registry"
+    "servers": {
+      "bearnie": {
+        "type": "local",
+        "command": ["npx", "@bearnie/mcp"],
+        "environment": {
+          "BEARNIE_REGISTRY_URL": "https://bearnie.dev/registry"
+        }
+      },
+      "directus": {
+        "type": "remote",
+        "url": "https://db.giveback.guide/mcp?tool_mode=registry",
+        "oauth": false,
+        "headers": {
+          "Authorization": "Bearer {file:/Users/matthewmorelli/.config/opencode/directus-mcp-token}"
+        }
       }
-    },
+    }
   }
 }

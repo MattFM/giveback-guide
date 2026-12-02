@@ -8,6 +8,7 @@ should be able to open a single file and know what to do next.
 | [Technical SEO](./technical-seo-plan.md) | Verified, ready to start at Phase 0 | 11 Nov 2026 |
 | [Notion reorganisation](./notion-reorganisation.md) | Ready to run, ~60–75 minutes | 11 Nov 2026 |
 | [Roadmap and backlog](./roadmap.md) | Living document | 9 Nov 2026 |
+| [Directus migration](./directus-migration.md) | Phase 1 complete locally, awaiting deploy | 2 Dec 2026 |
 
 ## Convention
 
