@@ -100,6 +100,17 @@ export function directusBlogLoader(): Loader {
 
       store.clear();
 
+      const hasAnyTags = posts.some((post) => (post.tags ?? []).length > 0);
+      const hasAnyAuthors = posts.some(
+        (post) => (post.authors ?? []).length > 0,
+      );
+
+      if (posts.length > 0 && !hasAnyTags && !hasAnyAuthors) {
+        throw new Error(
+          "Directus returned no tags or authors for any post. Check the build token's read access to the blog_posts_tags and blog_posts_authors junction collections.",
+        );
+      }
+
       for (const post of posts) {
         const publishedAt = post.published_at ?? post.updated_at ?? null;
 

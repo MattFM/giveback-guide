@@ -9,7 +9,18 @@ import path from "node:path";
 import { api } from "./client.mjs";
 
 const POLICY_NAME = "Build read-only";
+const MCP_POLICY_NAME = "MCP Policy";
 const USER_EMAIL = "build@giveback.guide";
+
+const JUNCTIONS = [
+  "blog_posts_tags",
+  "blog_posts_authors",
+  "blog_posts_related_projects",
+  "blog_posts_related_stays",
+  "projects_types",
+  "projects_impact_areas",
+  "stays_impact_areas",
+];
 
 const COLLECTIONS = [
   "blog_posts",
@@ -22,6 +33,8 @@ const COLLECTIONS = [
   "globals",
   "redirects",
   "directus_collections",
+  // Relations are silently omitted without read access to their junctions.
+  ...JUNCTIONS,
 ];
 
 async function ensurePolicy() {
@@ -45,7 +58,7 @@ async function ensurePolicy() {
   return created.data.id;
 }
 
-async function ensurePermissions(policyId) {
+async function ensurePermissions(policyId, collections) {
   const current = await api(
     `/permissions?limit=-1&filter=${encodeURIComponent(
       JSON.stringify({ policy: { _eq: policyId } }),
@@ -55,7 +68,7 @@ async function ensurePermissions(policyId) {
     (current.data ?? []).map((row) => `${row.collection}:${row.action}`),
   );
 
-  for (const collection of COLLECTIONS) {
+  for (const collection of collections) {
     if (have.has(`${collection}:read`)) continue;
     await api("/permissions", {
       method: "POST",
@@ -107,8 +120,18 @@ async function ensureUser(policyId) {
 
 console.log("Build user");
 const policyId = await ensurePolicy();
-await ensurePermissions(policyId);
+await ensurePermissions(policyId, COLLECTIONS);
 const token = await ensureUser(policyId);
+
+console.log("MCP policy junctions");
+const mcp = await api(
+  `/policies?limit=1&filter=${encodeURIComponent(
+    JSON.stringify({ name: { _eq: MCP_POLICY_NAME } }),
+  )}`,
+);
+if (mcp.data?.[0]) {
+  await ensurePermissions(mcp.data[0].id, JUNCTIONS);
+}
 
 await mkdir(path.join(process.cwd(), ".cache", "directus"), { recursive: true });
 await writeFile(

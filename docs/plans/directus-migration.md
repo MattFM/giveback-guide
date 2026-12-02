@@ -221,6 +221,7 @@ No-go if the build is fragile, the HTML conversion loses structure, or the writi
   - Deep query: tags, authors, related projects/stays.
   - Map to the existing blog data shape plus `html`.
   - Snapshot to `.cache/directus/blog.json`; fall back when the API is unavailable.
+  - **Junction reads matter.** The build policy must have read access to `blog_posts_tags`, `blog_posts_authors`, `blog_posts_related_projects` and the other junctions; without it Directus silently omits the relations. The loader now fails loudly if no published post has tags or authors.
 - `src/content.config.ts`: replace the `glob` loader with `directusLoader`; add `html`.
 - Projects and stays stay on `notionLoader`.
 
@@ -403,3 +404,4 @@ PocketBase is untouched throughout.
 | 2 Dec 2026 | 1 | Blog migrated: all 71 posts imported from MDX with bodies, SEO, tags, authors and pinned listings. The site reads the blog from Directus through a custom loader; the build is green (1,302 pages). SvelteCMS and the preview route removed. Awaiting a read-only build token in CI, then the first production deploy. | Agent |
 | 2 Dec 2026 | 1 | Deployed live. CI reads Directus through the Pikapods origin because Cloudflare challenges GitHub Actions on the custom domain. Live checks: 71 posts, RSS 71 items, pinned listings, responsive images, YouTube facade, buttons; `/cms/` and `/directus-preview/` return 404. Two-week trial started. | Agent |
 | 2 Dec 2026 | 1 | Publish site button added on Globals (Button Links + manual Flow). It dispatches `repository_dispatch` and the dispatched deploy succeeded. Uses the `gh` OAuth token for now; rotate to a dedicated PAT. | Agent |
+| 2 Dec 2026 | 1 | Fixed the empty categories and authors: the build token lacked read on the M2M junction collections, so Directus stripped them silently. Granted junction reads to the build and MCP policies and added a loader guard. | Agent |
