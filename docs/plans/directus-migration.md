@@ -1,6 +1,6 @@
 # Directus Migration Plan — Give Back Guide
 
-**Status:** Phase 1 migration complete locally — awaiting CI secrets and deploy
+**Status:** Phase 1 live — blog served from Directus, two-week trial running
 **Created:** 30 November 2026
 **Last updated:** 2 December 2026
 **Scope:** Replace Notion with Directus 12 as the content layer, keep Astro static, keep PocketBase for user data.
@@ -9,16 +9,15 @@
 
 ## Handoff
 
-**Current state.** Jade has approved proceeding with Directus. Phase 0 is complete: the editor round-trip, SEO plugin, MCP scoped user, snapshot fallback, tabs, status badges and a 20-project dataset are all verified. Work is on `directus-pilot`. `main` still serves MDX and Notion.
+**Current state.** Phase 1 is live on `giveback.guide`: all 71 posts are served from Directus, and the build deploys through the existing GitHub Action. The read-only build token is in GitHub secrets. SvelteCMS and the preview route are removed. MDX posts remain in the repo for the two-week rollback window.
 
-**Next action.** Run the blog extraction as a dry run, review the conversion report, then import all 71 posts and switch the site to the Directus loader. Builds remain manual (`workflow_dispatch`) until the trial settles.
+**Next action.** Run the trial and rebuild with `workflow_dispatch` when a batch of edits is ready. Then add the minimal "Publish site" button (Phase 2), and after two weeks decide whether to delete the MDX files and the `directus-pilot` branch.
 
 **Do not start without approval:**
 
-- Any Flow that can trigger a build — manual trigger, schedule, webhook, or `needs_rebuild`.
-- Any push to `main` that is not the migration merge.
+- Any Flow that can trigger a build — manual trigger, schedule, webhook, or `needs_rebuild` — except the approved manual publish button.
 - Deleting the MDX posts before the two-week trial ends.
-- Deleting the `directus-pilot` branch before the work is committed and merged.
+- Deleting the `directus-pilot` branch before the trial ends.
 - Any PocketBase change.
 - Any schema change to a production instance without a database dump.
 
@@ -246,6 +245,7 @@ No-go if the build is fragile, the HTML conversion loses structure, or the writi
 ### 4.6 Deployment and trial
 
 - Create a read-only build user in Directus; store its token as a GitHub Actions secret, not the admin token.
+- **CI uses the Pikapods origin URL** (`https://advanced-coati.pikapod.net`) because Cloudflare's managed challenge blocks GitHub Actions on the custom domain. The Studio stays on `db.giveback.guide`.
 - Add `DIRECTUS_URL` and `DIRECTUS_TOKEN` secrets.
 - Rebuilds use `workflow_dispatch` during the trial. No Flows yet.
 - Keep MDX posts for the two-week rollback window.
@@ -401,3 +401,4 @@ PocketBase is untouched throughout.
 | 30 Nov 2026 | 0 | "Content health" Insights dashboard added (7 panels). SEO prefilled for four posts, two left as gaps. Panel data verified through the API. | Agent |
 | 1 Dec 2026 | 0 | Projects schema completed for the pilot: `summary` and `booking_url` removed; name, URL, maps, Instagram, Get Involved, three dates and a `project_types` taxonomy added. All 20 projects imported from Notion with bodies and SEO. Instagram and Get Involved have genuine source gaps. | Agent |
 | 2 Dec 2026 | 1 | Blog migrated: all 71 posts imported from MDX with bodies, SEO, tags, authors and pinned listings. The site reads the blog from Directus through a custom loader; the build is green (1,302 pages). SvelteCMS and the preview route removed. Awaiting a read-only build token in CI, then the first production deploy. | Agent |
+| 2 Dec 2026 | 1 | Deployed live. CI reads Directus through the Pikapods origin because Cloudflare challenges GitHub Actions on the custom domain. Live checks: 71 posts, RSS 71 items, pinned listings, responsive images, YouTube facade, buttons; `/cms/` and `/directus-preview/` return 404. Two-week trial started. | Agent |
