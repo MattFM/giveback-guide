@@ -9,10 +9,17 @@ import { createDirectus, rest, staticToken } from "@directus/sdk";
 
 const url =
   process.env.DIRECTUS_URL ??
-  (import.meta.env.DIRECTUS_URL as string | undefined);
+  (import.meta.env.DIRECTUS_URL as string | undefined) ??
+  "https://db.giveback.guide";
 const token =
   process.env.DIRECTUS_TOKEN ??
   (import.meta.env.DIRECTUS_TOKEN as string | undefined);
+
+if (!token) {
+  throw new Error(
+    "DIRECTUS_TOKEN is missing. Set it in .env locally or as a build secret.",
+  );
+}
 
 if (!url || !token) {
   throw new Error(

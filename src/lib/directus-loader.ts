@@ -77,6 +77,10 @@ export function directusBlogLoader(): Loader {
         posts = await fetchPosts();
         await writeSnapshot(posts);
       } catch (error) {
+        const message =
+          error instanceof Error ? error.message : String(error);
+        logger.error(`Directus blog fetch failed: ${message}`);
+
         const snapshot = await readSnapshot();
         if (!snapshot) throw error;
         logger.warn(
