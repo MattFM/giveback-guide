@@ -7,8 +7,12 @@
 
 import { createDirectus, rest, staticToken } from "@directus/sdk";
 
-const url = import.meta.env.DIRECTUS_URL as string | undefined;
-const token = import.meta.env.DIRECTUS_TOKEN as string | undefined;
+const url =
+  process.env.DIRECTUS_URL ??
+  (import.meta.env.DIRECTUS_URL as string | undefined);
+const token =
+  process.env.DIRECTUS_TOKEN ??
+  (import.meta.env.DIRECTUS_TOKEN as string | undefined);
 
 if (!url || !token) {
   throw new Error(
