@@ -10,6 +10,7 @@ built HTML.
 ## Contents
 
 - [`plans/`](./plans/) — planning and strategy documents
+- [`research/`](./research/) — sourced research dossiers behind published content
 
 ## Adding to this folder
 

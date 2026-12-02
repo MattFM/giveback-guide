@@ -4,7 +4,7 @@
 **Location:** `docs/plans/technical-seo-plan.md` (moved out of `~/.opencode/plan` on 11 Nov 2026)
 **Scope:** Everything on the site that affects how Google crawls, indexes, understands and displays pages. Content strategy is a separate document.
 **Owner:** Matthew (solo). All tasks are written so an AI agent can implement them under review.
-**Status:** Phases 0–5 complete. Phase 6 is ongoing editorial work (T11.3, T9.2); no further code phase is approved.
+**Status:** Phases 0–5 complete. Phase 6 (editorial) is parked pending the listings and locations migration to Directus. Phase 7 (Directus-era housekeeping, W12) is queued and not started. Re-reconciled 2 December 2026 after the blog moved to Directus.
 **Revision 3 (11 Nov 2026):** Every claim re-verified against the deployed build. See §8 for the log. Three claims were wrong and are corrected there; the malformed-URL diagnosis in §1.4.1 was also wrong and is rewritten.
 
 ---
@@ -19,34 +19,39 @@ can act safely.
 | Field | Value |
 |---|---|
 | Phases complete | Phase 0 (12 Nov 2026), Phase 1 (12 Nov 2026), Phase 2 (16 Nov 2026), Phase 3 (16 Nov 2026), Phase 4 (16 Nov 2026), Phase 5 (17 Nov 2026) |
-| Next action | Phase 6 editorial work: T11.3 (hub copy, country by country) and the T9.2 alt-text backlog. T11.1–T11.2 wait for the Locations migration |
-| Blocked on | Nothing. Live event, Core Web Vitals, rich-result, redirect and internal-link checks need the next deploy |
-| Coordination risk | The redirect rules must ship with the next deploy — see below |
-| Verified against | The live build, 11 November 2026 (§8); Phases 0–1 against local builds on 12 Nov; Phases 2–4 on 16 Nov; Phase 5 on 17 Nov |
+| Phases queued | Phase 6 (editorial) parked; Phase 7 (W12, Directus-era housekeeping) not started |
+| Next action | T12.1–T12.2: re-point `seo:links` at Directus and add the internal-link integrity guard (§W12) |
+| Blocked on | T11.1–T11.3 wait for the listings and locations migration to Directus. T9.2 and the title/description backlog are editor-side work in Directus |
+| Coordination risk | None outstanding. The redirect rules have shipped and were verified live on 2 December 2026 — see below |
+| Verified against | The live build, 11 November 2026 (§8); Phases 0–1 on 12 Nov; Phases 2–4 on 16 Nov; Phase 5 on 17 Nov; live deploy and Directus build on 2 Dec 2026 |
 | Progress log | §9 |
 
-### Deploy ordering — get this wrong and you lose a ranking
+### Deploy ordering — resolved, kept as a record
 
 Notion was cleaned on 11 November: three listing slugs that contained trailing
-spaces have been fixed, so their URLs change on the next build. The live site
-still serves the old malformed URLs because it has not been rebuilt.
+spaces were fixed, so their URLs changed on the next build.
 
-- **The redirect rules must land in the same deploy as the rebuild.** Phase 0 added three, Phase 5 added seven more, all in `public/_redirects`.
-- Rebuild without it and `/stays/kirtipur-community-homestay%20/` returns 404.
-  That URL has 861 impressions and 2 clicks at position 8.4.
+- **The redirect rules shipped with that rebuild.** Phase 0 added three, Phase 5
+  added seven more, all in `public/_redirects`.
+- Verified live on 2 December 2026: all six legacy URLs return 301, not 404:
+  `/projects/awamaki%20/`, `/stays/kirtipur-community-homestay%20/`,
+  `/projects/united%20way%20mumbai/`, `/project/awamaki`, `/why/`, `/home-new/`.
 - The rules live in `public/_redirects`, which Cloudflare Workers static assets
   applies as real 301s. Do not move them back to `astro.config.mjs`: on a static
   build Astro's `redirects` option only emits a 200 page with a meta refresh.
-- After deploying, fetch all three old URLs and confirm a 301, not a 404:
-  `/projects/awamaki%20/`, `/stays/kirtipur-community-homestay%20/`,
-  `/projects/united%20way%20mumbai/`.
+
+Notion was cleaned in two passes. The four duplicate-slug pairs flagged in Phase
+5 were given distinct slugs (for example `social-bite-england` and
+`social-bite-scotland`), so `seo:listings` now reports zero duplicate slugs. One
+consequence is recorded as T12.5: three of those pairs now share a page title.
 
 ### Hard constraints
 
 | Constraint | Why |
 |---|---|
 | Do not reopen **W6** merges without new evidence | Assessed 17 Nov 2026 and closed: the pairs target different queries. Reopening needs per-URL GSC impressions showing cannibalisation |
-| **T11.1–T11.2** wait for the Locations migration | Pruning now would be redone when the URL scheme becomes location-first |
+| **T11.1–T11.2** wait for the listings and locations migration | Pruning now would be redone when the URL scheme becomes location-first |
+| Do not re-point checks at the MDX files | `src/content/blog` is a rollback copy, not the source. Live content is in Directus |
 | Do not redesign the location data model or URL scheme | W11 works with the routes as they exist — see the caution in W11 |
 | Do not write article content | Matthew writes all articles. This plan supplies briefs and internal-link targets only |
 | UK English in all user-facing strings | House style |
@@ -169,7 +174,9 @@ The sitemap has 1,259 directory URLs against 496 published listings. Matching th
 
 **Status as of 11 Nov:** Notion is fixed. All 1,186 project and stay records were checked and **zero** slug values now contain stray whitespace. The live site still serves the old URLs because it has not been rebuilt and deployed since the edit.
 
-**Consequence — this needs doing before the next deploy.** Google has indexed all three old URLs, and the Kirtipur one earns clicks. Once the rebuild lands, all three will 404 unless redirects are added first. See T11.13.
+**Resolved 2 December 2026.** The rebuild shipped with the redirects and all three URLs return 301 live. Kept as written so the original finding stays legible; see the Handoff for the current state.
+
+**Consequence — this needed doing before the rebuild.** Google had indexed all three old URLs, and the Kirtipur one earns clicks. Had the rebuild shipped without redirects, all three would have 404ed. T11.13 covered it and is now done.
 
 Notion is also inconsistent in a way that matters for the plan's linking work: the "United Way Mumbai" project has been retitled to a full sentence ("Help to keep the shores of Mumbai tidy of rubbish at regular clean-ups"), so listing titles are not uniform.
 
@@ -486,18 +493,27 @@ at.
 | ID | Task | File | Effort |
 |---|---|---|---|
 | T9.1 | `ProjectCard.astro` passes `alt=""`, and the rendered output drops the attribute entirely — 9 of 10 images on `/projects/` have no `alt` at all. Use the project title | `ProjectCard.astro` | done |
-| T9.2 | **455 of 523 images in blog posts have empty alt text** (`![](...)`) — 87% of all content images. Start with the 12 pages in §1.3, then work backwards. This is an editorial backlog, not a code fix | 71 MDX files | deferred |
-| T9.3 | Add a fallback so an image with an empty alt is attributable rather than absent: pass the post title as alt when the source alt is blank | `remark-responsive-images.mjs` | done |
+| T9.2 | **Image alt text is the biggest editorial backlog.** The blog moved to Directus on 30 Nov 2026 and the import baked in T9.3's fallback: **388 of 522 body images now carry the post title as alt**, 132 have real descriptive text. "Empty alt" is no longer the test — the test is "alt identical to the post title". Fix post by post while editing | Directus `blog_posts` | ongoing |
+| T9.3 | Add a fallback so an image with an empty alt is attributable rather than absent: pass the post title as alt when the source alt is blank | `remark-responsive-images.mjs` | superseded |
 | T9.4 | Ensure post cover images are passed as `og:image` at full resolution (currently a Cloudinary URL, verify dimensions) | `BaseHead.astro` | done |
 | T9.5 | Confirm hero images on listing pages keep `fetchpriority="high"` and cards keep `loading="lazy"` — verified true on the live build | `ProjectPage.astro`, `ResponsiveImage.astro` | done |
 
-**Shipped 17 November 2026.** T9.2 stays a backlog by decision: 455 of 523 images
-still have an empty alt, and the 12 CTR posts alone have 79 of 80 — the right fix
-is real alt text written while reviewing each post, not generated filler. T9.3 is
-the interim guard: the remark plugin reads the post title from the frontmatter and
-uses it when an image has no alt, so no content image is unattributed. Every
-image in a post then shares the same alt until T9.2 replaces it; that is a known
-limitation, not an oversight.
+**Shipped 17 November 2026; re-measured 2 December 2026 after the Directus
+migration.** T9.2 stays a backlog, but its shape changed. The migration imported
+the MDX bodies, and because T9.3's fallback was applied at render time it was
+never in the source — except that the import captured rendered alt text, so the
+fallback is now stored data. Measured against Directus on 2 December: 522 body
+images, 388 with alt identical to the post title, 132 with real descriptive text.
+
+The practical effect is that "has an alt" is no longer a useful check: every
+image has one. The useful check is "alt equals the post title", which T12.3 turns
+into a report. 388 images remain, and they are the same posts as before, so the
+12 CTR pages in §1.3 are still the place to start.
+
+T9.3 is now **superseded** rather than done: it was an MDX remark plugin, and
+Directus HTML bypasses it. It should be deleted with the MDX files at the end of
+the rollback window (T12.4). Do not resurrect it for Directus: a build-time
+fallback hides missing alt text, which is why there are now 388 invisible gaps.
 
 T9.4 turned up a real problem. `og:image` was the raw Cloudinary upload, and the
 originals are not all large enough — the Lugano cover is 1000×667. `BaseHead` now
@@ -558,7 +574,7 @@ The 480 locale hubs are the weakest surface on the site. **271 do not appear in 
 |---|---|---|---|
 | T11.1 | Decide the survival rule for locale hubs. Recommendation: keep a locale hub only if it has 3+ published listings **and** either GSC impressions or a matching blog post; otherwise drop it from the sitemap and `noindex` it | decision | deferred |
 | T11.2 | Collapse locale hubs where the city equals the country (`aruba/aruba`, `singapore/singapore`, `hong-kong/hong-kong`) into the country hub with a 301 | route code | deferred |
-| T11.3 | Add a real intro paragraph per country hub — 80–120 words covering what kinds of projects exist there, which regions, and one concrete example. This is the single highest-value content task on the directory | editorial + route prop | L |
+| T11.3 | Add a real intro paragraph per country hub — 80–120 words covering what kinds of projects exist there, which regions, and one concrete example. This is the single highest-value content task on the directory | editorial + route prop | deferred |
 | T11.4 | Add breadcrumbs to hub pages (`Breadcrumbs` already exists and is used on detail pages) | hub routes | done |
 | T11.5 | Add `ItemList` structured data to hubs | hub routes | done |
 | T11.6 | Link each country hub to the 2–3 most relevant blog posts for that country, and add a return link from those posts | hub routes + W5 | done |
@@ -605,16 +621,27 @@ travel guide for their place yet.
   done would stop unrelated work. Promote it to a failure once the data is clean.
 
 **T11.1 and T11.2 are deferred, deliberately, not dropped.** They are superseded
-by the Locations migration in `docs/plans/roadmap.md` Bucket 2: once locations
-are standardised and the URL scheme becomes location-first, the survival rule is
-better expressed as a build-time "fewer than 3 listings, no page at all" rule than
-as `noindex` on URLs whose shape is about to change. Implementing both now would
-mean doing the work twice and churning the index in between. Current shape, for
-whoever picks this up: 109 project country hubs, 418 project locale hubs, 30 stay
-country hubs, 68 stay locale hubs; 351 of the 418 project locale hubs and all 68
-stay locale hubs have fewer than three listings. Three locale hubs duplicate their
-parent (`projects/aruba/aruba`, `projects/singapore/singapore`,
-`stays/hong-kong/hong-kong`).
+by the locations model: once locations are standardised and the URL scheme becomes
+location-first, the survival rule is better expressed as a build-time "fewer than
+3 listings, no page at all" rule than as `noindex` on URLs whose shape is about to
+change. Implementing both now would mean doing the work twice and churning the
+index in between.
+
+**The blocker changed on 2 December 2026.** When this was written, the prerequisite
+was the Notion locations reorganisation (`docs/plans/notion-reorganisation.md`).
+The blog migration established Directus as the content layer and
+`docs/plans/directus-migration.md` says Notion retires fully, with Locations as a
+self-referencing hierarchy in Directus. If listings and locations move, the Notion
+reorganisation is superseded and T11.1–T11.3 unlock in this order: model Locations,
+migrate projects and stays, then prune and write. Confirm the current plan in
+`directus-migration.md` before starting; do not run the Notion reorganisation as a
+prerequisite if Directus is the destination.
+
+Current shape, for whoever picks this up: 76 project country hubs (41 with 3+), 30
+stay country hubs (9 with 3+), 418 project locale hubs and 68 stay locale hubs;
+351 of the 418 project locale hubs and all 68 stay locale hubs have fewer than
+three listings. Three locale hubs duplicate their parent (`projects/aruba/aruba`,
+`projects/singapore/singapore`, `stays/hong-kong/hong-kong`).
 
 **Caution when this is revived:** do not prune a locale hub that still earns
 clicks, and do not `noindex` a hub that is the only crawl path to a listing. Check
@@ -622,6 +649,54 @@ the GSC export per URL first. `pnpm run seo:listings` gives you the second half 
 that check for free: it fails if any listing is linked from no hub page.
 
 **What this is not:** it is not a URL restructure. The routes are fine. The work is copy, metadata, internal links and pruning — substantially cheaper than rebuilding the scheme, and it does not need to wait on the location data model session.
+
+---
+
+### W12 — Directus era: keep the guarantees true
+
+Added 2 December 2026. The blog is served from Directus; `src/content/blog/*.mdx`
+is a rollback copy until the two-week trial ends (see
+`docs/plans/directus-migration.md`). Listings and stays are still Notion.
+
+**Why this workstream exists.** Phases 2–5 built guarantees around four things:
+frontmatter titles and descriptions, MDX images, `destinations` in frontmatter,
+and a link checker that read source files. Three of those no longer describe the
+live site. The checks still pass, which is the problem — they are passing against
+a rollback copy.
+
+| ID | Task | File | Effort |
+|---|---|---|---|
+| T12.1 | Re-point `seo:links` at Directus. It currently parses `destinations` out of MDX frontmatter, so it validates the rollback copy, not the live posts. It passes today only because the import was 1:1 | `scripts/link-check.mjs` | S |
+| T12.2 | Add an internal-link integrity guard: every internal `<a href>` in `dist` must resolve to a built page. This is what catches a `related_listings` pin pointing at an unpublished listing, and any future CMS relation that goes stale | `scripts/` + deploy workflow | M |
+| T12.3 | Add `pnpm run seo:alts`: per-post count of images whose `alt` equals the post title. T9.3's fallback is now stored data, so presence checks are meaningless; this is the report that makes the 388 real gaps visible | `scripts/` | S |
+| T12.4 | Retire MDX at the end of the rollback window: delete `src/content/blog`, the remark responsive-images plugin and its alt fallback, `blog:convert`, `blog:validate`, and the MDX components used only by blog posts. Decide, then do it in one commit | `src/content`, `scripts`, `astro.config.mjs` | S |
+| T12.5 | Three pairs of project pages now share a title (Social Bite, Surfers Against Sewage, Million Mile Clean — England and Scotland variants). One organisation, two near-identical pages. Merge in data or differentiate the titles | Notion / Directus | S |
+| T12.6 | ~~Correct `no_follow` on `introducing-giveback`~~ — Directus already has `no_follow: false`, and a fresh build emits no robots tag. The older local `dist` and `.cache` were stale. No action | — | done |
+
+**Decisions recorded 2 December 2026, so they are not reopened:**
+
+- **Brand is deliberately dropped from blog titles.** `<title>` is the bare post
+  title so the characters go to the query. Over-length blog titles fell from 55 to
+  16 as a result. Do not "fix" this by appending `| Give Back Guide`.
+- **Title and description length is enforced at authoring time by the SEO plugin**,
+  which warns on limits. There are still 16 over-length titles and 52 over-length
+  descriptions in Directus; they are cleared post by post, not by a tooling task.
+  `seo:audit` reports them as a backlog, not a failure.
+- **Alt text is written per post while editing.** No generated filler, no build-time
+  fallback (see T9.3).
+- **The SEO plugin fields are the source of truth for post metadata.**
+  `BlogPostLayout` reads `seo.title`, `seo.meta_description`, `seo.no_index` and
+  `seo.no_follow` and falls back to `buildTitle` and the body `description` when a
+  field is empty.
+
+**What the migration fixed for free:** all 71 posts carry a populated SEO title and
+description; `related_listings` replaces the 12 inline embeds and arrives as data,
+so a bad pin is a data fix rather than a broken build; images are editable without
+a code change; and the four duplicate Notion slugs are gone.
+
+**What it silently broke:** alt text became invisible (388 title-alts), the link
+checker drifted onto dead files, and `src/content/blog` now looks authoritative but
+is not. T12.1–T12.4 close those three.
 
 ---
 
@@ -635,11 +710,22 @@ that check for free: it fails if any listing is linked from no hub page.
 | **Phase 3** — 2 days | W3, W4 | Rich results plus authorship — **complete 16 Nov 2026** |
 | **Phase 4** — 2–3 days | W5, T11.4–T11.6 | Turns the archive into a route into the directory — **complete 16 Nov 2026** |
 | **Phase 5** — 3–4 days | W6 (assessed, no merges), W7 rest, W9 rest, T11.8–T11.9, T11.12. T11.1–T11.2 deferred to the Locations migration | Consolidation and pruning, best done before new content — **complete 17 Nov 2026** |
-| **Phase 6** — ongoing | T11.3, the T9.2 alt-text backlog | Editorial work, one country and one post at a time |
+| **Phase 6** — ongoing | T11.3, the T9.2 alt-text backlog | Editorial work, one country and one post at a time — **parked 2 Dec 2026**, waiting on the listings and locations migration |
+| **Phase 7** — half a day | W12: T12.1–T12.5 | Directus housekeeping. The checks currently pass against a rollback copy, which is worse than failing |
 
 Phases 0–2 are roughly one week of work and capture the majority of the upside, because the impression base already exists.
 
-T11.3 is the exception to that ordering. It is the slowest task in the plan and the one most likely to change the directory's fortunes, because it is the only task that gives 589 existing URLs something worth ranking. Start it in parallel and work through countries in order of GSC impressions — South Africa, Laos, Thailand, Iceland, Mexico, Vietnam.
+T11.3 is the exception to that ordering. It is the slowest task in the plan and
+the one most likely to change the directory's fortunes, because it is the only
+task that gives the hub URLs something worth ranking. It is parked until the
+locations model is settled, then starts with countries that survive the 3+ rule
+and already have demand: South Africa, Laos, Thailand, Vietnam, then Cambodia,
+India, Australia, Spain, Canada, Malaysia, Netherlands. Iceland and Mexico were on
+the old GSC-led list but have 1 and 2 listings, so they would not survive the
+pruning rule.
+
+Phase 7 comes before Phase 6 is resumed, because the link checker is currently
+validating files that no longer feed the site.
 
 ---
 
@@ -657,7 +743,10 @@ Run after each phase.
 - [ ] `twitter:card` uses `name=`, not `property=`
 - [ ] A blog post contains at least 3 internal links, at least 1 to a listing
 - [ ] `pnpm run seo:audit`, `pnpm run seo:schema`, `pnpm run seo:links` and `pnpm run seo:listings` all exit clean against a fresh `dist/`
+- [ ] Until T12.1 lands, treat `seo:links` as advisory: it reads the MDX rollback copy, not Directus
+- [ ] `pnpm run seo:alts` (once T12.3 lands) reports the remaining title-alt images
 - [ ] No noindexed URL is submitted in the sitemap
+- [ ] A post edited in Directus appears on the next build with its SEO title and description, not the frontmatter one
 - [ ] A country hub links to 2–3 related posts, and one of those posts links back to the hub
 - [ ] Unknown URL returns HTTP 404
 - [ ] Every published listing returns 200 at its canonical URL — no listing is shadowed by a country hub
@@ -756,6 +845,7 @@ shipped. Do not mark a phase complete until its §5 checks pass.
 | 16 Nov 2026 | Phase 3 | T3.1–T3.7, T4.1–T4.5 | Pass (local build) | See below |
 | 16 Nov 2026 | Phase 4 | T5.1–T5.7, T11.4–T11.6 | Pass (local build) | See below; deviations recorded |
 | 17 Nov 2026 | Phase 5 | T6.5, T7.2–T7.4, T8.4–T8.5, T9.3–T9.4, T11.8–T11.9, T11.12 | Pass (local build) | See below; T6.1–T6.4 closed, T6.7 / T9.2 / T11.1–T11.2 deferred |
+| 2 Dec 2026 | Reconciliation | T9.2 re-measured, T9.3 superseded, T11 blockers updated, W12 added, T12.6 done | Pass (live + fresh build) | Blog moved to Directus; no phase work. See below |
 
 ### Phase 0 — detail, 12 November 2026
 
@@ -923,7 +1013,7 @@ Locations migration rather than done twice.
 | T8.4 | `published` and `lastUpdated` threaded `BlogPostLayout` → `MainLayout` → `BaseHead`, which emits `article:published_time` and `article:modified_time` only when `ogType` is `article`. Listing and static pages emit neither |
 | T8.5 | Verified, no change: the placeholder is already 1200×630 |
 | T8.6 | Skipped: there is no X account to attribute to |
-| T9.2 | Deferred to the owner's per-post editorial pass. 455 of 523 images remain unattributed, 79 of 80 in the 12 CTR posts |
+| T9.2 | Deferred to the owner's per-post editorial pass. 455 of 523 images remain unattributed, 79 of 80 in the 12 CTR posts. *(Superseded by the 2 Dec re-measurement: 388 title-alts, see W12.)* |
 | T9.3 | The remark plugin now reads the post title from frontmatter and uses it when an image has no alt. Every content image becomes attributable; every image in a post shares that alt until T9.2 replaces it with real text |
 | T9.4 | Found and fixed a real defect: `og:image` was the raw upload, and originals are not all large enough (Lugano's cover is 1000×667). `BaseHead` rewrites untransformed Cloudinary URLs to `w_1200,h_630,c_fill,g_auto,q_auto,f_auto`; the local placeholder and pre-transformed URLs are untouched |
 | T11.1, T11.2 | Deferred to the Locations migration, where the rule becomes "fewer than 3 listings, no page generated" and the URL scheme changes anyway. Current shape recorded in W11 for whoever picks it up |
@@ -968,11 +1058,50 @@ data.
 taxonomy), T9.2 (alt text), T11.1 and T11.2 (locale hub pruning and collapsing).
 The first two are editorial, the last two belong to the Locations migration.
 
-**Follow-up found during the phase:** four pairs of Notion project records share a
-slug, so one record in each pair never gets its own page. They are identical
-title pairs, so they may be genuine duplicates that should be deleted or merged in
-Notion rather than given distinct slugs. Once fixed, `seo:listings` should treat
-duplicate slugs as a failure.
+**Follow-up found during the phase, resolved 2 December 2026:** four pairs of
+Notion project records shared a slug, so one record in each pair never got its own
+page. They were given distinct slugs instead of being merged — `social-bite-england`
+and `social-bite-scotland`, and equivalents for Surfers Against Sewage, Red Wings
+and Surfrider Foundation. `seo:listings` now reports **zero duplicate slugs** and
+495 listings (one record fewer than Phase 5's 496).
+
+That fix moved the problem rather than closing it. Three of those pairs are the
+same organisation split by nation with the same title, so `/projects/social-bite-england/`
+and `/projects/social-bite-scotland/` now compete on an identical `<title>`.
+Tracked as T12.5. Once the titles or the records are sorted, promote duplicate
+slugs in `seo:listings` to a hard failure.
+
+### Reconciliation — 2 December 2026
+
+Not a phase. The blog moved from MDX to Directus on 30 November and went live; this
+records what that changed in the plan, so a later session does not act on stale
+assumptions. No code in this repository was changed for the migration, so the
+reconciliation is a measurement and a documentation update.
+
+**Measured against Directus and a fresh build:**
+
+| Item | Value |
+|---|---|
+| Posts | 71, all with a populated SEO title and description |
+| Posts with destinations | 48 (unchanged) |
+| Body images | 522, of which 388 have `alt` identical to the post title and 132 are descriptive |
+| Pinned `related_listings` | 12 pins across 10 posts |
+| Listings | 495, duplicate slugs 0 |
+| Built pages | 1,302 |
+| Sitemap, live | 1,241 URLs, no paginated hubs |
+| `seo:audit` | 1,247 indexable, 55 noindex; 493 titles over 60 (422 project, 55 stay, 16 blog); 60 descriptions over 155 (52 blog, 5 stay, 3 project); 3 duplicate title groups |
+| `seo:schema` | 1,264/1,302 pages with JSON-LD, no problems |
+| `seo:listings` | 495 listings, 697 hubs, 0 failures, 0 duplicate slugs |
+| `seo:links` | 48 destination posts, 0 failures — **but reads MDX, not Directus** (T12.1) |
+
+**Verified live on `giveback.guide`:** all six legacy URLs 301; `article:published_time`
+and `article:modified_time` present on a post; hub page 2 carries `noindex, follow`;
+`og:image` is the 1200×630 Cloudinary transform; sitemap 1,241 with no paginated
+hub URLs; `introducing-giveback` emits no robots tag (T12.6).
+
+**Still outstanding from this reconciliation:** social-card rendering on LinkedIn
+and Facebook, and Search Console evidence that Google has recrawled the pruned
+pagination and the newly linked listings. Both need the owner's account, not code.
 
 
 
