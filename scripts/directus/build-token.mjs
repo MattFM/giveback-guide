@@ -95,12 +95,17 @@ async function ensureUser(policyId) {
   const existing = result.data?.[0];
 
   if (existing) {
-    const token = existing.token || randomBytes(32).toString("hex");
     await api(`/users/${existing.id}`, {
       method: "PATCH",
-      body: { token, status: "active" },
+      body: { status: "active" },
     });
-    return token;
+
+    if (existing.token) return existing.token;
+
+    console.log(
+      "  existing token is not readable; leaving the stored token unchanged.",
+    );
+    return null;
   }
 
   const token = randomBytes(32).toString("hex");
@@ -134,9 +139,12 @@ if (mcp.data?.[0]) {
 }
 
 await mkdir(path.join(process.cwd(), ".cache", "directus"), { recursive: true });
-await writeFile(
-  path.join(process.cwd(), ".cache", "directus", "build-token"),
-  token,
-);
 
-console.log(`Policy ${policyId}; token written for ${USER_EMAIL}.`);
+if (token) {
+  await writeFile(
+    path.join(process.cwd(), ".cache", "directus", "build-token"),
+    token,
+  );
+}
+
+console.log(`Policy ${policyId}; build user ${USER_EMAIL} ready.`);
