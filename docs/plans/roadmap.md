@@ -69,6 +69,12 @@ Resolved by deleting the whole block. The stale `Applebot`, `Claude-Web`, `anthr
 
 ## Bucket 2 — Structure (next project, own chat)
 
+> **Decision (2 Dec 2026):** the content layer is moving to Directus, so Locations
+> will be a Directus collection, not a Notion database or Baserow. The data model
+> and URL rules below still apply; where this section says Notion, read Directus
+> once the listings migration (Phase 3) lands. See
+> [`directus-migration.md`](./directus-migration.md).
+
 This is the October 2025 plan (a Notion "Locations" database) combined with the web-layer plan. They are two layers of one job:
 
 - **Data layer** — one Locations database, so each place exists once.
@@ -222,7 +228,7 @@ Card images ship with **no alt attribute at all** — Astro drops empty-string v
 
 Each of these is a real idea. None blocks the next step.
 
-- **Move the database from Notion to self-hosted Baserow.** Correct order is *last*, after bucket 2. Moving platform doesn't change what the data is; restructuring does. Do the restructure first and the move becomes a straight copy of a clean model rather than migrating twice. Also note the trade: self-hosting replaces "no control" with owning uptime, upgrades, security patches and 3am failures.
+- **Move the database from Notion to self-hosted Baserow.** Superseded by the Directus migration (2 Dec 2026): Directus is the chosen content layer. The sequencing point still holds — restructure the data before moving it.
 - **Notion backup — DECIDED (9 Nov 2026): manual, not scripted.** Weekly-or-as-needed export. Caveats: use **Export → Markdown & CSV**, not CSV alone — CSV carries database properties only, and the site's listing pages are built from page *bodies*, which only the Markdown part includes. Store it off-device in dated folders, and open the zip occasionally to confirm it contains what you think. Treat it as a content archive rather than a restorable database: relations export as names, not stable IDs, so a future Baserow import would still need relations rebuilt.
 - **`llms.txt`.** Do not add. No major AI provider consumes it; it cannot drive human traffic; it contradicts the AI policy page.
 - **`/api/items.json`.** Currently returns the entire dataset (496 items, 147 KB) to any unauthenticated request, used only by `account/dashboard.astro` and `account/list.astro`. A public bulk export undermines any "accessible only to humans" claim. Options: Cloudflare challenge on non-browser traffic, inline the index at build time, or amend the policy wording. Revisit alongside 1.1.
