@@ -19,7 +19,9 @@ const COLLECTION = "globals";
 
 const triggerOptions = {
   collections: [COLLECTION],
-  location: "none",
+  // "hidden" keeps the flow out of the sidebar while allowing the presentation
+  // links button to see it. "none" makes the button render as nothing.
+  location: "hidden",
   async: false,
   requireSelection: false,
   requireConfirmation: true,

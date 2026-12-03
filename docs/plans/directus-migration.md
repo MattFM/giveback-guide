@@ -258,7 +258,7 @@ No-go if the build is fragile, the HTML conversion loses structure, or the writi
 - Add `DIRECTUS_URL` and `DIRECTUS_TOKEN` secrets.
 - Rebuilds use `workflow_dispatch` during the trial. No Flows yet.
 - Keep MDX posts for the two-week rollback window.
-- **Publish button (done).** A manual Flow `Publish site` on `globals`, hidden from the normal flow buttons (`location: none`), triggered from a Button Links field on the Globals item. It POSTs a `repository_dispatch` (`directus-publish`) to GitHub, with a confirmation dialog. The request operation currently uses the maintainer's `gh` OAuth token (repo scope); replace it with a dedicated fine-grained PAT when convenient by re-running `scripts/directus/publish-flow.mjs` with `GITHUB_TOKEN`.
+- **Publish button (done).** A manual Flow `Publish site` on `globals`, hidden from the normal flow buttons (`location: "hidden"`, not `"none"` — Presentation Links only renders flows it considers runnable, and `"none"` makes the button invisible), triggered from a Button Links field on the Globals item. It POSTs a `repository_dispatch` (`directus-publish`) to GitHub, with a confirmation dialog. The request operation currently uses the maintainer's `gh` OAuth token (repo scope); replace it with a dedicated fine-grained PAT when convenient by re-running `scripts/directus/publish-flow.mjs` with `GITHUB_TOKEN`.
 
 ### 4.7 Verification
 
@@ -418,3 +418,4 @@ PocketBase is untouched throughout.
 | 2 Dec 2026 | 1 | Added `created_at` (auto-fill on create) and backfilled the 71 posts from their published dates. Restored the original `updated_at` values after the backfill touched them. | Agent |
 | 2 Dec 2026 | 1 | Built the GB Button rich-text extension: a toolbar action prompts for URL and label and stores a Bearnie-styled anchor. Packaged for SFTP; awaiting upload and field enablement. | Agent |
 | 2 Dec 2026 | 1 | Updated `AGENTS.md` and `README.md` for the Directus content layer, publishing flow, environment variables and extension; refreshed the plans index and a stale code comment. | Agent |
+| 3 Dec 2026 | 1 | Fixed the missing Publish site button: the flow used `location: "none"`, which Presentation Links treats as not runnable, so it rendered only the field note. Changed to `"hidden"`. | Agent |
