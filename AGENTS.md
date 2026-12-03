@@ -19,6 +19,13 @@ pnpm run seo:audit
 pnpm run seo:schema
 pnpm run seo:links
 pnpm run seo:listings
+
+# Search Console (needs GSC_SERVICE_ACCOUNT_JSON; see Environment Variables)
+pnpm run seo:gsc          # pull 16 months of data to .cache/gsc/
+pnpm run seo:gsc-index    # index status for every blog URL Google knows
+pnpm run seo:triage       # join GSC to Directus posts -> .cache/gsc/triage.csv
+pnpm run seo:alts         # images whose alt repeats the post title
+pnpm run seo:body-links   # internal links in post bodies that do not resolve
 ```
 
 One-off maintenance scripts live in `scripts/directus/` and run directly with
@@ -174,8 +181,9 @@ may render on demand.
 - **GB Button extension**: `directus-extensions/gb-button` adds the toolbar
   Button action (prompts for URL and label, emits a Bearnie-styled anchor). It
   must be installed on the pod and enabled on the Body field.
-- **Cloudinary previews in the Studio** need Pikapods to expose
-  `CONTENT_SECURITY_POLICY_DIRECTIVES__IMG_SRC`.
+- **Cloudinary previews in the Studio** work now that Pikapods has set
+  `CONTENT_SECURITY_POLICY_DIRECTIVES__IMG_SRC` to allow `res.cloudinary.com`.
+  That is a pod-level environment setting, not part of this repository.
 
 ### Authentication & User Data
 - Pocketbase OTP authentication via `src/lib/pocketbase.ts`
@@ -250,6 +258,10 @@ Server-side (never `PUBLIC_`-prefixed, so they are not shipped to the browser):
 - `PROJECTS_NOTION_DATABASE_ID` - Projects database ID
 - `STAYS_NOTION_DATABASE_ID` - Stays database ID
 - `BLOG_NOTION_DATABASE_ID` - legacy; the blog no longer reads Notion
+- `GSC_SERVICE_ACCOUNT_JSON` - path to the Search Console service account key
+  (`.secrets/`, gitignored). Read-only `siteRestrictedUser`; used by the
+  `seo:gsc*` scripts only, never by the build.
+- `GSC_SITE` - optional property override, e.g. `sc-domain:giveback.guide`
 
 Public:
 - `PUBLIC_POCKETBASE_URL` - PocketBase instance URL (auth and user data)

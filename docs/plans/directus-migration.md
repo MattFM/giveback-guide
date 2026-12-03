@@ -180,7 +180,7 @@ No-go if the build is fragile, the HTML conversion loses structure, or the writi
 
 **Open**
 
-- **Cloudinary images do not render in the Studio.** The admin CSP is `img-src 'self' data: blob: …` and blocks `res.cloudinary.com`. Pikapods does not allow arbitrary env vars; support must expose `CONTENT_SECURITY_POLICY_DIRECTIVES__IMG_SRC`. The public site is unaffected.
+- **Cloudinary images render in the Studio (resolved 3 Dec 2026).** Pikapods exposed `CONTENT_SECURITY_POLICY_DIRECTIVES__IMG_SRC`, which now allows `res.cloudinary.com`. Earlier the admin CSP was `img-src 'self' data: blob: …` and blocked previews; the public site was never affected.
 - **MCP policy scope.** The scoped user cannot see `globals` or `redirects`. Fine for the pilot; widen deliberately if the agent should manage them.
 - **Jade's evaluation** on desktop and phone, including creating a post and inserting an image.
 - **Phone quick edit** through the responsive Studio.
@@ -419,3 +419,4 @@ PocketBase is untouched throughout.
 | 2 Dec 2026 | 1 | Built the GB Button rich-text extension: a toolbar action prompts for URL and label and stores a Bearnie-styled anchor. Packaged for SFTP; awaiting upload and field enablement. | Agent |
 | 2 Dec 2026 | 1 | Updated `AGENTS.md` and `README.md` for the Directus content layer, publishing flow, environment variables and extension; refreshed the plans index and a stale code comment. | Agent |
 | 3 Dec 2026 | 1 | Fixed the missing Publish site button: the flow used `location: "none"`, which Presentation Links treats as not runnable, so it rendered only the field note. Changed to `"hidden"`. | Agent |
+| 3 Dec 2026 | 1 | Pikapods set `CONTENT_SECURITY_POLICY_DIRECTIVES__IMG_SRC`; Cloudinary images now render in the Studio editor. Blocker closed. | Matt + Pikapods |
