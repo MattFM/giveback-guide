@@ -29,3 +29,34 @@
 /stay/ /stays/ 301
 /project/* /projects/:splat 301
 /stay/* /stays/:splat 301
+
+# Legacy blog slugs, December 2026. These were still in Search Console with
+# impressions and returned 404, because the Notion import assigned new slugs.
+# Impressions are small (1-37 each) but they are old inbound links and the
+# redirect costs nothing. Source: .cache/gsc/orphans.csv from pnpm run seo:gsc.
+# Both slash forms are listed: Search Console records them as separate URLs.
+/blog/annoucements/ /blog/news-and-updates/ 301
+/blog/annoucements /blog/news-and-updates/ 301
+/blog/news-&-updates/ /blog/news-and-updates/ 301
+/blog/news-&-updates /blog/news-and-updates/ 301
+/blog/is-lille-visiting-blg-7474/ /blog/is-lille-worth-visiting/ 301
+/blog/is-lille-visiting-blg-7474 /blog/is-lille-worth-visiting/ 301
+/blog/is-lille-visiting-12-reasons-why-we-think-so/ /blog/is-lille-worth-visiting/ 301
+/blog/is-lille-visiting-12-reasons-why-we-think-so /blog/is-lille-worth-visiting/ 301
+/blog/is-lille-worth-visiting-blg-7474/ /blog/is-lille-worth-visiting/ 301
+/blog/is-lille-worth-visiting-blg-7474 /blog/is-lille-worth-visiting/ 301
+/blog/is-lille-worth-visiting-by-the-numbers/ /blog/is-lille-worth-visiting/ 301
+/blog/is-lille-worth-visiting-by-the-numbers /blog/is-lille-worth-visiting/ 301
+/blog/is-Lille-worth-visiting/ /blog/is-lille-worth-visiting/ 301
+/blog/is-lille-visiting/ /blog/is-lille-worth-visiting/ 301
+/blog/is-lille-worth-saving/ /blog/is-lille-worth-visiting/ 301
+/blog/is-lille-worth-using/ /blog/is-lille-worth-visiting/ 301
+/blog/is-lille-worth-diving/ /blog/is-lille-worth-visiting/ 301
+/blog/malta-is-a-great-winter-destination-here-are-8-reasons-why/ /blog/malta-in-winter/ 301
+/blog/malta-is-a-great-winter-destination-here-are-8-reasons-why /blog/malta-in-winter/ 301
+/blog/como-to-lugano-our-cross-border-day-trip-from-italy-to-switzerland/ /blog/lugano-day-trip/ 301
+/blog/como-to-lugano-our-cross-border-day-trip-from-italy-to-switzerland /blog/lugano-day-trip/ 301
+/blog/day-trip-from-london-5-brilliant-places-to-explore-north-of-the-capital /blog/day-trips-from-london/ 301
+/blog/glasgow-scotland/ /blog/vegan-glasgow-scotland/ 301
+/blog/changelog/ /blog/news-and-updates/ 301
+/blog/understanding-the-problems/ /blog/the-problem-with-travel/ 301

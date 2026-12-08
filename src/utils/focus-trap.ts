@@ -17,7 +17,10 @@ export function getFocusableElements(container: HTMLElement): HTMLElement[] {
     .filter(el => el.offsetParent !== null); // Filter out hidden elements
 }
 
-export function trapFocus(container: HTMLElement): () => void {
+export function trapFocus(
+  container: HTMLElement,
+  initialFocus?: HTMLElement | null,
+): () => void {
   const focusableElements = getFocusableElements(container);
   const firstFocusable = focusableElements[0];
   const lastFocusable = focusableElements[focusableElements.length - 1];
@@ -46,8 +49,8 @@ export function trapFocus(container: HTMLElement): () => void {
 
   container.addEventListener('keydown', handleKeyDown);
 
-  // Focus first element
-  firstFocusable?.focus();
+  // Focus the requested element, or the first focusable one by default
+  (initialFocus ?? firstFocusable)?.focus();
 
   // Return cleanup function
   return () => {

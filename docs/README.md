@@ -11,6 +11,7 @@ built HTML.
 
 - [`plans/`](./plans/) — planning and strategy documents
 - [`research/`](./research/) — sourced research dossiers behind published content
+- [`seo/`](./seo/) — editorial worklists derived from Search Console data
 
 ## Adding to this folder
 

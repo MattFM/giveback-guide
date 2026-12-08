@@ -21,6 +21,7 @@ can act safely.
 | Phases complete | Phase 0 (12 Nov 2026), Phase 1 (12 Nov 2026), Phase 2 (16 Nov 2026), Phase 3 (16 Nov 2026), Phase 4 (16 Nov 2026), Phase 5 (17 Nov 2026) |
 | Phases queued | Phase 6 (editorial) parked; Phase 7 (W12, Directus-era housekeeping) not started |
 | Next action | T12.1–T12.2: re-point `seo:links` at Directus and add the internal-link integrity guard (§W12) |
+| Editorial backlog | `docs/seo/blog-refresh-worklist.md` — every post in priority order, scored on 90-day opportunity and mission fit |
 | Blocked on | T11.1–T11.3 wait for the listings and locations migration to Directus. T9.2 and the title/description backlog are editor-side work in Directus |
 | Coordination risk | None outstanding. The redirect rules have shipped and were verified live on 2 December 2026 — see below |
 | Verified against | The live build, 11 November 2026 (§8); Phases 0–1 on 12 Nov; Phases 2–4 on 16 Nov; Phase 5 on 17 Nov; live deploy and Directus build on 2 Dec 2026 |
@@ -668,7 +669,7 @@ a rollback copy.
 |---|---|---|---|
 | T12.1 | Re-point `seo:links` at Directus. It currently parses `destinations` out of MDX frontmatter, so it validates the rollback copy, not the live posts. It passes today only because the import was 1:1 | `scripts/link-check.mjs` | S |
 | T12.2 | Add an internal-link integrity guard: every internal `<a href>` in `dist` must resolve to a built page. This is what catches a `related_listings` pin pointing at an unpublished listing, and any future CMS relation that goes stale | `scripts/` + deploy workflow | M |
-| T12.3 | Add `pnpm run seo:alts`: per-post count of images whose `alt` equals the post title. T9.3's fallback is now stored data, so presence checks are meaningless; this is the report that makes the 388 real gaps visible | `scripts/` | S |
+| T12.3 | ~~Add `pnpm run seo:alts`: per-post count of images whose `alt` equals the post title~~ — **done 2 Dec 2026** (`scripts/seo/alts.mjs`). Re-measured the same day: **454 of 522 images (87%) repeat the post title**, up from 388 as more posts were imported, and only 67 describe the image | `scripts/seo/alts.mjs` | done |
 | T12.4 | Retire MDX at the end of the rollback window: delete `src/content/blog`, the remark responsive-images plugin and its alt fallback, `blog:convert`, `blog:validate`, and the MDX components used only by blog posts. Decide, then do it in one commit | `src/content`, `scripts`, `astro.config.mjs` | S |
 | T12.5 | Three pairs of project pages now share a title (Social Bite, Surfers Against Sewage, Million Mile Clean — England and Scotland variants). One organisation, two near-identical pages. Merge in data or differentiate the titles | Notion / Directus | S |
 | T12.6 | ~~Correct `no_follow` on `introducing-giveback`~~ — Directus already has `no_follow: false`, and a fresh build emits no robots tag. The older local `dist` and `.cache` were stale. No action | — | done |
@@ -846,6 +847,7 @@ shipped. Do not mark a phase complete until its §5 checks pass.
 | 16 Nov 2026 | Phase 4 | T5.1–T5.7, T11.4–T11.6 | Pass (local build) | See below; deviations recorded |
 | 17 Nov 2026 | Phase 5 | T6.5, T7.2–T7.4, T8.4–T8.5, T9.3–T9.4, T11.8–T11.9, T11.12 | Pass (local build) | See below; T6.1–T6.4 closed, T6.7 / T9.2 / T11.1–T11.2 deferred |
 | 2 Dec 2026 | Reconciliation | T9.2 re-measured, T9.3 superseded, T11 blockers updated, W12 added, T12.6 done | Pass (live + fresh build) | Blog moved to Directus; no phase work. See below |
+| 2 Dec 2026 | Search Console tooling | T12.3 done; added `seo:gsc`, `seo:gsc-index`, `seo:triage`; added legacy blog redirects | Pass (API + live) | Service account read-only access; 16 months of data in `.cache/gsc/`. See below |
 
 ### Phase 0 — detail, 12 November 2026
 

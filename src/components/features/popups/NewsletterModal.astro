@@ -1,458 +1,315 @@
 ---
-// Newsletter subscription modal popup for The Problem With Travel
-// Triggered at 60% scroll depth, persists for 60 days after dismissal
-// Only shown to logged-out users (Pocketbase auth detection)
+// Newsletter pop-up, shown once per session after 30% scroll and 10 seconds.
+// Dismissal and subscription state are stored in localStorage, not cookies.
+import Dialog from "../../bearnie/dialog/Dialog.astro";
+import DialogContent from "../../bearnie/dialog/DialogContent.astro";
+import DialogDescription from "../../bearnie/dialog/DialogDescription.astro";
+import DialogHeader from "../../bearnie/dialog/DialogHeader.astro";
+import DialogOverlay from "../../bearnie/dialog/DialogOverlay.astro";
+import DialogTitle from "../../bearnie/dialog/DialogTitle.astro";
+import Button from "../../bearnie/button/Button.astro";
+import HugeIcon from "../../bearnie/icon/HugeIcon.astro";
+import {
+    CheckmarkCircle01Icon,
+    Mail01Icon,
+} from "../../bearnie/icon/icons";
+import NewsletterForm from "../newsletter/NewsletterForm.astro";
+
+const pathname = Astro.url.pathname;
+const excludedPrefixes = ["/account/", "/login/", "/verify/", "/design/"];
+const isExcluded =
+    excludedPrefixes.some((prefix) => pathname.startsWith(prefix)) ||
+    pathname === "/404" ||
+    pathname === "/404/";
 ---
 
-<div
-  id="newsletter-modal-backdrop"
-  class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm transition-opacity duration-300"
-  aria-hidden="true"
->
-  <div
-    id="newsletter-modal"
-    class="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-lg mx-4 rounded-2xl bg-white p-8 shadow-2xl"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="newsletter-modal-heading"
-    tabindex="-1"
-  >
-    <!-- Close button -->
-    <button
-      id="newsletter-modal-close"
-      type="button"
-      aria-label="Close newsletter signup"
-      class="absolute right-4 top-4 p-2 rounded-full transition-colors duration-200 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-300"
-    >
-      <svg class="w-5 h-5" style="color: #7E827E;" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-      </svg>
-    </button>
+{
+    !isExcluded && (
+        <Dialog data-dialog-auto data-newsletter-popup>
+            <DialogOverlay class="bg-black/50 backdrop-blur-sm" />
+            <DialogContent class="flex w-[calc(100%-2rem)] max-w-md max-h-[calc(100dvh-2rem)] flex-col overflow-hidden rounded-xl border-border p-6 shadow-2xl sm:rounded-xl sm:p-8 max-sm:top-4 max-sm:translate-y-0">
+                <p
+                    class="sr-only"
+                    data-newsletter-popup-live
+                    role="status"
+                    aria-live="polite"
+                    aria-atomic="true"
+                ></p>
+                <div class="-m-6 min-h-0 flex-1 overflow-y-auto p-6 sm:-m-8 sm:p-8">
+                    <DialogHeader class="pr-8 text-left">
+                        <div class="mb-2 flex size-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+                            <HugeIcon icon={Mail01Icon} size="base" />
+                        </div>
+                        <DialogTitle
+                            id="newsletter-popup-heading"
+                            class="text-xl font-semibold leading-snug tracking-tight sm:text-2xl"
+                        >
+                            Get our news, updates and blog posts in your inbox.
+                        </DialogTitle>
+                        <DialogDescription
+                            id="newsletter-popup-description"
+                            class="text-sm text-muted-foreground"
+                        >
+                            Subscribe to our newsletter to stay informed of new
+                            features, campaigns and the latest additions to our
+                            directory.
+                        </DialogDescription>
+                    </DialogHeader>
 
-    <!-- Content container -->
-    <div id="newsletter-modal-content">
-      <!-- Icon -->
-      <div class="mb-6 flex justify-center">
-        <div class="w-16 h-16 rounded-full flex items-center justify-center" style="background-color: #F1E8FB;">
-          <svg class="w-8 h-8" style="color: #7353D4;" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-          </svg>
-        </div>
-      </div>
+                    <div data-newsletter-popup-form>
+                        <NewsletterForm
+                            placement="popup"
+                            id="newsletter-popup"
+                            size="lg"
+                            layout="stacked"
+                            placeholder="Your email address"
+                            buttonText="Subscribe"
+                            privacyTextClass="mt-3 text-xs text-muted-foreground"
+                        />
+                    </div>
 
-      <!-- Heading -->
-      <h2
-        id="newsletter-modal-heading"
-        class="text-2xl sm:text-3xl font-bold text-center mb-4"
-        style="color: #1C2434;"
-      >
-        Subscribe to The Problem With Travel (And How To Fix It)
-      </h2>
+                    <div
+                        data-newsletter-popup-success
+                        class="text-center"
+                        hidden
+                    >
+                        <div class="mb-4 flex justify-center">
+                            <div class="flex size-12 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600">
+                                <HugeIcon
+                                    icon={CheckmarkCircle01Icon}
+                                    size="md"
+                                />
+                            </div>
+                        </div>
+                        <h3
+                            data-newsletter-popup-success-title
+                            class="text-lg font-semibold"
+                        >
+                            Check your inbox
+                        </h3>
+                        <p
+                            data-newsletter-popup-success-body
+                            class="mt-2 text-sm text-muted-foreground"
+                        >
+                            Please confirm your subscription by clicking the
+                            link in the email we just sent.
+                        </p>
+                        <Button
+                            type="button"
+                            data-dialog-close
+                            class="mt-5 w-full"
+                        >
+                            Close
+                        </Button>
+                    </div>
+                </div>
+            </DialogContent>
+        </Dialog>
+    )
+}
 
-      <!-- Description -->
-      <p
-        class="text-center mb-6 text-base"
-        style="color: #4A504A;"
-      >
-        A monthly newsletter exploring what isn't working in travel and what people around the world are doing to change it.
-      </p>
+<script>
+    import { trackEvent } from "@/lib/analytics";
+    import {
+        markNewsletterPopupDismissed,
+        markNewsletterPopupSeen,
+        shouldShowNewsletterPopup,
+    } from "@/lib/newsletter-popup";
+    import { initDialogs, openDialog } from "@/utils/runtime/dialog";
 
-      <!-- Form -->
-      <form id="newsletter-modal-form" class="space-y-4">
-        <div>
-          <label for="modal-email" class="sr-only">Email address</label>
-          <input
-            id="modal-email"
-            type="email"
-            name="email"
-            required
-            placeholder="Enter your email"
-            class="w-full px-4 py-3 rounded-xl border-2 bg-white focus:outline-none focus:ring-2 transition-all duration-300"
-            style="border-color: #E8EAE8; color: #1C2434; --tw-ring-color: rgba(169, 143, 250, 0.5); font-size: 16px;"
-          />
-          <input
-            type="checkbox"
-            name="consent"
-            style="display:none"
-            tabindex="-1"
-            autocomplete="off"
-          />
-        </div>
+    const SCROLL_THRESHOLD = 0.3;
+    const MIN_TIME_MS = 10_000;
+    const MIN_SCROLLABLE_PX = 600;
 
-        <button
-          type="submit"
-          id="modal-submit-btn"
-          class="w-full py-3 px-6 rounded-xl font-semibold text-white transition-all duration-300 hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
-          style="background-color: #A98FFA;"
-        >
-          Subscribe
-        </button>
-      </form>
+    function pageSection(path: string): string {
+        const first = path.split("/").filter(Boolean)[0];
+        return first === "blog" || first === "projects" || first === "stays"
+            ? first
+            : "site-wide";
+    }
 
-      <!-- Privacy policy -->
-      <p class="mt-3 text-center text-xs" style="color: #9CA3AF;">
-        We won't share your details. Unsubscribe anytime. <a href="/privacy/" class="underline hover:no-underline" style="color: #7E827E;">Read our Privacy Policy</a>.
-      </p>
-    </div>
+    function isLoggedIn(): boolean {
+        try {
+            const raw = localStorage.getItem("pocketbase_auth");
+            if (!raw) return false;
 
-    <!-- Success state -->
-    <div id="newsletter-modal-success" class="hidden text-center">
-      <div class="mb-6 flex justify-center">
-        <div class="w-16 h-16 rounded-full flex items-center justify-center" style="background-color: #F1E8FB;">
-          <svg class="w-8 h-8" style="color: #7353D4;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-          </svg>
-        </div>
-      </div>
-      <h3 class="text-xl font-bold mb-3" style="color: #1C2434;">Thank you for subscribing!</h3>
-      <p class="mb-4" style="color: #4A504A;">
-        Please check your inbox for a confirmation email.
-      </p>
-      <button
-        id="newsletter-modal-success-close"
-        class="py-2 px-6 rounded-lg font-medium text-white transition-all duration-300 hover:shadow-md"
-        style="background-color: #A98FFA;"
-      >
-        Close
-      </button>
-    </div>
+            const session = JSON.parse(raw) as {
+                token?: string;
+                record?: unknown;
+            };
+            return Boolean(session?.token && session?.record);
+        } catch {
+            return false;
+        }
+    }
 
-    <!-- Error state -->
-    <div id="newsletter-modal-error" class="hidden text-center">
-      <div class="mb-4 flex justify-center">
-        <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background-color: #FEE2E2;">
-          <svg class="w-6 h-6" style="color: #DC2626;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-          </svg>
-        </div>
-      </div>
-      <p class="text-red-600 font-medium mb-4">Sorry, there was a problem subscribing. Please try again.</p>
-      <button
-        id="newsletter-modal-retry"
-        class="py-2 px-6 rounded-lg font-medium border-2 transition-all duration-300"
-        style="border-color: #E8EAE8; color: #1C2434;"
-      >
-        Try again
-      </button>
-    </div>
-  </div>
-</div>
+    function isTyping(): boolean {
+        const active = document.activeElement;
+        if (!(active instanceof HTMLElement)) return false;
+        return (
+            active.matches("input, textarea, select") || active.isContentEditable
+        );
+    }
 
-<script is:inline define:vars={{ WORKER_URL: import.meta.env.PUBLIC_WORKER_URL }}>
-  (function () {
-    const STORAGE_KEY = 'newsletter_modal_dismissed_until';
-    const DISMISS_DAYS = 60;
-    const SCROLL_THRESHOLD = 0.6; // 60% scroll depth
-    let hasTriggered = false;
+    function hasAnotherDialogOpen(): boolean {
+        return Boolean(
+            document.querySelector(
+                "[data-dialog-content]:not([hidden]), [data-command-dialog-overlay]:not([hidden]), [data-sheet-overlay]:not([hidden])",
+            ),
+        );
+    }
 
-    // Check if user is logged in (same logic as Announcement.astro)
-    function getCurrentUser() {
-      try {
-        if (typeof window === 'undefined' || !('localStorage' in window)) return null;
-        
-        let authToken = null;
-        for (let i = 0; i < localStorage.length; i++) {
-          const k = localStorage.key(i);
-          if (k && /^sb-.*-auth-token$/.test(k)) {
-            const v = localStorage.getItem(k);
-            if (v && v !== 'null' && v !== 'undefined') {
-              authToken = v;
-              break;
+    function scrollProgress(): number {
+        const scrollable =
+            document.documentElement.scrollHeight - window.innerHeight;
+
+        // Short pages do not count as engagement.
+        if (scrollable < MIN_SCROLLABLE_PX) return -1;
+
+        return window.scrollY / scrollable;
+    }
+
+    const dialog = document.querySelector<HTMLElement>(
+        "[data-newsletter-popup]",
+    );
+    const content = dialog?.querySelector<HTMLElement>("[data-dialog-content]");
+    const form = dialog?.querySelector<HTMLFormElement>(
+        "[data-newsletter-form]",
+    );
+    const formPanel = dialog?.querySelector<HTMLElement>(
+        "[data-newsletter-popup-form]",
+    );
+    const successPanel = dialog?.querySelector<HTMLElement>(
+        "[data-newsletter-popup-success]",
+    );
+    const successTitle = dialog?.querySelector<HTMLElement>(
+        "[data-newsletter-popup-success-title]",
+    );
+    const successBody = dialog?.querySelector<HTMLElement>(
+        "[data-newsletter-popup-success-body]",
+    );
+    const liveRegion = dialog?.querySelector<HTMLElement>(
+        "[data-newsletter-popup-live]",
+    );
+
+    if (
+        dialog &&
+        content &&
+        form &&
+        formPanel &&
+        successPanel &&
+        shouldShowNewsletterPopup() &&
+        !isLoggedIn()
+    ) {
+        initDialogs();
+
+        const startedAt = Date.now();
+        const section = pageSection(window.location.pathname);
+
+        let shown = false;
+        let converted = false;
+        let scrollFrame = 0;
+        let timer: number | undefined;
+
+        function cleanup(): void {
+            window.removeEventListener("scroll", onScroll);
+
+            if (timer !== undefined) {
+                window.clearTimeout(timer);
+                timer = undefined;
             }
-          }
+            if (scrollFrame) {
+                cancelAnimationFrame(scrollFrame);
+                scrollFrame = 0;
+            }
         }
 
-        if (authToken) {
-          try {
-            const sessionData = JSON.parse(authToken);
-            const user = sessionData?.user || sessionData?.data?.user || sessionData?.session?.user;
-            return user || null;
-          } catch (e) {
-            return null;
-          }
+        function show(): void {
+            if (shown) return;
+            shown = true;
+            cleanup();
+
+            markNewsletterPopupSeen();
+            openDialog(dialog);
+            trackEvent("newsletter_popup_shown", {
+                section,
+                trigger: "scroll",
+            });
         }
-        return null;
-      } catch (e) {
-        return null;
-      }
-    }
 
-    // Check if dismissed
-    function isDismissed() {
-      try {
-        const v = localStorage.getItem(STORAGE_KEY);
-        if (!v) return false;
-        const ts = parseInt(v, 10);
-        if (Number.isNaN(ts)) return false;
-        return Date.now() < ts;
-      } catch (e) {
-        return false;
-      }
-    }
+        function maybeShow(): void {
+            if (shown) return;
+            if (Date.now() - startedAt < MIN_TIME_MS) return;
+            if (scrollProgress() < SCROLL_THRESHOLD) return;
+            if (isLoggedIn() || isTyping() || hasAnotherDialogOpen()) return;
+            if (!shouldShowNewsletterPopup()) return;
 
-    // Set dismissal flag only (without hiding modal)
-    function setDismissalFlag() {
-      try {
-        const d = new Date();
-        d.setDate(d.getDate() + DISMISS_DAYS);
-        localStorage.setItem(STORAGE_KEY, String(d.getTime()));
-      } catch (e) {
-        // ignore
-      }
-    }
-
-    // Set dismissal and hide modal
-    function dismissModal() {
-      setDismissalFlag();
-      hideModal();
-    }
-
-    // Hide modal with animation
-    function hideModal() {
-      const backdrop = document.getElementById('newsletter-modal-backdrop');
-      const modal = document.getElementById('newsletter-modal');
-      if (!backdrop || !modal) return;
-
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      
-      if (!prefersReduced) {
-        backdrop.style.opacity = '0';
-        modal.style.transform = 'translate(-50%, -50%) scale(0.95)';
-        modal.style.opacity = '0';
-        setTimeout(() => {
-          backdrop.classList.add('hidden');
-          backdrop.style.opacity = '';
-          modal.style.transform = '';
-          modal.style.opacity = '';
-        }, 300);
-      } else {
-        backdrop.classList.add('hidden');
-      }
-
-      // Return focus to previously focused element
-      if (previouslyFocused) {
-        previouslyFocused.focus();
-      }
-    }
-
-    // Show modal with animation
-    function showModal() {
-      const backdrop = document.getElementById('newsletter-modal-backdrop');
-      const modal = document.getElementById('newsletter-modal');
-      if (!backdrop || !modal) return;
-
-      backdrop.classList.remove('hidden');
-      
-      // Store currently focused element
-      previouslyFocused = document.activeElement;
-      
-      // Focus the modal for accessibility
-      setTimeout(() => {
-        modal.focus();
-      }, 100);
-    }
-
-    // Scroll handler
-    function handleScroll() {
-      if (hasTriggered) return;
-      
-      const scrollPercent = (window.scrollY + window.innerHeight) / document.documentElement.scrollHeight;
-      
-      if (scrollPercent >= SCROLL_THRESHOLD) {
-        hasTriggered = true;
-        
-        // Check user state
-        if (getCurrentUser()) {
-          // User is logged in, don't show
-          return;
+            show();
         }
-        
-        if (isDismissed()) {
-          // Already dismissed recently
-          return;
+
+        function onScroll(): void {
+            if (scrollFrame) return;
+            scrollFrame = requestAnimationFrame(() => {
+                scrollFrame = 0;
+                maybeShow();
+            });
         }
-        
-        showModal();
-      }
-    }
 
-    // Throttled scroll listener
-    let scrollTimeout;
-    function throttledScroll() {
-      if (scrollTimeout) return;
-      scrollTimeout = setTimeout(() => {
-        scrollTimeout = null;
-        handleScroll();
-      }, 100);
-    }
+        form.addEventListener("newsletter:success", (event) => {
+            const detail = (
+                event as CustomEvent<{ alreadySubscribed?: boolean }>
+            ).detail;
 
-    // Form submission
-    function handleSubmit(e) {
-      e.preventDefault();
-      
-      const form = document.getElementById('newsletter-modal-form');
-      const content = document.getElementById('newsletter-modal-content');
-      const success = document.getElementById('newsletter-modal-success');
-      const error = document.getElementById('newsletter-modal-error');
-      const submitBtn = document.getElementById('modal-submit-btn');
-      
-      if (!form) return;
-      
-      const email = form.email.value;
-      
-      // Disable button
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Subscribing...';
-      }
-      
-      // Hide previous states
-      if (success) success.classList.add('hidden');
-      if (error) error.classList.add('hidden');
-      
-      fetch(WORKER_URL, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          email: email,
-          source: 'modal-popup',
-        }),
-      })
-      .then(response => response.json())
-      .then(data => {
-        if (data.success) {
-          form.reset();
-          if (content) content.classList.add('hidden');
-          if (success) success.classList.remove('hidden');
-          
-          // Set 60-day flag so they don't see the popup again
-          setDismissalFlag();
-          
-          // Focus the success close button
-          const successCloseBtn = document.getElementById('newsletter-modal-success-close');
-          if (successCloseBtn) {
-            setTimeout(() => successCloseBtn.focus(), 100);
-          }
-        } else {
-          throw new Error(data.error || 'Subscription failed');
-        }
-      })
-      .catch(() => {
-        if (content) content.classList.add('hidden');
-        if (error) error.classList.remove('hidden');
-        
-        // Focus the retry button
-        const retryBtn = document.getElementById('newsletter-modal-retry');
-        if (retryBtn) {
-          setTimeout(() => retryBtn.focus(), 100);
-        }
-      })
-      .finally(() => {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Subscribe';
-        }
-      });
-    }
+            converted = true;
 
-    // Retry handler
-    function handleRetry() {
-      const content = document.getElementById('newsletter-modal-content');
-      const error = document.getElementById('newsletter-modal-error');
-      
-      if (error) error.classList.add('hidden');
-      if (content) content.classList.remove('hidden');
-      
-      // Focus the email input
-      const emailInput = document.getElementById('modal-email');
-      if (emailInput) {
-        setTimeout(() => emailInput.focus(), 100);
-      }
-    }
+            if (detail?.alreadySubscribed) {
+                if (successTitle) {
+                    successTitle.textContent = "You're already subscribed";
+                }
+                if (successBody) {
+                    successBody.textContent =
+                        "No need to do anything else — you're on the list.";
+                }
+                if (liveRegion) {
+                    liveRegion.textContent =
+                        "You are already subscribed to the newsletter.";
+                }
+            } else {
+                if (successTitle) {
+                    successTitle.textContent = "Check your inbox";
+                }
+                if (successBody) {
+                    successBody.textContent =
+                        "Please confirm your subscription by clicking the link in the email we just sent.";
+                }
+                if (liveRegion) {
+                    liveRegion.textContent =
+                        "Subscribed. Check your inbox to confirm your subscription.";
+                }
+            }
 
-    // Store reference to previously focused element
-    let previouslyFocused = null;
+            formPanel.hidden = true;
+            successPanel.hidden = false;
 
-    // Initialize
-    if (typeof window !== 'undefined') {
-      // Check if we should show at all
-      if (getCurrentUser() || isDismissed()) {
-        return;
-      }
-      
-      // Attach scroll listener
-      window.addEventListener('scroll', throttledScroll, { passive: true });
-      
-      // Also check immediately in case page is already scrolled
-      handleScroll();
-      
-      // Close button
-      const closeBtn = document.getElementById('newsletter-modal-close');
-      if (closeBtn) {
-        closeBtn.addEventListener('click', dismissModal);
-      }
-      
-      // Close on backdrop click
-      const backdrop = document.getElementById('newsletter-modal-backdrop');
-      if (backdrop) {
-        backdrop.addEventListener('click', (e) => {
-          if (e.target === backdrop) {
-            dismissModal();
-          }
+            successPanel
+                .querySelector<HTMLElement>("[data-dialog-close]")
+                ?.focus();
         });
-      }
-      
-      // Close on Escape key
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          const modalBackdrop = document.getElementById('newsletter-modal-backdrop');
-          if (modalBackdrop && !modalBackdrop.classList.contains('hidden')) {
-            dismissModal();
-          }
-        }
-      });
-      
-      // Form submission
-      const form = document.getElementById('newsletter-modal-form');
-      if (form) {
-        form.addEventListener('submit', handleSubmit);
-      }
-      
-      // Success close button
-      const successCloseBtn = document.getElementById('newsletter-modal-success-close');
-      if (successCloseBtn) {
-        successCloseBtn.addEventListener('click', dismissModal);
-      }
-      
-      // Retry button
-      const retryBtn = document.getElementById('newsletter-modal-retry');
-      if (retryBtn) {
-        retryBtn.addEventListener('click', handleRetry);
-      }
-      
-      // Trap focus within modal when open
-      const modal = document.getElementById('newsletter-modal');
-      if (modal) {
-        modal.addEventListener('keydown', (e) => {
-          if (e.key !== 'Tab') return;
-          
-          const focusableElements = modal.querySelectorAll(
-            'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-          );
-          const firstElement = focusableElements[0];
-          const lastElement = focusableElements[focusableElements.length - 1];
-          
-          if (e.shiftKey && document.activeElement === firstElement) {
-            e.preventDefault();
-            lastElement.focus();
-          } else if (!e.shiftKey && document.activeElement === lastElement) {
-            e.preventDefault();
-            firstElement.focus();
-          }
+
+        dialog.addEventListener("dialog:close", (event) => {
+            cleanup();
+
+            if (converted) return;
+
+            const detail = (event as CustomEvent<{ reason?: string }>).detail;
+            markNewsletterPopupDismissed();
+            trackEvent("newsletter_popup_dismissed", {
+                section,
+                reason: detail?.reason ?? "close",
+            });
         });
-      }
+
+        window.addEventListener("scroll", onScroll, { passive: true });
+        timer = window.setTimeout(maybeShow, MIN_TIME_MS);
     }
-  })();
 </script>

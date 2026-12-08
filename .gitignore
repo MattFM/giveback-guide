@@ -21,6 +21,9 @@ pnpm-debug.log*
 .env
 .env.production
 
+# local credential files (Search Console service account key)
+.secrets/
+
 # macOS-specific files
 .DS_Store
 

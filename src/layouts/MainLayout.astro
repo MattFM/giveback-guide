@@ -2,6 +2,7 @@
 import BaseHead from "../components/layout/BaseHead.astro";
 import HeaderUnified from "../components/layout/HeaderUnified.astro";
 import Footer from "../components/layout/Footer.astro";
+import NewsletterModal from "../components/features/popups/NewsletterModal.astro";
 import NewsletterSection from "../components/sections/NewsletterSection.astro";
 import type { SchemaNode } from "../utils/schema";
 
@@ -48,6 +49,7 @@ const {
         <slot />
         <NewsletterSection />
         <Footer />
+        <NewsletterModal />
     </body>
 </html>
 

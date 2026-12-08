@@ -17,7 +17,12 @@
     "seo:audit": "node scripts/seo-audit.mjs",
     "seo:schema": "node scripts/schema-check.mjs",
     "seo:links": "node scripts/link-check.mjs",
-    "seo:listings": "node scripts/verify-listings.mjs"
+    "seo:listings": "node scripts/verify-listings.mjs",
+    "seo:gsc": "node --env-file=.env scripts/seo/gsc-pull.mjs",
+    "seo:gsc-index": "node --env-file=.env scripts/seo/gsc-index.mjs",
+    "seo:triage": "node --env-file=.env scripts/seo/triage.mjs",
+    "seo:alts": "node --env-file=.env scripts/seo/alts.mjs",
+    "seo:body-links": "node --env-file=.env scripts/seo/body-links.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.10",

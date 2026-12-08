@@ -4,6 +4,15 @@
  * Dry run by default: writes .cache/directus/blog-import.json and a report.
  * Pass --write to import into Directus.
  *
+ * Existing posts are never modified. Directus is the editing surface once a
+ * post has been imported, so the hero, body, dates and SEO fields there are
+ * newer than the MDX rollback copy and must not be replaced by it. Pass
+ * --overwrite only to deliberately restore one or more posts from MDX.
+ *
+ * Before 2026-12 this script patched every row it found, which silently reset
+ * hand-written seo.title and seo.meta_description back to the plain title and
+ * description. That is why the guard exists.
+ *
  * Decisions:
  * - ListingEmbed -> related_projects relation, removed from the body.
  * - Button -> anchor carrying Bearnie's utility classes.
@@ -21,6 +30,7 @@ import {
 import { api } from "./client.mjs";
 
 const write = process.argv.includes("--write");
+const overwrite = process.argv.includes("--overwrite");
 const root = process.cwd();
 const blogDir = path.join(root, "src/content/blog");
 const cacheDir = path.join(root, ".cache/directus");
@@ -271,14 +281,15 @@ async function findOne(collection, field, value) {
   return result?.data?.[0] ?? null;
 }
 
-async function upsert(collection, field, value, body) {
+async function upsert(collection, field, value, body, { allowOverwrite = false } = {}) {
   const existing = await findOne(collection, field, value);
   if (existing) {
+    if (!allowOverwrite) return { id: existing.id, skipped: true };
     await api(`/items/${collection}/${existing.id}`, { method: "PATCH", body });
-    return existing.id;
+    return { id: existing.id, skipped: false };
   }
   const created = await api(`/items/${collection}`, { method: "POST", body });
-  return created.data.id;
+  return { id: created.data.id, skipped: false };
 }
 
 async function clearLinks(junction, parentField, parentId) {
@@ -313,8 +324,11 @@ async function importToDirectus(records, report) {
   const projectRows = (await api("/items/projects?limit=-1&fields=id,slug")).data;
   const projectIds = new Map(projectRows.map((project) => [project.slug, project.id]));
 
+  let written = 0;
+  let skipped = 0;
+
   for (const record of records) {
-    const postId = await upsert("blog_posts", "slug", record.slug, {
+    const result = await upsert("blog_posts", "slug", record.slug, {
       title: record.title,
       slug: record.slug,
       description: record.description,
@@ -334,7 +348,15 @@ async function importToDirectus(records, report) {
         no_follow: false,
         additional_fields: {},
       },
-    });
+    }, { allowOverwrite: overwrite });
+
+    if (result.skipped) {
+      skipped += 1;
+      continue;
+    }
+
+    written += 1;
+    const postId = result.id;
 
     await clearLinks("blog_posts_tags", "blog_posts_id", postId);
     for (const tag of record.tags) {
@@ -361,7 +383,10 @@ async function importToDirectus(records, report) {
     console.log(`  ${record.slug}: ${record.html.length} chars`);
   }
 
-  console.log(`Imported ${records.length} posts.`);
+  console.log(`Written ${written} posts, skipped ${skipped} that already exist.`);
+  if (skipped > 0 && !overwrite) {
+    console.log("Existing posts were left untouched. Add --overwrite to replace them from MDX.");
+  }
 }
 
 await main();

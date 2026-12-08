@@ -21,6 +21,8 @@ export interface Props {
     description?: string;
     wrapperClass?: string;
     formClass?: string;
+    /** `inline` keeps the footer layout; `stacked` is for narrow surfaces. */
+    layout?: "inline" | "stacked";
 }
 
 const {
@@ -37,6 +39,7 @@ const {
     description,
     wrapperClass = "",
     formClass = "",
+    layout = "inline",
 } = Astro.props;
 
 const formId = `${id}-form`;
@@ -52,6 +55,11 @@ const inputSizeClass = {
 }[size];
 
 const buttonSize = size === "default" ? undefined : size;
+
+const fieldsClass =
+    layout === "stacked"
+        ? "flex flex-col gap-2 sm:flex-row"
+        : "flex gap-2";
 
 /**
  * Which part of the site the reader is in, derived from the URL at build time.
@@ -97,7 +105,7 @@ const source = `${placement}:${pageSection(Astro.url.pathname)}`;
         data-submitting-text={submittingText}
         data-button-text={buttonText}
     >
-        <div class="flex gap-2">
+        <div class={fieldsClass}>
             <label for={emailId} class="sr-only">Email address</label>
             <Input
                 type="email"
@@ -106,12 +114,13 @@ const source = `${placement}:${pageSection(Astro.url.pathname)}`;
                 placeholder={placeholder}
                 required
                 autocomplete="email"
-                class={`flex-1 bg-white ${inputSizeClass}`}
+                class={`${layout === "stacked" ? "w-full sm:flex-1" : "flex-1"} bg-white ${inputSizeClass}`}
             />
             <Button
                 type="submit"
                 id={btnId}
                 size={buttonSize}
+                class={layout === "stacked" ? "w-full sm:w-auto" : undefined}
             >
                 {buttonText}
             </Button>
@@ -123,12 +132,19 @@ const source = `${placement}:${pageSection(Astro.url.pathname)}`;
                 </p>
             )
         }
-        <p id={messageId} class="mt-2 text-xs hidden"></p>
+        <p
+            id={messageId}
+            class="mt-2 text-xs hidden"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+        ></p>
     </form>
 </div>
 
 <script>
     import { trackEvent } from "@/lib/analytics";
+    import { markNewsletterSubscribed } from "@/lib/newsletter-popup";
 
     // This script is bundled once per page, so bind every form instance rather
     // than a single id. That is what makes duplicating the component safe.
@@ -180,27 +196,55 @@ const source = `${placement}:${pageSection(Astro.url.pathname)}`;
 
                     const data = await response.json();
 
-                    if (messageEl) {
-                        if (data.success) {
+                    if (data.success) {
+                        // Stop the pop-up appearing to anyone who has just
+                        // subscribed through this form, wherever it is.
+                        markNewsletterSubscribed();
+
+                        if (messageEl) {
                             messageEl.textContent = data.alreadySubscribed
                                 ? "You are already subscribed!"
                                 : "Done! Check your email to confirm your subscription.";
                             messageEl.className =
                                 "mt-2 text-xs text-emerald-500 dark:text-emerald-400";
-                            emailInput.value = "";
-
-                            // Existing subscribers are not new signups, so they
-                            // must not inflate the conversion rate.
-                            if (!data.alreadySubscribed) {
-                                trackEvent("newsletter_signup", { source });
-                            }
-                        } else {
-                            messageEl.textContent =
-                                data.error ||
-                                "Subscription failed. Please try again.";
-                            messageEl.className =
-                                "mt-2 text-xs text-red-500 dark:text-red-400";
+                            messageEl.classList.remove("hidden");
                         }
+
+                        emailInput.value = "";
+
+                        // Lets a parent surface (the newsletter pop-up) swap to
+                        // its own success state without duplicating the fetch.
+                        // A listener failure must not turn a successful signup
+                        // into an error message.
+                        try {
+                            form.dispatchEvent(
+                                new CustomEvent("newsletter:success", {
+                                    bubbles: true,
+                                    detail: {
+                                        source,
+                                        alreadySubscribed:
+                                            !!data.alreadySubscribed,
+                                    },
+                                }),
+                            );
+                        } catch (eventError) {
+                            console.error(
+                                "Newsletter success listener failed",
+                                eventError,
+                            );
+                        }
+
+                        // Existing subscribers are not new signups, so they
+                        // must not inflate the conversion rate.
+                        if (!data.alreadySubscribed) {
+                            trackEvent("newsletter_signup", { source });
+                        }
+                    } else if (messageEl) {
+                        messageEl.textContent =
+                            data.error ||
+                            "Subscription failed. Please try again.";
+                        messageEl.className =
+                            "mt-2 text-xs text-red-500 dark:text-red-400";
                         messageEl.classList.remove("hidden");
                     }
                 } catch (error) {
