@@ -9,6 +9,7 @@ should be able to open a single file and know what to do next.
 | [Notion reorganisation](./notion-reorganisation.md) | Ready to run, ~60–75 minutes | 11 Nov 2026 |
 | [Roadmap and backlog](./roadmap.md) | Living document; Locations now targets Directus | 2 Dec 2026 |
 | [Directus migration](./directus-migration.md) | Phase 1 live, two-week trial | 2 Dec 2026 |
+| [Listings and locations](./listings-and-locations.md) | Stage 0 complete; Stage 1 queued | 9 Dec 2026 |
 
 ## Convention
 

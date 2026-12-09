@@ -10,6 +10,8 @@ built HTML.
 ## Contents
 
 - [`plans/`](./plans/) — planning and strategy documents
+- [`migration-snapshots/`](./migration-snapshots/) — dated schema, baseline and
+  export snapshots taken before each risky migration step
 - [`research/`](./research/) — sourced research dossiers behind published content
 - [`seo/`](./seo/) — editorial worklists derived from Search Console data
 

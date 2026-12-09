@@ -22,7 +22,10 @@
     "seo:gsc-index": "node --env-file=.env scripts/seo/gsc-index.mjs",
     "seo:triage": "node --env-file=.env scripts/seo/triage.mjs",
     "seo:alts": "node --env-file=.env scripts/seo/alts.mjs",
-    "seo:body-links": "node --env-file=.env scripts/seo/body-links.mjs"
+    "seo:body-links": "node --env-file=.env scripts/seo/body-links.mjs",
+    "migration:snapshot": "node --env-file=.env scripts/migration/snapshot-directus.mjs",
+    "migration:baseline": "node scripts/migration/baseline-crawl.mjs",
+    "migration:capture": "node --env-file=.env scripts/migration/stage0-capture.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.10",

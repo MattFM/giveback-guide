@@ -7,6 +7,11 @@ dist/
 # Notion backups (written to the private backup repository, never committed here)
 backups/
 
+# Migration snapshots. These contain live credentials copied verbatim from
+# Directus flow operations (the publish flow's GitHub token in
+# operations.json/headers), so they must never be committed.
+docs/migration-snapshots/
+
 # dependencies
 node_modules/
 

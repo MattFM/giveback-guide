@@ -293,6 +293,12 @@ No-go if the build is fragile, the HTML conversion loses structure, or the writi
 
 ## 6. Phase 3 — Listings import
 
+> **Superseded (8 December 2026).** Phases 3, 4 and 5 are replaced by
+> [`listings-and-locations.md`](./listings-and-locations.md), which covers the
+> listings import, the shared Locations hierarchy and the Notion retirement in
+> one staged plan. The notes below are kept for the reasoning only; the new plan
+> is authoritative.
+
 **Gate:** Phase 1 and 2 stable.
 
 1. Import projects and stays as-is, including images, booking links, reviews, facilities and stay types.
@@ -307,6 +313,11 @@ No-go if the build is fragile, the HTML conversion loses structure, or the writi
 ---
 
 ## 7. Phase 4 — Locations hierarchy
+
+> **Superseded (8 December 2026).** See
+> [`listings-and-locations.md`](./listings-and-locations.md) §6. The model below
+> is kept as background; note that the `primary_location` idea was dropped in
+> favour of ordering on a junction.
 
 **Gate:** listings stable.
 
@@ -325,6 +336,10 @@ This is the risky one. Follow the change rules in section 10.
 ---
 
 ## 8. Phase 5 — Retire Notion
+
+> **Superseded (8 December 2026).** The retirement steps are folded into
+> [`listings-and-locations.md`](./listings-and-locations.md) Stage 7, once
+> listings and locations are both served from Directus.
 
 **Gate:** all content served from Directus.
 
