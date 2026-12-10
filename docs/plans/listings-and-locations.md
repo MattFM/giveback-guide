@@ -1,8 +1,8 @@
 # Listings and Locations Migration — Notion to Directus
 
-**Status:** Stage 6 complete (10 December 2026). Stage 7 awaiting approval.
+**Status:** Stage 6 deployed live (10 December 2026). Stage 7 waiting on a settling period.
 **Created:** 8 December 2026
-**Last updated:** 9 December 2026
+**Last updated:** 10 December 2026
 **Scope:** Move Projects, Stays and Trips out of Notion into Directus, with a shared
 Locations hierarchy, for every row regardless of status.
 **Supersedes:** Phases 3, 4 and 5 of [`directus-migration.md`](./directus-migration.md).
@@ -41,14 +41,17 @@ inferred rows are listed in `docs/migration/location-problems.md` for a skim and
 become follow-up 1 in §15. Every invariant is enforced by
 `pnpm migration:locations`, which rebuilds and verifies the tree.
 
-**Stage 6 is complete** (10 December 2026). The site reads every collection from
-Directus and builds 818 pages: 495 listings at their existing URLs, 139 location
-pages, and 585 redirects from the old hubs. All SEO checks pass and there are no
-broken internal links. Notion is now only a rollback copy.
+**Stage 6 is deployed live** (10 December 2026). The site reads every collection
+from Directus and builds 1,086 pages: 495 listings at their existing URLs, 407
+location pages, and 621 redirects. Live checks pass — listings, location pages,
+type lists and blog posts all return 200, old hubs 301 to the right place, and
+`/api/items.json` still carries all 495 saved-list ids. Notion remains configured
+as the rollback copy until Stage 7.
 
-**Next action.** Deploy Stage 6 behind the live site and check it there, then
-approve **Stage 7** — remove the Notion loader, the env vars and the legacy
-routes, and close the migration.
+**Next action.** Let it settle for a week or two with Notion still in place as a
+rollback path, then approve **Stage 7** — remove the Notion loader, the env vars
+and the legacy MDX files, and close the migration. Watch Search Console for
+redirect errors in the meantime.
 
 **Do not start without approval:**
 
@@ -1530,3 +1533,4 @@ first and the data chain to pass it in.
 | 10 Dec 2026 | 5 | Three post-review fixes. **Status pills** were grey in table view because `display_options.choices` still held the pilot defaults; both option lists are now written from a shared palette module (projects 10, stays 8, trips 13). **Facilities** became a `stay_facilities` taxonomy with a junction: 22 options, 261 links across 63 stays, matching the source exactly. **References** are now assigned automatically by a working Flow (Read → Script → Update), after the first attempt failed because the script sandbox has no database access. Verified a new row gets PRO-1183 and an explicitly supplied reference is left alone. Tabs, colours and the reference flow all confirmed. | Agent |
 | 10 Dec 2026 | 6 | Site cut over to Directus. New loaders for projects, stays, trips and locations; 25 files refactored off the Notion property shape; `/locations/` pages replace 585 country/locale hubs; 585 redirects generated from the Stage 0 baseline. Build 1,302 → 818 pages with all 495 listing URLs identical, 495 items in `items.json` with zero IDs lost, all SEO checks passing and zero broken internal links. Found and fixed two pre-existing bugs: the blog's pinned-listings query had been failing since Stage 4 (falling back to a snapshot), and stays had no date fields at all. Awaiting a live deploy check, then Stage 7. | Agent |
 | 10 Dec 2026 | 6 | Post-review fixes. Restored listing bodies (custom loaders need `set:html`, not `render()`), place pills, and rebuilt the hub rule so every country/nation with a listing has a page. Split `/locations/<place>/projects/` and `/stays/` with 24-per-page pagination. Redirects now generated after the build from 585 legacy URLs plus a committed list of every location page ever built, so a page that disappears is tombstoned rather than 404ing. Build 818 → 1,086 pages, 407 location pages, 1,055 sitemap URLs, 621 redirects, zero broken internal links. | Agent |
+| 10 Dec 2026 | 6 | Deployed. First workflow run was rejected by Cloudflare: two legacy wildcard rules (`/project/*`, `/stay/*`) sat early in `_redirects`, and Cloudflare counts every rule after the first wildcard against a 100-rule dynamic budget, so the 585 generated rules were refused. The generator now emits exact rules first and wildcards last. Second run deployed successfully. Live checks: home, listing, location overview, type list and blog all 200; small countries that previously had no page return 200; old hubs 301 to the correct type list; listing bodies and place pills present; `/api/items.json` 495 items, `PRO-28` intact. | Agent |
