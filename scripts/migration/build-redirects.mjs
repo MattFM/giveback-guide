@@ -119,10 +119,30 @@ const generated = [...rules.entries()]
 
 // ---- write -----------------------------------------------------------------
 
-const handWritten = readFileSync(path.join(root, "public", "_redirects"), "utf8").trimEnd();
+// Cloudflare counts every rule after the first wildcard against a 100-rule
+// dynamic budget and silently drops the rest. So exact rules must come first and
+// wildcards last, whatever order the hand-written file uses.
+const isDynamic = (line) => {
+  const source = line.trim().split(/\s+/)[0] ?? "";
+  return source.includes("*") || /:[A-Za-z]/.test(source);
+};
+
+const handLines = readFileSync(path.join(root, "public", "_redirects"), "utf8").trimEnd().split("\n");
+const handStatic = handLines.filter((line) => !line.trim() || line.trim().startsWith("#") || !isDynamic(line));
+const handDynamic = handLines.filter((line) => line.trim() && !line.trim().startsWith("#") && isDynamic(line));
+
 writeFileSync(
   path.join(dist, "_redirects"),
-  `${handWritten}\n\n# BEGIN generated — do not edit by hand\n${generated.join("\n")}\n# END generated\n`,
+  [
+    handStatic.join("\n"),
+    "",
+    "# BEGIN generated — do not edit by hand",
+    ...generated,
+    "# END generated",
+    "",
+    ...(handDynamic.length > 0 ? ["# Wildcard rules last: Cloudflare counts everything after the first one against a 100-rule budget.", ...handDynamic] : []),
+    "",
+  ].join("\n"),
 );
 
 // Record every page that exists now, so a future disappearance is detectable.
