@@ -7,31 +7,31 @@ import { excludeUkDuplicates, formatLocales, parseCountryList } from '@/lib/card
 interface Props { stay: any }
 const { stay } = Astro.props as Props;
 
-const countryArray = excludeUkDuplicates(parseCountryList(stay.data.properties.sCountry));
-const localeArray = parseCountryList(stay.data.properties.sLocale);
+const countryArray = excludeUkDuplicates(parseCountryList(stay.data.country));
+const localeArray = parseCountryList(stay.data.locale);
 ---
 
 <BaseCard>
   <div class="relative">
         <a
-          href={`/stays/${stay.data.properties.sSlug}/`}
+          href={`/stays/${stay.data.slug}/`}
           data-umami-event="stay_click"
-          data-umami-event-slug={stay.data.properties.sSlug}
+          data-umami-event-slug={stay.data.slug}
           data-umami-event-source_page={Astro.url.pathname}
         >
           <ResponsiveImage
             class="w-full rounded-lg h-64 mb-3 object-cover"
-            src={stay.data.properties.sImageURL1}
-            alt={stay.data.properties.sName}
+            src={stay.data.image}
+            alt={stay.data.name}
             preset="card"
             fallbackWidth={600}
-            transitionName={`stay-${stay.data.properties.sSlug}`}
+            transitionName={`stay-${stay.data.slug}`}
           />
           {
-            (stay.data.properties.sVerify || stay.data.properties.sFree) && (
+            (stay.data.verified || stay.data.free) && (
               <div class="absolute top-2 left-2 flex items-start gap-2">
-                <VerificationPill status={stay.data.properties.sVerify} />
-                {stay.data.properties.sFree && (
+                <VerificationPill status={stay.data.verified} />
+                {stay.data.free && (
                   <span class="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-amber-800 bg-amber-100 rounded-full border border-amber-200 shadow-sm">
                     <svg xmlns="http://www.w3.org/2000/svg" height="18px" viewBox="0 -960 960 960" width="18px" fill="currentColor">
                       <path d="M444-200h70v-50q50-9 86-39t36-89q0-42-24-77t-96-61q-60-20-83-35t-23-41q0-26 18.5-41t53.5-15q32 0 50 15.5t26 38.5l64-26q-11-35-40.5-61T516-710v-50h-70v50q-50 11-78 44t-28 74q0 47 27.5 76t86.5 50q63 23 87.5 41t24.5 47q0 33-23.5 48.5T486-314q-33 0-58.5-20.5T390-396l-66 26q14 48 43.5 77.5T444-252v52Zm36 120q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/>
@@ -63,16 +63,16 @@ const localeArray = parseCountryList(stay.data.properties.sLocale);
   </div>
   <h2 class="mb-2 text-lg sm:text-2xl font-medium tracking-tight text-gray-900 dark:text-white line-clamp-3">
     <a
-      href={`/stays/${stay.data.properties.sSlug}/`}
-      style={`view-transition-name: stay-title-${stay.data.properties.sSlug}`}
+      href={`/stays/${stay.data.slug}/`}
+      style={`view-transition-name: stay-title-${stay.data.slug}`}
       data-umami-event="stay_click"
-      data-umami-event-slug={stay.data.properties.sSlug}
+      data-umami-event-slug={stay.data.slug}
       data-umami-event-source_page={Astro.url.pathname}
     >
-      {stay.data.properties.sTitle}
+      {stay.data.title}
     </a>
   </h2>
   <p class="mt-2 text-sm font-normal text-gray-400 dark:text-gray-400">
-    {stay.data.properties.sName}
+    {stay.data.name}
   </p>
 </BaseCard>

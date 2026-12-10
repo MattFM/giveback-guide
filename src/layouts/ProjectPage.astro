@@ -18,24 +18,22 @@ import Breadcrumbs from "../components/layout/Breadcrumbs.astro";
 import SkimlinksScript from "../components/utility/SkimlinksScript.astro";
 import { getAllSearchTerms } from "../data/country-aliases";
 import { DESCRIPTION_MAX, buildTitle } from "../utils/seo";
+import { parseCountryList } from "../lib/card-rendering";
 import { itemPageSchema } from "../utils/schema";
 
 type Props = CollectionEntry<"projects">["data"];
 
-const { properties } = Astro.props;
-const title = buildTitle(properties.pTitle || "Default Title", {
+const properties = Astro.props as any;
+const title = buildTitle(properties.title || "Default Title", {
     alwaysBrand: true,
 });
-const image = properties.pImageURL || "/giveback-guide-placeholder.jpg"; // Fallback image
+const image = properties.image || "/giveback-guide-placeholder.jpg"; // Fallback image
 
-// Format pLocale as a comma-separated string
-const localeString = Array.isArray(properties.pLocale)
-    ? properties.pLocale.join(", ")
-    : properties.pLocale || "";
+const localeString = properties.locale || "";
 
 // Generate the description. The suffix fills a short SERP snippet, but is
 // dropped when it would spill past the point where Google truncates.
-const baseDescription = `Give back to the local community in ${localeString} by engaging with ${properties.pName} on your next trip.`;
+const baseDescription = `Give back to the local community in ${localeString} by engaging with ${properties.name} on your next trip.`;
 const descriptionSuffixes = [
     " See what they do and how you can visit.",
     " See how to visit.",
@@ -49,8 +47,8 @@ const description = baseDescription + descriptionSuffix;
 // A directory page, not the organisation's own page. The subject carries the
 // business's official URL; the page keeps the Give Back Guide canonical URL.
 const site = Astro.site ?? new URL("https://giveback.guide");
-const officialUrl = properties.pURL ?? undefined;
-const sameAs = [properties.pURL, properties.pInstagramURL].filter(
+const officialUrl = properties.url ?? undefined;
+const sameAs = [properties.url, properties.instagramUrl].filter(
     (value): value is string => Boolean(value),
 );
 
@@ -61,7 +59,7 @@ const schema = itemPageSchema({
     description,
     subject: {
         "@type": "Thing",
-        name: properties.pTitle,
+        name: properties.title,
         description,
         image: new URL(image, site).href,
         ...(officialUrl ? { url: officialUrl } : {}),
@@ -70,46 +68,22 @@ const schema = itemPageSchema({
 });
 
 const allProjects = await getCollection("projects");
-const actionId = String(
-    (properties as any).pID ?? (properties as any).pSlug ?? "",
-).trim();
+const actionId = String(properties.reference ?? properties.slug ?? "").trim();
 
 // Pick up to 3 related projects: matching by locale wins over matching by
 // country. Build O(1) lookup sets for the current project's locales /
 // countries so the per-project intersection is just \`Set.has()\`, and stop
 // once we have enough results.
-const currentTitle = properties.pTitle;
-const currentLocales = new Set<string>(
-    Array.isArray(properties.pLocale)
-        ? properties.pLocale
-        : properties.pLocale
-          ? [properties.pLocale]
-          : []
-);
-const currentCountries = new Set<string>(
-    Array.isArray(properties.pCountry)
-        ? properties.pCountry
-        : properties.pCountry
-          ? [properties.pCountry]
-          : []
-);
+const currentTitle = properties.title;
+const currentLocales = new Set<string>(parseCountryList(properties.locale));
+const currentCountries = new Set<string>(parseCountryList(properties.country));
 
 const relatedProjects: typeof allProjects = [];
 for (const project of allProjects) {
-    if (project.data.properties.pTitle === currentTitle) continue;
+    if (project.data.title === currentTitle) continue;
 
-    const rawLocales = project.data.properties.pLocale;
-    const rawCountries = project.data.properties.pCountry;
-    const projectLocales = Array.isArray(rawLocales)
-        ? rawLocales
-        : rawLocales
-          ? [rawLocales]
-          : [];
-    const projectCountries = Array.isArray(rawCountries)
-        ? rawCountries
-        : rawCountries
-          ? [rawCountries]
-          : [];
+    const projectLocales = parseCountryList(project.data.locale);
+    const projectCountries = parseCountryList(project.data.country);
 
     const localeMatch = projectLocales.some((l) => currentLocales.has(l));
     const countryMatch =
@@ -135,7 +109,7 @@ for (const project of allProjects) {
                         crumbs={[
                             { label: "Home", href: "/" },
                             { label: "Projects", href: "/projects/" },
-                            { label: properties.pName },
+                            { label: properties.name },
                         ]}
                     />
                 </section>
@@ -145,31 +119,30 @@ for (const project of allProjects) {
                     <ResponsiveImage
                         data-pagefind-meta="image[src], image_alt[alt]"
                         class="w-full drop-shadow-xl rounded-lg"
-                        src={properties.pImageURL ?? "/default-image.jpg"}
-                        alt={properties.pName}
+                        src={properties.image ?? "/default-image.jpg"}
+                        alt={properties.name}
                         fetchpriority="high"
                         loading="eager"
                         preset="hero"
-                        transitionName={`project-${properties.pSlug}`}
+                        transitionName={`project-${properties.slug}`}
                     />
                 </section>
 
                 <!-- Title and Info (now below gallery, full width) -->
                 <section class="py-6 px-4">
                     <ProjectMetadata
-                        operator={properties.pName}
-                        types={properties.pTypesNames}
-                        locales={properties.pLocale}
-                        countries={properties.pCountry}
-                        verificationStatus={properties.pVerify}
-                        isFree={!!properties.pFree}
+                        operator={properties.name}
+                        types={properties.types}
+                        locations={properties.locations}
+                        verificationStatus={properties.verified}
+                        isFree={!!properties.free}
                     >
                         <h1
                             class="mb-0 text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white"
                             data-pagefind-meta="title"
-                            style={`view-transition-name: project-title-${properties.pSlug}`}
+                            style={`view-transition-name: project-title-${properties.slug}`}
                         >
-                            {properties.pTitle}
+                            {properties.title}
                         </h1>
                     </ProjectMetadata>
                 </section>
@@ -181,51 +154,51 @@ for (const project of allProjects) {
                         <ActionBar
                             itemType="project"
                             itemId={actionId}
-                            listingSlug={properties.pSlug}
+                            listingSlug={properties.slug}
                             primaryLabel="Visit Website"
-                            primaryUrl={properties.pURL}
+                            primaryUrl={properties.url}
                             primaryIcon="external"
-                            instagramUrl={properties.pInstagramURL}
+                            instagramUrl={properties.instagramUrl}
                             getInvolvedHeading="Get Involved"
                             getInvolvedText={
-                                properties.pGetInvolved ||
+                                properties.getInvolved ||
                                 "Visit their website to learn more about this project and discover ways you can contribute or participate."
                             }
                             bookingHeading="Book your place"
                             bookingText="Reserve your stay with our trusted booking platforms. We may earn a small commission at no extra cost to you, helping us keep this platform free for everyone."
                             moreOptions={[
-                                ...(properties.pGYGURL
+                                ...(properties.gygUrl
                                     ? [
                                           {
                                               label: "GetYourGuide",
-                                              url: properties.pGYGURL,
+                                              url: properties.gygUrl,
                                               icon: "calendar",
                                           },
                                       ]
                                     : []),
-                                ...(properties.pViatorURL
+                                ...(properties.viatorUrl
                                     ? [
                                           {
                                               label: "Viator",
-                                              url: properties.pViatorURL,
+                                              url: properties.viatorUrl,
                                               icon: "calendar",
                                           },
                                       ]
                                     : []),
-                                ...(properties.pKlookURL
+                                ...(properties.klookUrl
                                     ? [
                                           {
                                               label: "Klook",
-                                              url: properties.pKlookURL,
+                                              url: properties.klookUrl,
                                               icon: "calendar",
                                           },
                                       ]
                                     : []),
-                                ...(properties.pMapsURL
+                                ...(properties.mapsUrl
                                     ? [
                                           {
                                               label: "View on Map",
-                                              url: properties.pMapsURL,
+                                              url: properties.mapsUrl,
                                               icon: "map",
                                           },
                                       ]
@@ -238,8 +211,8 @@ for (const project of allProjects) {
 
                 <!-- Impact Areas Section -->
                 {
-                    properties.pImpactsNames &&
-                        properties.pImpactsNames.length > 0 && (
+                    properties.impactAreas &&
+                        properties.impactAreas.length > 0 && (
                             <section class="py-6 px-4">
                                 <div class="flex items-center justify-between gap-4 mb-4">
                                     <div class="flex-1">
@@ -272,7 +245,7 @@ for (const project of allProjects) {
                                     </a>
                                 </div>
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    {properties.pImpactsNames.map(
+                                    {properties.impactAreas.map(
                                         (areaName: string) => (
                                             <ImpactAreaCard
                                                 name={areaName}
@@ -302,62 +275,62 @@ for (const project of allProjects) {
                             data-pagefind-body
                             data-pagefind-filter="type:project"
                         >
-                            <slot />
+                            <div set:html={properties.html} />
                             <!-- Hidden searchable metadata for improved search indexing -->
                             <div
                                 style="position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden;"
                                 aria-hidden="true"
                             >
                                 {
-                                    properties.pName && (
+                                    properties.name && (
                                         <span data-pagefind-meta="name">
-                                            {properties.pName}
+                                            {properties.name}
                                         </span>
                                     )
                                 }
                                 {
-                                    properties.pCountry && (
+                                    properties.country && (
                                         <span data-pagefind-meta="countries">
-                                            {Array.isArray(properties.pCountry)
-                                                ? properties.pCountry.flatMap(c => getAllSearchTerms(c)).join(", ")
-                                                : getAllSearchTerms(properties.pCountry).join(", ")}
+                                            {Array.isArray(properties.country)
+                                                ? properties.country.flatMap(c => getAllSearchTerms(c)).join(", ")
+                                                : getAllSearchTerms(properties.country).join(", ")}
                                         </span>
                                     )
                                 }
                                 {
-                                    Array.isArray(properties.pCountry)
-                                        ? properties.pCountry.map(country => (
+                                    Array.isArray(properties.country)
+                                        ? properties.country.map(country => (
                                             <span data-pagefind-filter={`country:${country}`}>{country}</span>
                                         ))
-                                        : <span data-pagefind-filter={`country:${properties.pCountry}`}>{properties.pCountry}</span>
+                                        : <span data-pagefind-filter={`country:${properties.country}`}>{properties.country}</span>
                                 }
                                 {
-                                    properties.pVerify && <span data-pagefind-filter="verified:true">Verified</span>
+                                    properties.verified && <span data-pagefind-filter="verified:true">Verified</span>
                                 }
                                 {
-                                    Array.isArray(properties.pTypesNames)
-                                        ? properties.pTypesNames.map(type => (
+                                    Array.isArray(properties.types)
+                                        ? properties.types.map(type => (
                                             <span data-pagefind-filter={`pType:${type}`}>{type}</span>
                                         ))
                                         : null
                                 }
                                 {
-                                    properties.pLocale && (
+                                    properties.locale && (
                                         <span data-pagefind-meta="locale">
-                                            {Array.isArray(properties.pLocale)
-                                                ? properties.pLocale.join(", ")
-                                                : properties.pLocale}
+                                            {Array.isArray(properties.locale)
+                                                ? properties.locale.join(", ")
+                                                : properties.locale}
                                         </span>
                                     )
                                 }
                                 {
-                                    Array.isArray(properties.pImpactsNames)
-                                        ? properties.pImpactsNames.map(area => (
+                                    Array.isArray(properties.impactAreas)
+                                        ? properties.impactAreas.map(area => (
                                             <span data-pagefind-filter={`impactAreas:${area}`}>{area}</span>
                                         ))
-                                        : properties.pImpactsNames && <span data-pagefind-filter={`impactAreas:${properties.pImpactsNames}`}>{properties.pImpactsNames}</span>
+                                        : properties.impactAreas && <span data-pagefind-filter={`impactAreas:${properties.impactAreas}`}>{properties.impactAreas}</span>
                                 }
-                                <span data-pagefind-meta="date">{properties.pPublished?.toISOString()}</span>
+                                <span data-pagefind-meta="date">{properties.published?.toISOString()}</span>
                             </div>
                         </article>
                     </div>
@@ -371,8 +344,8 @@ for (const project of allProjects) {
                 <!-- Verification Section -->
                 <section class="pt-3 pb-3 px-4">
                     <VerificationBox
-                        verificationStatus={properties.pVerify}
-                        testimonial={properties.pReview}
+                        verificationStatus={properties.verified}
+                        testimonial={properties.review}
                     />
                 </section>
 
@@ -437,51 +410,51 @@ for (const project of allProjects) {
                             <ActionBar
                                 itemType="project"
                                 itemId={actionId}
-                                listingSlug={properties.pSlug}
+                                listingSlug={properties.slug}
                                 primaryLabel="Visit Website"
-                                primaryUrl={properties.pURL}
+                                primaryUrl={properties.url}
                                 primaryIcon="external"
-                                instagramUrl={properties.pInstagramURL}
+                                instagramUrl={properties.instagramUrl}
                                 getInvolvedHeading="Get Involved"
                                 getInvolvedText={
-                                    properties.pGetInvolved ||
+                                    properties.getInvolved ||
                                     "Visit their website to learn more about this project and discover ways you can contribute or participate."
                                 }
                                 bookingHeading="Book your place"
                                 bookingText="When you book through these links, we may earn a small commission at no extra cost to you, helping us to keep this platform free for everyone."
                                 moreOptions={[
-                                    ...(properties.pGYGURL
+                                    ...(properties.gygUrl
                                         ? [
                                               {
                                                   label: "GetYourGuide",
-                                                  url: properties.pGYGURL,
+                                                  url: properties.gygUrl,
                                                   icon: "calendar",
                                               },
                                           ]
                                         : []),
-                                    ...(properties.pViatorURL
+                                    ...(properties.viatorUrl
                                         ? [
                                               {
                                                   label: "Viator",
-                                                  url: properties.pViatorURL,
+                                                  url: properties.viatorUrl,
                                                   icon: "calendar",
                                               },
                                           ]
                                         : []),
-                                    ...(properties.pKlookURL
+                                    ...(properties.klookUrl
                                         ? [
                                               {
                                                   label: "Klook",
-                                                  url: properties.pKlookURL,
+                                                  url: properties.klookUrl,
                                                   icon: "calendar",
                                               },
                                           ]
                                         : []),
-                                    ...(properties.pMapsURL
+                                    ...(properties.mapsUrl
                                         ? [
                                               {
                                                   label: "View on Map",
-                                                  url: properties.pMapsURL,
+                                                  url: properties.mapsUrl,
                                                   icon: "map",
                                               },
                                           ]

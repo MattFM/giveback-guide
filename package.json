@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/migration/build-redirects.mjs",
     "preview": "wrangler dev",
     "deploy": "pnpm run build && wrangler deploy",
     "astro": "astro",
@@ -25,7 +25,17 @@
     "seo:body-links": "node --env-file=.env scripts/seo/body-links.mjs",
     "migration:snapshot": "node --env-file=.env scripts/migration/snapshot-directus.mjs",
     "migration:baseline": "node scripts/migration/baseline-crawl.mjs",
-    "migration:capture": "node --env-file=.env scripts/migration/stage0-capture.mjs"
+    "migration:capture": "node --env-file=.env scripts/migration/stage0-capture.mjs",
+    "migration:extract": "node --env-file=.env scripts/migration/extract-notion.mjs",
+    "migration:geonames": "node scripts/migration/download-geonames.mjs",
+    "migration:locations": "node scripts/migration/location-inventory.mjs && node scripts/migration/build-locations.mjs && node scripts/migration/verify-locations.mjs",
+    "migration:canonical": "node scripts/migration/build-canonical.mjs && node scripts/migration/verify-canonical.mjs",
+    "directus:stage4": "node --env-file=.env scripts/directus/locations-schema.mjs && node --env-file=.env scripts/directus/listings-schema.mjs && node --env-file=.env scripts/directus/stage4-permissions.mjs && node --env-file=.env scripts/directus/stage4-check.mjs",
+    "migration:taxonomies": "node --env-file=.env scripts/migration/reconcile-taxonomies.mjs",
+    "migration:import": "node --env-file=.env scripts/migration/import-canonical.mjs",
+    "migration:verify-import": "node --env-file=.env scripts/migration/verify-import.mjs",
+    "migration:publish-import": "node --env-file=.env scripts/migration/publish-import.mjs",
+    "directus:references": "node --env-file=.env scripts/directus/assign-references.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.10",

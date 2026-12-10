@@ -10,32 +10,32 @@ interface Props {
 
 const { project } = Astro.props as Props;
 
-const countryArray = excludeUkDuplicates(parseCountryList(project.data.properties.pCountry));
-const localeArray = parseCountryList(project.data.properties.pLocale);
+const countryArray = excludeUkDuplicates(parseCountryList(project.data.country));
+const localeArray = parseCountryList(project.data.locale);
 ---
 
 <BaseCard>
   <div class="relative">
     <a
-      href={`/projects/${project.data.properties.pSlug}/`}
+      href={`/projects/${project.data.slug}/`}
       data-umami-event="project_click"
-      data-umami-event-slug={project.data.properties.pSlug}
+      data-umami-event-slug={project.data.slug}
       data-umami-event-source_page={Astro.url.pathname}
     >
       <ResponsiveImage
         class="w-full rounded-lg h-64 mb-3 object-cover"
-        src={project.data.properties.pImageURL}
-        alt={project.data.properties.pName}
+        src={project.data.image}
+        alt={project.data.name}
         preset="card"
         fallbackWidth={600}
-        transitionName={`project-${project.data.properties.pSlug}`}
+        transitionName={`project-${project.data.slug}`}
       />
 
       {
-        (project.data.properties.pVerify || project.data.properties.pFree) && (
+        (project.data.verified || project.data.free) && (
           <div class="absolute top-2 left-2 flex items-start gap-2">
-            <VerificationPill status={project.data.properties.pVerify} />
-            {project.data.properties.pFree && (
+            <VerificationPill status={project.data.verified} />
+            {project.data.free && (
               <span class="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-amber-800 bg-amber-100 rounded-full border border-amber-200 shadow-sm">
                 <svg xmlns="http://www.w3.org/2000/svg" height="18px" viewBox="0 -960 960 960" width="18px" fill="currentColor">
                   <path d="M444-200h70v644q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/>
@@ -67,16 +67,16 @@ const localeArray = parseCountryList(project.data.properties.pLocale);
     class="mb-2 text-lg sm:text-2xl font-medium tracking-tight text-gray-900 dark:text-white"
   >
     <a
-      href={`/projects/${project.data.properties.pSlug}/`}
-      style={`view-transition-name: project-title-${project.data.properties.pSlug}`}
+      href={`/projects/${project.data.slug}/`}
+      style={`view-transition-name: project-title-${project.data.slug}`}
       data-umami-event="project_click"
-      data-umami-event-slug={project.data.properties.pSlug}
+      data-umami-event-slug={project.data.slug}
       data-umami-event-source_page={Astro.url.pathname}
     >
-      {project.data.properties.pTitle}
+      {project.data.title}
     </a>
   </h2>
   <p class="mt-2 text-sm font-normal text-gray-400 dark:text-gray-400">
-    {project.data.properties.pName}
+    {project.data.name}
   </p>
 </BaseCard>

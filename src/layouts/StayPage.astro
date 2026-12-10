@@ -15,24 +15,22 @@ import Breadcrumbs from "../components/layout/Breadcrumbs.astro";
 import StockPhotoNotice from "../components/content/StockPhotoNotice.astro";
 import { getAllSearchTerms } from "../data/country-aliases";
 import { DESCRIPTION_MAX, buildTitle } from "../utils/seo";
+import { parseCountryList } from "../lib/card-rendering";
 import { itemPageSchema } from "../utils/schema";
 
 type Props = CollectionEntry<"stays">["data"];
 
-const { properties } = Astro.props;
-const title = buildTitle(properties.sTitle || "Default Title", {
+const properties = Astro.props as any;
+const title = buildTitle(properties.title || "Default Title", {
     alwaysBrand: true,
 });
-const image = properties.sImageURL1 || "/giveback-guide-placeholder.jpg"; // Fallback image
+const image = properties.image || "/giveback-guide-placeholder.jpg"; // Fallback image
 
-// Format pLocale as a comma-separated string
-const localeString = Array.isArray(properties.sLocale)
-    ? properties.sLocale.join(", ")
-    : properties.sLocale || "";
+const localeString = properties.locale || "";
 
 // Generate the description. The suffix fills a short SERP snippet, but is
 // dropped when it would spill past the point where Google truncates.
-const baseDescription = `Give back to the local community in ${localeString} by engaging with ${properties.sName} on your next trip.`;
+const baseDescription = `Give back to the local community in ${localeString} by engaging with ${properties.name} on your next trip.`;
 const descriptionSuffixes = [
     " See what they do and how you can visit.",
     " See how to visit.",
@@ -46,19 +44,19 @@ const description = baseDescription + descriptionSuffix;
 // A directory page, not the property's own page. The subject carries the
 // property's official URL; the page keeps the Give Back Guide canonical URL.
 const site = Astro.site ?? new URL("https://giveback.guide");
-const countryString = Array.isArray(properties.sCountry)
-    ? properties.sCountry.join(", ")
-    : properties.sCountry || "";
-const officialUrl = properties.sURL ?? properties.sOtherURL ?? undefined;
-const sameAs = [properties.sURL, properties.sOtherURL].filter(
+const countryString = Array.isArray(properties.country)
+    ? properties.country.join(", ")
+    : properties.country || "";
+const officialUrl = properties.url ?? properties.otherUrl ?? undefined;
+const sameAs = [properties.url, properties.otherUrl].filter(
     (value): value is string => Boolean(value),
 );
 const schemaImages = [
-    properties.sImageURL1,
-    properties.sImageURL2,
-    properties.sImageURL3,
+    properties.image,
+    properties.image2,
+    properties.image3,
 ].filter((value): value is string => Boolean(value));
-const amenities = properties.sFacilities.filter(Boolean);
+const amenities = properties.facilities.filter(Boolean);
 const address = {
     ...(localeString ? { addressLocality: localeString } : {}),
     ...(countryString ? { addressCountry: countryString } : {}),
@@ -71,7 +69,7 @@ const schema = itemPageSchema({
     description,
     subject: {
         "@type": "LodgingBusiness",
-        name: properties.sTitle,
+        name: properties.title,
         description,
         image:
             schemaImages.length > 0
@@ -95,46 +93,22 @@ const schema = itemPageSchema({
 });
 
 const allStays = await getCollection("stays");
-const actionId = String(
-    (properties as any).sID ?? (properties as any).sSlug ?? "",
-).trim();
+const actionId = String(properties.reference ?? properties.slug ?? "").trim();
 
 // Pick up to 3 related stays: matching by locale wins over matching by
 // country. Build O(1) lookup sets for the current stay's locales / countries
 // so the per-stay intersection is just `Set.has()`, and stop once we have
 // enough results.
-const currentTitle = properties.sTitle;
-const currentLocales = new Set<string>(
-    Array.isArray(properties.sLocale)
-        ? properties.sLocale
-        : properties.sLocale
-          ? [properties.sLocale]
-          : []
-);
-const currentCountries = new Set<string>(
-    Array.isArray(properties.sCountry)
-        ? properties.sCountry
-        : properties.sCountry
-          ? [properties.sCountry]
-          : []
-);
+const currentTitle = properties.title;
+const currentLocales = new Set<string>(parseCountryList(properties.locale));
+const currentCountries = new Set<string>(parseCountryList(properties.country));
 
 const relatedProjects: typeof allStays = [];
 for (const stay of allStays) {
-    if (stay.data.properties.sTitle === currentTitle) continue;
+    if (stay.data.title === currentTitle) continue;
 
-    const rawLocales = stay.data.properties.sLocale;
-    const rawCountries = stay.data.properties.sCountry;
-    const stayLocales = Array.isArray(rawLocales)
-        ? rawLocales
-        : rawLocales
-          ? [rawLocales]
-          : [];
-    const stayCountries = Array.isArray(rawCountries)
-        ? rawCountries
-        : rawCountries
-          ? [rawCountries]
-          : [];
+    const stayLocales = parseCountryList(stay.data.locale);
+    const stayCountries = parseCountryList(stay.data.country);
 
     const localeMatch = stayLocales.some((l) => currentLocales.has(l));
     const countryMatch =
@@ -150,19 +124,19 @@ for (const stay of allStays) {
 let facilitiesLeft: string[] = [];
 let facilitiesRight: string[] = [];
 if (
-    Array.isArray(properties.sFacilities) &&
-    properties.sFacilities.length > 0
+    Array.isArray(properties.facilities) &&
+    properties.facilities.length > 0
 ) {
-    const mid = Math.ceil(properties.sFacilities.length / 2);
-    facilitiesLeft = properties.sFacilities.slice(0, mid);
-    facilitiesRight = properties.sFacilities.slice(mid);
+    const mid = Math.ceil(properties.facilities.length / 2);
+    facilitiesLeft = properties.facilities.slice(0, mid);
+    facilitiesRight = properties.facilities.slice(mid);
 }
 
 const fallbackImage = "/giveback-guide-placeholder.jpg";
 const images = [
-    properties.sImageURL1,
-    properties.sImageURL2,
-    properties.sImageURL3,
+    properties.image,
+    properties.image2,
+    properties.image3,
 ].filter((img): img is string => Boolean(img)); // Remove undefined/null and type guard
 
 // Ensure we always have at least one image
@@ -184,7 +158,7 @@ if (images.length === 0) {
                         crumbs={[
                             { label: "Home", href: "/" },
                             { label: "Stays", href: "/stays/" },
-                            { label: properties.sName },
+                            { label: properties.name },
                         ]}
                     />
                 </section>
@@ -195,30 +169,29 @@ if (images.length === 0) {
                         data-pagefind-meta="image[src], image_alt[alt]"
                         class="w-full drop-shadow-xl rounded-lg"
                         src={images[0]}
-                        alt={properties.sName}
+                        alt={properties.name}
                         fetchpriority="high"
                         loading="eager"
                         preset="hero"
-                        transitionName={`stay-${properties.sSlug}`}
+                        transitionName={`stay-${properties.slug}`}
                     />
                 </section>
 
                 <!-- Title and Metadata -->
                 <section class="py-6 px-4">
                     <StayMetadata
-                        stayName={properties.sName}
-                        types={properties.sType}
-                        locales={properties.sLocale}
-                        countries={properties.sCountry}
-                        verificationStatus={properties.sVerify}
+                        stayName={properties.name}
+                        types={properties.types}
+                        locations={properties.locations}
+                        verificationStatus={properties.verified}
                         isFree={false}
                     >
                         <h1
                             class="mb-0 text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white"
                             data-pagefind-meta="title"
-                            style={`view-transition-name: stay-title-${properties.sSlug}`}
+                            style={`view-transition-name: stay-title-${properties.slug}`}
                         >
-                            {properties.sTitle}
+                            {properties.title}
                         </h1>
                     </StayMetadata>
                 </section>
@@ -230,56 +203,56 @@ if (images.length === 0) {
                             <ActionBar
                                 itemType="stay"
                                 itemId={actionId}
-                                listingSlug={properties.sSlug}
+                                listingSlug={properties.slug}
                                 primaryLabel="Official Website"
-                                primaryUrl={properties.sURL}
+                                primaryUrl={properties.url}
                                 primaryIcon="external"
                                 primaryHeading="Find out more and book"
                                 primaryText="Visit the official website for more information and to book your stay."
                                 bookingHeading="Other booking platforms"
                                 bookingText="We may earn a small commission at no extra cost to you, helping us keep this platform free for everyone."
                                 moreOptions={[
-                                    ...(properties.sBookingURL
+                                    ...(properties.bookingUrl
                                         ? [
                                               {
                                                   label: "Booking.com",
-                                                  url: properties.sBookingURL,
+                                                  url: properties.bookingUrl,
                                                   icon: "calendar",
                                               },
                                           ]
                                         : []),
-                                    ...(properties.sHotelsURL
+                                    ...(properties.hotelsUrl
                                         ? [
                                               {
                                                   label: "Hotels.com",
-                                                  url: properties.sHotelsURL,
+                                                  url: properties.hotelsUrl,
                                                   icon: "calendar",
                                               },
                                           ]
                                         : []),
-                                    ...(properties.sAgodaURL
+                                    ...(properties.agodaUrl
                                         ? [
                                               {
                                                   label: "Agoda",
-                                                  url: properties.sAgodaURL,
+                                                  url: properties.agodaUrl,
                                                   icon: "calendar",
                                               },
                                           ]
                                         : []),
-                                    ...(properties.sOtherURL
+                                    ...(properties.otherUrl
                                         ? [
                                               {
                                                   label: "Alternative Booking",
-                                                  url: properties.sOtherURL,
+                                                  url: properties.otherUrl,
                                                   icon: "calendar",
                                               },
                                           ]
                                         : []),
-                                    ...(properties.sMapsURL
+                                    ...(properties.mapsUrl
                                         ? [
                                               {
                                                   label: "View on Map",
-                                                  url: properties.sMapsURL,
+                                                  url: properties.mapsUrl,
                                                   icon: "map",
                                               },
                                           ]
@@ -292,8 +265,8 @@ if (images.length === 0) {
 
                 <!-- Impact Areas Section -->
                 {
-                    properties.sImpactsNames &&
-                        properties.sImpactsNames.length > 0 && (
+                    properties.impactAreas &&
+                        properties.impactAreas.length > 0 && (
                             <section class="py-6 px-4">
                                 <div class="flex items-center justify-between gap-4 mb-4">
                                     <div class="flex-1">
@@ -326,7 +299,7 @@ if (images.length === 0) {
                                     </a>
                                 </div>
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    {properties.sImpactsNames.map(
+                                    {properties.impactAreas.map(
                                         (areaName: string) => (
                                             <ImpactAreaCard
                                                 name={areaName}
@@ -409,80 +382,80 @@ if (images.length === 0) {
                             data-pagefind-body
                             data-pagefind-filter="type:stay"
                         >
-                            <slot />
+                            <div set:html={properties.html} />
                             <!-- Hidden searchable metadata for improved search indexing -->
                             <div
                                 style="position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden;"
                                 aria-hidden="true"
                             >
                                 {
-                                    properties.sName && (
-                                        <span data-pagefind-meta="name">{properties.sName}</span>
+                                    properties.name && (
+                                        <span data-pagefind-meta="name">{properties.name}</span>
                                     )
                                 }
                                 {
-                                    properties.sName && (
+                                    properties.name && (
                                         <span data-pagefind-meta="organiser">
-                                            {properties.sName}
+                                            {properties.name}
                                         </span>
                                     )
                                 }
                                 {
-                                    properties.sCountry && (
+                                    properties.country && (
                                         <span data-pagefind-meta="countries">
-                                            {Array.isArray(properties.sCountry)
-                                                ? properties.sCountry
+                                            {Array.isArray(properties.country)
+                                                ? properties.country
                                                       .flatMap((c) =>
                                                           getAllSearchTerms(c),
                                                       )
                                                       .join(", ")
                                                 : getAllSearchTerms(
-                                                      properties.sCountry,
+                                                      properties.country,
                                                   ).join(", ")}
                                         </span>
                                     )
                                 }
                                 {
-                                    Array.isArray(properties.sCountry)
-                                        ? properties.sCountry.map(country => (
+                                    Array.isArray(properties.country)
+                                        ? properties.country.map(country => (
                                             <span data-pagefind-filter={`country:${country}`}>{country}</span>
                                         ))
-                                        : properties.sCountry ? <span data-pagefind-filter={`country:${properties.sCountry}`}>{properties.sCountry}</span> : null
+                                        : properties.country ? <span data-pagefind-filter={`country:${properties.country}`}>{properties.country}</span> : null
                                 }
                                 {
-                                    properties.sVerify && <span data-pagefind-filter="verified:true">Verified</span>
+                                    properties.verified && <span data-pagefind-filter="verified:true">Verified</span>
                                 }
                                 {
-                                    Array.isArray(properties.sType)
-                                        ? properties.sType.map(type => (
+                                    Array.isArray(properties.types)
+                                        ? properties.types.map(type => (
                                             <span data-pagefind-filter={`sType:${type}`}>{type}</span>
                                         ))
                                         : null
                                 }
                                 {
-                                    Array.isArray(properties.sFacilities)
-                                        ? properties.sFacilities.map(facility => (
+                                    Array.isArray(properties.facilities)
+                                        ? properties.facilities.map(facility => (
                                             <span data-pagefind-filter={`sFacilities:${facility}`}>{facility}</span>
                                         ))
                                         : null
                                 }
                                 {
-                                    properties.sLocale && (
+                                    properties.locale && (
                                         <span data-pagefind-meta="locale">
-                                            {Array.isArray(properties.sLocale)
-                                                ? properties.sLocale.join(", ")
-                                                : properties.sLocale}
+                                            {false
+                                                ? properties.locale.join(", ")
+                                                : properties.locale}
                                         </span>
                                     )
                                 }
                                 {
-                                    Array.isArray(properties.sImpactsNames)
-                                        ? properties.sImpactsNames.map(area => (
+                                    Array.isArray(properties.impactAreas)
+                                        ? properties.impactAreas.map(area => (
                                             <span data-pagefind-filter={`impactAreas:${area}`}>{area}</span>
                                         ))
-                                        : properties.sImpactsNames && <span data-pagefind-filter={`impactAreas:${properties.sImpactsNames}`}>{properties.sImpactsNames}</span>
+                                        : properties.impactAreas && <span data-pagefind-filter={`impactAreas:${properties.impactAreas}`}>{properties.impactAreas}</span>
                                 }
-                                <span data-pagefind-meta="date">{properties.sPublished?.toISOString()}</span>
+                                <span data-pagefind-meta="date">{properties.published?.toISOString()}</span>
                             </div>
                         </article>
                     </div>
@@ -495,7 +468,7 @@ if (images.length === 0) {
 
                 <!-- Stock Photo Notice -->
                 {
-                    properties.sStockPhoto && (
+                    properties.stockPhoto && (
                         <section class="pt-3 pb-3 px-4">
                             <StockPhotoNotice />
                         </section>
@@ -505,8 +478,8 @@ if (images.length === 0) {
                 <!-- Verification Section -->
                 <section class="pt-3 pb-3 px-4">
                     <VerificationBox
-                        verificationStatus={properties.sVerify}
-                        testimonial={properties.sReview}
+                        verificationStatus={properties.verified}
+                        testimonial={properties.review}
                     />
                 </section>
 
@@ -571,56 +544,56 @@ if (images.length === 0) {
                             <ActionBar
                                 itemType="stay"
                                 itemId={actionId}
-                                listingSlug={properties.sSlug}
+                                listingSlug={properties.slug}
                                 primaryLabel="Official Website"
-                                primaryUrl={properties.sURL}
+                                primaryUrl={properties.url}
                                 primaryIcon="external"
                                 primaryHeading="Find out more and book"
                                 primaryText="Visit the official website for more information and to book your stay."
                                 bookingHeading="Other booking platforms"
                                 bookingText="When you book through these links, we may earn a small commission at no extra cost to you, helping us to keep this platform free for everyone."
                                 moreOptions={[
-                                    ...(properties.sBookingURL
+                                    ...(properties.bookingUrl
                                         ? [
                                               {
                                                   label: "Booking.com",
-                                                  url: properties.sBookingURL,
+                                                  url: properties.bookingUrl,
                                                   icon: "calendar",
                                               },
                                           ]
                                         : []),
-                                    ...(properties.sHotelsURL
+                                    ...(properties.hotelsUrl
                                         ? [
                                               {
                                                   label: "Hotels.com",
-                                                  url: properties.sHotelsURL,
+                                                  url: properties.hotelsUrl,
                                                   icon: "calendar",
                                               },
                                           ]
                                         : []),
-                                    ...(properties.sAgodaURL
+                                    ...(properties.agodaUrl
                                         ? [
                                               {
                                                   label: "Agoda",
-                                                  url: properties.sAgodaURL,
+                                                  url: properties.agodaUrl,
                                                   icon: "calendar",
                                               },
                                           ]
                                         : []),
-                                    ...(properties.sOtherURL
+                                    ...(properties.otherUrl
                                         ? [
                                               {
                                                   label: "Alternative Booking",
-                                                  url: properties.sOtherURL,
+                                                  url: properties.otherUrl,
                                                   icon: "calendar",
                                               },
                                           ]
                                         : []),
-                                    ...(properties.sMapsURL
+                                    ...(properties.mapsUrl
                                         ? [
                                               {
                                                   label: "View on Map",
-                                                  url: properties.sMapsURL,
+                                                  url: properties.mapsUrl,
                                                   icon: "map",
                                               },
                                           ]

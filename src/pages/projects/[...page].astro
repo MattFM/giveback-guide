@@ -13,8 +13,8 @@ export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
 
   // Sort projects by pPublished date (descending order)
   const sortedEntries = entries.sort((a, b) => {
-    const dateA = a.data.properties.pPublished || new Date(0);
-    const dateB = b.data.properties.pPublished || new Date(0);
+    const dateA = a.data.published || new Date(0);
+    const dateB = b.data.published || new Date(0);
     return dateB.getTime() - dateA.getTime(); // Most recent first
   });
 
@@ -38,8 +38,8 @@ const schema = itemListSchema({
   url: new URL(Astro.url.pathname, site).href,
   name: "Regenerative Travel Projects",
   items: page.data.map((project) => ({
-    name: project.data.properties.pTitle,
-    url: `/projects/${project.data.properties.pSlug}/`,
+    name: project.data.title,
+    url: `/projects/${project.data.slug}/`,
   })),
   start: page.start,
   total: page.total,

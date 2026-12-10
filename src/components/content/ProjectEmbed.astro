@@ -13,7 +13,7 @@ const { slug } = Astro.props;
 // Fetch all projects and find the one with matching slug
 // Note: Using getCollection + filter instead of getEntry due to Notion loader compatibility
 const allProjects = await getCollection('projects');
-const project = allProjects.find(p => p.data.properties.pSlug === slug);
+const project = allProjects.find(p => p.data.slug === slug);
 
 // If project doesn't exist, fail the build with a clear error
 if (!project) {
@@ -23,20 +23,20 @@ if (!project) {
   );
 }
 
-const props = project.data.properties;
+const props = project.data;
 
-const countries = excludeUkDuplicates(parseCountryList(props.pCountry));
-const locales = parseCountryList(props.pLocale);
-const excerpt = getExcerpt(props.pReview);
+const countries = excludeUkDuplicates(parseCountryList(props.country));
+const locales = parseCountryList(props.locale);
+const excerpt = getExcerpt(props.review);
 ---
 
 <div 
   class="not-prose my-6 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm hover:shadow-md transition-shadow duration-200"
   role="article"
-  aria-label={`Featured project: ${props.pTitle}`}
+  aria-label={`Featured project: ${props.title}`}
 >
   <a 
-    href={`/projects/${props.pSlug}/`}
+    href={`/projects/${props.slug}/`}
     class="flex flex-row gap-3 sm:gap-4 p-3 sm:p-4 group"
     style="text-decoration: none;"
   >
@@ -44,7 +44,7 @@ const excerpt = getExcerpt(props.pReview);
     <div class="flex-shrink-0 w-24 sm:w-40 h-24 sm:h-28 overflow-hidden rounded-md bg-gray-200 dark:bg-gray-700">
       <img
         class="w-full h-full object-cover"
-        src={props.pImageURL ?? '/giveback-guide-placeholder.jpg'}
+        src={props.image ?? '/giveback-guide-placeholder.jpg'}
         alt=""
         loading="lazy"
       />
@@ -72,12 +72,12 @@ const excerpt = getExcerpt(props.pReview);
 
       {/* Title */}
       <h3 class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors line-clamp-2 mb-1">
-        {props.pTitle}
+        {props.title}
       </h3>
 
       {/* Operator */}
       <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mb-1 sm:mb-2">
-        {props.pName}
+        {props.name}
       </p>
 
       {/* Excerpt */}

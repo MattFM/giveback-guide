@@ -13,7 +13,7 @@ const { slug } = Astro.props;
 // Fetch all stays and find the one with matching slug
 // Note: Using getCollection + filter instead of getEntry due to Notion loader compatibility
 const allStays = await getCollection('stays');
-const stay = allStays.find(s => s.data.properties.sSlug === slug);
+const stay = allStays.find(s => s.data.slug === slug);
 
 // If stay doesn't exist, fail the build with a clear error
 if (!stay) {
@@ -23,20 +23,20 @@ if (!stay) {
   );
 }
 
-const props = stay.data.properties;
+const props = stay.data;
 
-const countries = excludeUkDuplicates(parseCountryList(props.sCountry));
-const locales = parseCountryList(props.sLocale);
-const excerpt = getExcerpt(props.sReview);
+const countries = excludeUkDuplicates(parseCountryList(props.country));
+const locales = parseCountryList(props.locale);
+const excerpt = getExcerpt(props.review);
 ---
 
 <div 
   class="not-prose my-6 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm hover:shadow-md transition-shadow duration-200"
   role="article"
-  aria-label={`Featured stay: ${props.sTitle}`}
+  aria-label={`Featured stay: ${props.title}`}
 >
   <a 
-    href={`/stays/${props.sSlug}/`}
+    href={`/stays/${props.slug}/`}
     class="flex flex-row gap-3 sm:gap-4 p-3 sm:p-4 group"
     style="text-decoration: none;"
   >
@@ -44,7 +44,7 @@ const excerpt = getExcerpt(props.sReview);
     <div class="flex-shrink-0 w-24 sm:w-40 h-24 sm:h-28 overflow-hidden rounded-md bg-gray-200 dark:bg-gray-700">
       <img
         class="w-full h-full object-cover"
-        src={props.sImageURL1 ?? '/giveback-guide-placeholder.jpg'}
+        src={props.image ?? '/giveback-guide-placeholder.jpg'}
         alt=""
         loading="lazy"
       />
@@ -72,12 +72,12 @@ const excerpt = getExcerpt(props.sReview);
 
       {/* Title */}
       <h3 class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors line-clamp-2 mb-1">
-        {props.sTitle}
+        {props.title}
       </h3>
 
       {/* Operator/Property Name */}
       <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mb-1 sm:mb-2">
-        {props.sName}
+        {props.name}
       </p>
 
       {/* Excerpt */}

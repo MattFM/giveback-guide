@@ -30,25 +30,25 @@ const stays = await getCollection("stays");
 
 const allPTypes = [...new Set(
   projects.flatMap((p) =>
-    Array.isArray(p.data.properties.pTypesNames)
-      ? p.data.properties.pTypesNames
-      : [p.data.properties.pTypesNames]
+    Array.isArray(p.data.types)
+      ? p.data.types
+      : [p.data.types]
   ).filter(Boolean)
 )].sort();
 
 const allSTypes = [...new Set(
   stays.flatMap((s) =>
-    Array.isArray(s.data.properties.sType)
-      ? s.data.properties.sType
-      : [s.data.properties.sType]
+    Array.isArray(s.data.types)
+      ? s.data.types
+      : [s.data.types]
   ).filter(Boolean)
 )].sort();
 
 const allSFacilities = [...new Set(
   stays.flatMap((s) =>
-    Array.isArray(s.data.properties.sFacilities)
-      ? s.data.properties.sFacilities
-      : [s.data.properties.sFacilities]
+    Array.isArray(s.data.facilities)
+      ? s.data.facilities
+      : [s.data.facilities]
   ).filter(Boolean)
 )].sort();
 ---

@@ -16,8 +16,8 @@
 interface Props {
   operator?: string;
   types?: string[];
-  locales?: string[];
-  countries?: string[];
+  /** Places this listing is tagged with, most specific first. */
+  locations?: Array<{ path: string; name: string }>;
   verificationStatus?: any;
   isFree?: boolean;
 }
@@ -25,13 +25,13 @@ interface Props {
 const {
   operator,
   types = [],
-  locales = [],
-  countries = [],
+  locations = [],
   verificationStatus = null,
   isFree = false
 } = Astro.props;
 
 import { getAliasAcknowledgment } from '../../data/country-aliases';
+import { resolveLocationHref } from '../../lib/location-hubs';
 import VerificationPill from './VerificationPill.astro';
 
 // Helper function to format array with ampersands
@@ -58,13 +58,17 @@ function formatWithAmpersand(items: string[]): (string | { text: string; isPill:
 
 const operatorFormatted = operator ? [{ text: operator, isPill: true }] : [];
 const typesFormatted = formatWithAmpersand(types);
-const localesFormatted = formatWithAmpersand(locales);
-const countriesFormatted = formatWithAmpersand(countries);
 
-const hasMetadata = operator || types.length > 0 || locales.length > 0 || countries.length > 0;
+const locationNames = locations.map((place) => place.name);
 
-// Determine if we should use simple comma format for locations (single locale + single country)
-const useSimpleLocationFormat = locales.length === 1 && countries.length === 1;
+// Places below the hub threshold link to their nearest built ancestor rather
+// than to a page that does not exist.
+const placeLinks = await Promise.all(
+  locations.map(async (place) => ({ name: place.name, href: await resolveLocationHref(place.path) })),
+);
+
+const hasMetadata = Boolean(operator) || types.length > 0 || locations.length > 0;
+
 ---
 
 <!-- Status Badges (Verified & Free) - Render above where this component is placed -->
@@ -93,7 +97,7 @@ const useSimpleLocationFormat = locales.length === 1 && countries.length === 1;
         ? item 
         : <span class="inline-flex items-center px-2 py-0.5 text-sm font-medium text-gray-700 bg-gray-100 rounded-md dark:text-gray-300 dark:bg-gray-700">{item.text}</span>
     ))}
-    {operator && (types.length > 0 || locales.length > 0 || countries.length > 0) && ' is '}
+    {operator && (types.length > 0 || locations.length > 0) && ' is '}
     {types.length > 0 && (
       <>
         {types.length === 1 ? 'a ' : ''}
@@ -104,71 +108,32 @@ const useSimpleLocationFormat = locales.length === 1 && countries.length === 1;
         ))}
       </>
     )}
-    {types.length > 0 && (locales.length > 0 || countries.length > 0) && ' in '}
+    {types.length > 0 && locations.length > 0 && ' in '}
     
-    {/* Location formatting - two styles depending on complexity */}
-    {useSimpleLocationFormat ? (
-      /* Simple format: "Brighton, UK" for single locale + country */
+    {/* Each place links to its own location page. */}
+    {locations.length > 0 && (
       <>
-        <a 
-          href={`/projects/${countries[0].toLowerCase().replace(/\s+/g, '-')}/${locales[0].toLowerCase().replace(/\s+/g, '-')}`}
-          class="inline-flex items-center px-2 py-0.5 text-sm font-medium rounded-md hover:bg-purple-100 transition-colors border"
-          style="background-color: #E9D5FF; color: #7353D4; border-color: #C084FC;"
-        >
-          {locales[0]}
-        </a>
-        <span>, </span>
-        <a 
-          href={`/projects/${countries[0].toLowerCase().replace(/\s+/g, '-')}`}
-          class="inline-flex items-center px-2 py-0.5 text-sm font-medium rounded-md hover:bg-purple-100 transition-colors border"
-          style="background-color: #E9D5FF; color: #7353D4; border-color: #C084FC;"
-        >
-          {countries[0]}
-        </a>
-      </>
-    ) : (
-      /* Complex format: "in X & Y in A & B" for multiple locations */
-      <>
-        {locales.length > 0 && (
+        {placeLinks.map((place, index) => (
           <>
-            {localesFormatted.map((item, index) => (
-              typeof item === 'string' 
-                ? item 
-                : <a 
-                    href={`/projects/${countries[0]?.toLowerCase().replace(/\s+/g, '-') || 'all'}/${item.text.toLowerCase().replace(/\s+/g, '-')}`}
-                    class="inline-flex items-center px-2 py-0.5 text-sm font-medium rounded-md hover:bg-purple-100 transition-colors border"
-                    style="background-color: #E9D5FF; color: #7353D4; border-color: #C084FC;"
-                  >
-                    {item.text}
-                  </a>
-            ))}
+            {index > 0 && (index === placeLinks.length - 1 ? " and " : ", ")}
+            <a
+              href={place.href}
+              class="inline-flex items-center px-2 py-0.5 text-sm font-medium rounded-md hover:bg-purple-100 transition-colors border"
+              style="background-color: #E9D5FF; color: #7353D4; border-color: #C084FC;"
+            >
+              {place.name}
+            </a>
           </>
-        )}
-        {locales.length > 0 && countries.length > 0 && ' in '}
-        {countries.length > 0 && (
-          <>
-            {countriesFormatted.map((item) => (
-              typeof item === 'string' 
-                ? item 
-                : <a 
-                    href={`/projects/${item.text.toLowerCase().replace(/\s+/g, '-')}`}
-                    class="inline-flex items-center px-2 py-0.5 text-sm font-medium rounded-md hover:bg-purple-100 transition-colors border"
-                    style="background-color: #E9D5FF; color: #7353D4; border-color: #C084FC;"
-                  >
-                    {item.text}
-                  </a>
-            ))}
-          </>
-        )}
+        ))}
       </>
     )}.
   </p>
 )}
 
 {/* Alias acknowledgment - shows italicised line for countries with indigenous/endonym names */}
-{countries.length > 0 && (
+{locationNames.length > 0 && (
   <div class="mt-2 space-y-1">
-    {countries.map(country => {
+    {locationNames.map(country => {
       const acknowledgment = getAliasAcknowledgment(country);
       return acknowledgment ? (
         <p class="text-sm text-gray-500 dark:text-gray-400 italic">

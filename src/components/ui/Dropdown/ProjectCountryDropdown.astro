@@ -2,46 +2,46 @@
 import { getCollection } from "astro:content";
 import BaseSelectDropdown from "./BaseSelectDropdown.astro";
 
-const slugify = (s: string) =>
-  s.toLowerCase().trim().replace(/\s+/g, "-");
+/**
+ * Browse by country.
+ *
+ * Lists the country and nation locations that actually hold listings and links
+ * to their shared location page, which shows projects and stays together.
+ */
+const [locations, projects, stays] = await Promise.all([
+  getCollection("locations"),
+  getCollection("projects"),
+  getCollection("stays"),
+]);
 
-// Single getCollection call. Both `currentCountry` (URL probe) and
-// `uniqueCountries` (dropdown items) are derived from the same result,
-// so we don't pay for an extra round-trip through the content layer.
-const projects = await getCollection("projects");
+const within = (locationPath: string) =>
+  (listing: { data: { locations: Array<{ path: string }> } }) =>
+    listing.data.locations.some(
+      (tagged) => tagged.path === locationPath || tagged.path.startsWith(`${locationPath}/`),
+    );
 
-const validCountrySlugs = new Set<string>();
-const uniqueCountries = new Set<string>();
-for (const project of projects) {
-  const raw = project.data.properties.pCountry;
-  const countries = Array.isArray(raw) ? raw : [raw];
-  for (const country of countries) {
-    if (typeof country !== "string" || country.length === 0) continue;
-    uniqueCountries.add(country);
-    validCountrySlugs.add(slugify(country));
-  }
-}
-
-const potentialCountry = Astro.url.pathname.split("/")[2] ?? "";
-const currentCountry = validCountrySlugs.has(potentialCountry)
-  ? potentialCountry
-  : null;
-
-const items = [...uniqueCountries]
-  .sort((a, b) => a.localeCompare(b))
-  .map((country) => {
-    const countrySlug = slugify(country);
+const countries = locations
+  .filter((location) => location.data.depth === 1 || location.data.type === "nation")
+  .map((location) => {
+    const match = within(location.data.path);
     return {
-      name: country,
-      slug: countrySlug,
-      url: `/projects/${countrySlug}`,
+      path: location.data.path,
+      name: location.data.name,
+      count: projects.filter(match).length + stays.filter(match).length,
     };
-  });
+  })
+  .filter((country) => country.count > 0)
+  .sort((a, b) => a.name.localeCompare(b.name));
+
+const items = countries.map((country) => ({
+  name: country.name,
+  slug: country.path,
+  url: `/locations/${country.path}/`,
+}));
+
+const current = countries.find((country) =>
+  Astro.url.pathname.startsWith(`/locations/${country.path}/`),
+)?.path;
 ---
 
-<BaseSelectDropdown
-  items={items}
-  currentItem={currentCountry}
-  placeholder="Countries"
-  id="project-countries"
-/>
+<BaseSelectDropdown items={items} currentItem={current ?? null} placeholder="Countries" />

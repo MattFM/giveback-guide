@@ -1,21 +1,17 @@
 ---
 import { type CollectionEntry, getCollection } from 'astro:content';
 import StayPage from '../../layouts/StayPage.astro';
-import { render } from 'astro:content';
 
 export async function getStaticPaths() {
 	const stays = await getCollection('stays');
 	return stays.map((stay) => ({
-		params: { slug: stay.data.properties.sSlug },
+		params: { slug: stay.data.slug },
 		props: stay,
 	}));
 }
 type Props = CollectionEntry<'stays'>;
 
 const stay = Astro.props;
-const { Content } = await render(stay);
 ---
 
-<StayPage {...stay.data}>
-	<Content />
-</StayPage>
+<StayPage {...stay.data} />

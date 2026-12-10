@@ -39,9 +39,10 @@ export interface DirectusListing {
   title: string;
   slug: string;
   image: string | null;
-  review: string | null;
-  country: string | null;
-  locale: string | null;
+  /** Junction rows; the loader turns these into display place strings. */
+  locations?: Array<{ sort?: number; locations_id?: { id?: number } | number | null }> | null;
+  country?: string | null;
+  locale?: string | null;
 }
 
 export interface DirectusBlogPost {

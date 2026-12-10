@@ -27,6 +27,7 @@
 import type { CollectionEntry } from "astro:content";
 import { getCollection } from "astro:content";
 import { excludeUkDuplicates, formatLocales } from "../lib/card-rendering";
+import { resolveLocationHref } from "../lib/location-hubs";
 
 export interface Destination {
     country: string;
@@ -141,6 +142,8 @@ interface ListingRow {
     countries: string[];
     places: Set<string>;
     published: number;
+    /** First tagged location, used for the "see all" hub link. */
+    locationPath: string | null;
 }
 
 /**
@@ -182,35 +185,37 @@ async function loadListings(): Promise<ListingRow[]> {
 
     return [
         ...projects.map((project: CollectionEntry<"projects">): ListingRow => {
-            const props = project.data.properties;
-            const countries = splitPlaces(props.pCountry);
-            const locales = splitPlaces(props.pLocale);
+            const data = project.data;
+            const countries = splitPlaces(data.country);
+            const locales = splitPlaces(data.locale);
             return {
                 kind: "project",
-                title: props.pTitle,
-                slug: props.pSlug,
-                href: `/projects/${props.pSlug}/`,
-                image: props.pImageURL || "/giveback-guide-placeholder.jpg",
+                title: data.title,
+                slug: data.slug,
+                href: `/projects/${data.slug}/`,
+                image: data.image || "/giveback-guide-placeholder.jpg",
                 place: placeLabel(countries, locales),
                 countries,
                 places: placeSet([...countries, ...locales]),
-                published: (props.pPublished ?? new Date(0)).getTime(),
+                published: (data.published ?? new Date(0)).getTime(),
+                locationPath: data.locations[0]?.path ?? null,
             };
         }),
         ...stays.map((stay: CollectionEntry<"stays">): ListingRow => {
-            const props = stay.data.properties;
-            const countries = splitPlaces(props.sCountry);
-            const locales = splitPlaces(props.sLocale);
+            const data = stay.data;
+            const countries = splitPlaces(data.country);
+            const locales = splitPlaces(data.locale);
             return {
                 kind: "stay",
-                title: props.sTitle,
-                slug: props.sSlug,
-                href: `/stays/${props.sSlug}/`,
-                image: props.sImageURL1 || "/giveback-guide-placeholder.jpg",
+                title: data.title,
+                slug: data.slug,
+                href: `/stays/${data.slug}/`,
+                image: data.image || "/giveback-guide-placeholder.jpg",
                 place: placeLabel(countries, locales),
                 countries,
                 places: placeSet([...countries, ...locales]),
-                published: (props.sPublished ?? new Date(0)).getTime(),
+                published: (data.published ?? new Date(0)).getTime(),
+                locationPath: data.locations[0]?.path ?? null,
             };
         }),
     ];
@@ -247,18 +252,11 @@ export async function findRelatedListings(
 
     if (matched.length === 0) return { listings: [], hub: null };
 
-    // The hub link comes from the top match, so that collection and country
-    // are guaranteed to have a page of their own.
+    // The hub link points at the listing's own location page, which is shared by
+    // projects and stays since the location migration.
     const top = matched[0].row;
-    const country = top.countries[0];
-    const hub = country
-        ? {
-              href:
-                  top.kind === "project"
-                      ? `/projects/${slugify(country)}/`
-                      : `/stays/${slugify(country)}/`,
-              label: country,
-          }
+    const hub = top.locationPath
+        ? { href: await resolveLocationHref(top.locationPath), label: top.countries[0] ?? "See all" }
         : null;
 
     return {

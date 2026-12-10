@@ -33,12 +33,12 @@ const SITEMAP_EXCLUDED_PREFIXES = [
 ];
 
 /**
- * Page 2+ of a country or locale hub. These pages carry `noindex, follow`
- * (T11.9), so they should not be submitted in the sitemap either. The
- * collection indexes (`/projects/2/`) are deliberately not matched: they keep
- * their generated titles and stay indexable.
+ * Page 2+ of a location listing. These pages carry `noindex, follow` (T11.9),
+ * so they should not be submitted in the sitemap either. The collection indexes
+ * (`/projects/2/`) are deliberately not matched: they keep their generated titles
+ * and stay indexable.
  */
-const PAGINATED_HUB = /^\/(projects|stays)\/(?:[^/]+\/)+\d+\/$/;
+const PAGINATED_HUB = /^\/(projects|stays|locations)\/(?:[^/]+\/)+\d+\/$/;
 
 // https://astro.build/config
 export default defineConfig({

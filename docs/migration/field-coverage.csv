@@ -1,0 +1,87 @@
+collection,property,type,filled,total
+projects,pID,unique_id,1089,1089
+projects,pTypesNames,rollup,1089,1089
+projects,pImpactsNames,rollup,1089,1089
+projects,pCreated,created_time,1089,1089
+projects,Status,select,1089,1089
+projects,pLastUpdated,last_edited_time,1089,1089
+projects,pCountry,multi_select,1068,1089
+projects,pURL,url,1066,1089
+projects,pTitle,title,1061,1089
+projects,pName,rich_text,984,1089
+projects,pLocale,multi_select,943,1089
+projects,pTypes,relation,907,1089
+projects,pImpacts,relation,761,1089
+projects,pSlug,rich_text,754,1089
+projects,pCity,multi_select,663,1089
+projects,Internal Notes,rich_text,468,1089
+projects,Featured Image,multi_select,461,1089
+projects,pImageURL,url,460,1089
+projects,pPublished,date,454,1089
+projects,pGetInvolved,rich_text,447,1089
+projects,AI Notes,rich_text,249,1089
+projects,pMapsURL,url,247,1089
+projects,pRegion,multi_select,232,1089
+projects,pVerify,select,204,1089
+projects,pFree,checkbox,129,1089
+projects,pInstagramURL,url,78,1089
+projects,pOrg,rich_text,44,1089
+projects,pGYGURL,url,14,1089
+projects,pReview,rich_text,6,1089
+projects,pViatorURL,url,2,1089
+projects,pKlookURL,url,2,1089
+projects,Outreach,multi_select,1,1089
+projects,Last contacted,date,1,1089
+projects,pVerifier,relation,0,1089
+stays,sImpactsNames,rollup,104,104
+stays,sUpdated,last_edited_time,104,104
+stays,sCreated,created_time,104,104
+stays,Status,select,104,104
+stays,sID,unique_id,104,104
+stays,sURL,url,103,104
+stays,sTitle,title,103,104
+stays,sCountry,multi_select,102,104
+stays,sName,rich_text,92,104
+stays,sLocale,multi_select,83,104
+stays,sType,multi_select,76,104
+stays,sImpacts,relation,74,104
+stays,sSlug,rich_text,72,104
+stays,Featured Images,multi_select,65,104
+stays,sFacilities,multi_select,63,104
+stays,Internal Notes,rich_text,59,104
+stays,sImageURL1,url,56,104
+stays,sPublished,date,56,104
+stays,sMapsURL,url,47,104
+stays,sStockPhoto,checkbox,41,104
+stays,sBookingURL,url,38,104
+stays,sVerify,select,21,104
+stays,sAgodaURL,url,19,104
+stays,AI Notes,rich_text,18,104
+stays,sHotelsURL,url,18,104
+stays,sImageURL3,url,9,104
+stays,sOtherURL,url,9,104
+stays,sImageURL2,url,9,104
+stays,sInstagramURL,url,8,104
+stays,Outreach Status,select,7,104
+stays,sReview,rich_text,3,104
+trips,tID,unique_id,21,21
+trips,tCreated,created_time,21,21
+trips,tURL,url,21,21
+trips,tLastUpdated,last_edited_time,21,21
+trips,tTitle,title,21,21
+trips,Status,select,20,21
+trips,tCountries,multi_select,18,21
+trips,tOrg,rich_text,16,21
+trips,tSlug,rich_text,10,21
+trips,Internal Notes,rich_text,7,21
+trips,tInstagramURL,url,5,21
+trips,tVerify,select,2,21
+trips,AI Notes,rich_text,1,21
+trips,pName,rich_text,1,21
+trips,pLocale,multi_select,1,21
+trips,pCity,multi_select,1,21
+trips,tImageURL,url,0,21
+trips,tVerifier,relation,0,21
+trips,Featured Image,multi_select,0,21
+trips,tPublished,date,0,21
+trips,tGroupSize,rich_text,0,21

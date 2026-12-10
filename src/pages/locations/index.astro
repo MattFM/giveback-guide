@@ -1,0 +1,72 @@
+---
+/**
+ * The locations index: every country we cover, with how much is in each.
+ */
+import { getCollection } from "astro:content";
+import MainLayout from "../../layouts/MainLayout.astro";
+import Breadcrumbs from "../../components/layout/Breadcrumbs.astro";
+import { getBuiltLocationPaths } from "../../lib/location-hubs";
+
+const [locations, projects, stays] = await Promise.all([
+  getCollection("locations"),
+  getCollection("projects"),
+  getCollection("stays"),
+]);
+
+const within = (locationPath: string) =>
+  (listing: { data: { locations: Array<{ path: string }> } }) =>
+    listing.data.locations.some(
+      (tagged) => tagged.path === locationPath || tagged.path.startsWith(`${locationPath}/`),
+    );
+
+// Only list countries that actually have a page; the threshold rule lives in
+// location-hubs so this cannot disagree with what was built.
+const built = await getBuiltLocationPaths();
+
+const countries = locations
+  .filter((location) => location.data.depth === 1)
+  .map((location) => {
+    const match = within(location.data.path);
+    return {
+      path: location.data.path,
+      name: location.data.name,
+      count: projects.filter(match).length + stays.filter(match).length,
+    };
+  })
+  .filter((country) => built.has(country.path))
+  .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+---
+
+<MainLayout
+  title="Locations | Give Back Guide"
+  description="Every country, region and city where you can give back, with projects and places to stay in each."
+>
+  <section class="bg-white dark:bg-gray-900">
+    <div class="py-8 px-4 mx-auto max-w-screen-xl sm:py-16 lg:px-6">
+      <Breadcrumbs crumbs={[{ label: "Home", href: "/" }, { label: "Locations" }]} />
+
+      <div class="max-w-screen-md my-8">
+        <h1 class="mb-4 text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white">
+          Locations
+        </h1>
+        <p class="text-gray-500 sm:text-xl dark:text-gray-400">
+          {countries.length} countries, and every place we have something listed in.
+        </p>
+      </div>
+
+      <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {countries.map((country) => (
+          <li>
+            <a
+              href={`/locations/${country.path}/`}
+              class="flex items-center justify-between rounded-lg border border-gray-200 px-4 py-3 hover:border-gray-400 dark:border-gray-700 dark:hover:border-gray-500"
+            >
+              <span class="text-gray-900 dark:text-white">{country.name}</span>
+              <span class="text-sm text-gray-400">{country.count}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</MainLayout>

@@ -16,21 +16,10 @@ const { limit } = Astro.props;
 const entries = await getCollection("stays");
 
 // Sort stays by sPublished date (descending order)
-const sortedEntries = entries
-    .map((entry) => ({
-        ...entry,
-        data: {
-            ...entry.data,
-            properties: {
-                ...entry.data.properties,
-                sImageURL1: entry.data.properties.sImageURL1 || "", // Ensure sImageURL1 is a string
-                sVerify: entry.data.properties.sVerify || "", // Ensure sVerify is a string
-            },
-        },
-    }))
+const sortedEntries = [...entries]
     .sort((a, b) => {
-        const dateA = a.data.properties.sPublished || new Date(0);
-        const dateB = b.data.properties.sPublished || new Date(0);
+        const dateA = a.data.published || new Date(0);
+        const dateB = b.data.published || new Date(0);
         return dateB.getTime() - dateA.getTime(); // Most recent first
     });
 

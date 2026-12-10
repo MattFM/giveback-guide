@@ -1,0 +1,6186 @@
+{
+  "generatedAt": "2026-12-09T13:11:09.837Z",
+  "mapping": {
+    "country:uk": {
+      "kind": "resolved",
+      "path": "united-kingdom",
+      "name": "United Kingdom",
+      "type": "country",
+      "countryCode": "GB",
+      "confidence": "high",
+      "note": "alias of GB"
+    },
+    "country:england": {
+      "kind": "resolved",
+      "path": "united-kingdom/england",
+      "name": "England",
+      "type": "nation",
+      "countryCode": "GB",
+      "confidence": "high",
+      "note": "ISO 3166-1 has no code; nation under GB"
+    },
+    "country:usa": {
+      "kind": "resolved",
+      "path": "united-states",
+      "name": "United States",
+      "type": "country",
+      "countryCode": "US",
+      "confidence": "high",
+      "note": "alias of US"
+    },
+    "country:scotland": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland",
+      "name": "Scotland",
+      "type": "nation",
+      "countryCode": "GB",
+      "confidence": "high",
+      "note": "ISO 3166-1 has no code; nation under GB"
+    },
+    "place:london": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/greater-london/london",
+      "name": "London",
+      "type": "city",
+      "confidence": "high",
+      "note": "mostly GB (148/150); also named under CA (2)"
+    },
+    "country:thailand": {
+      "kind": "resolved",
+      "path": "thailand",
+      "name": "Thailand",
+      "type": "country",
+      "countryCode": "TH",
+      "confidence": "high",
+      "note": null
+    },
+    "place:chiang mai": {
+      "kind": "resolved",
+      "path": "thailand/chiang-mai",
+      "name": "Chiang Mai",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:california": {
+      "kind": "resolved",
+      "path": "united-states/california",
+      "name": "California",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "country:india": {
+      "kind": "resolved",
+      "path": "india",
+      "name": "India",
+      "type": "country",
+      "countryCode": "IN",
+      "confidence": "high",
+      "note": null
+    },
+    "country:cambodia": {
+      "kind": "resolved",
+      "path": "cambodia",
+      "name": "Cambodia",
+      "type": "country",
+      "countryCode": "KH",
+      "confidence": "high",
+      "note": null
+    },
+    "country:australia": {
+      "kind": "resolved",
+      "path": "australia",
+      "name": "Australia",
+      "type": "country",
+      "countryCode": "AU",
+      "confidence": "high",
+      "note": null
+    },
+    "place:siem reap": {
+      "kind": "resolved",
+      "path": "cambodia/siem-reap",
+      "name": "Siem Reap",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:vietnam": {
+      "kind": "resolved",
+      "path": "vietnam",
+      "name": "Vietnam",
+      "type": "country",
+      "countryCode": "VN",
+      "confidence": "high",
+      "note": null
+    },
+    "country:canada": {
+      "kind": "resolved",
+      "path": "canada",
+      "name": "Canada",
+      "type": "country",
+      "countryCode": "CA",
+      "confidence": "high",
+      "note": null
+    },
+    "place:melbourne": {
+      "kind": "resolved",
+      "path": "australia/victoria/melbourne",
+      "name": "Melbourne",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:glasgow": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland/glasgow-city/glasgow",
+      "name": "Glasgow",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:edinburgh": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland/city-of-edinburgh/edinburgh",
+      "name": "Edinburgh",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:bangkok": {
+      "kind": "resolved",
+      "path": "thailand/bangkok",
+      "name": "Bangkok",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:netherlands": {
+      "kind": "resolved",
+      "path": "netherlands",
+      "name": "Netherlands",
+      "type": "country",
+      "countryCode": "NL",
+      "confidence": "high",
+      "note": null
+    },
+    "country:spain": {
+      "kind": "resolved",
+      "path": "spain",
+      "name": "Spain",
+      "type": "country",
+      "countryCode": "ES",
+      "confidence": "high",
+      "note": null
+    },
+    "place:luang prabang": {
+      "kind": "resolved",
+      "path": "laos/luang-prabang-province/luang-prabang",
+      "name": "Luang Prabang",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:laos": {
+      "kind": "resolved",
+      "path": "laos",
+      "name": "Laos",
+      "type": "country",
+      "countryCode": "LA",
+      "confidence": "high",
+      "note": "alias of LA"
+    },
+    "place:liverpool": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/liverpool",
+      "name": "Liverpool",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:tokyo": {
+      "kind": "resolved",
+      "path": "japan/tokyo",
+      "name": "Tokyo",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:prague": {
+      "kind": "resolved",
+      "path": "czechia/prague",
+      "name": "Prague",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:barcelona": {
+      "kind": "resolved",
+      "path": "spain/catalonia/barcelona",
+      "name": "Barcelona",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:france": {
+      "kind": "resolved",
+      "path": "france",
+      "name": "France",
+      "type": "country",
+      "countryCode": "FR",
+      "confidence": "high",
+      "note": null
+    },
+    "place:berlin": {
+      "kind": "resolved",
+      "path": "germany/state-of-berlin/berlin",
+      "name": "Berlin",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:paris": {
+      "kind": "resolved",
+      "path": "france/ile-de-france/paris",
+      "name": "Paris",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:germany": {
+      "kind": "resolved",
+      "path": "germany",
+      "name": "Germany",
+      "type": "country",
+      "countryCode": "DE",
+      "confidence": "high",
+      "note": null
+    },
+    "country:kenya": {
+      "kind": "resolved",
+      "path": "kenya",
+      "name": "Kenya",
+      "type": "country",
+      "countryCode": "KE",
+      "confidence": "high",
+      "note": null
+    },
+    "country:morocco": {
+      "kind": "resolved",
+      "path": "morocco",
+      "name": "Morocco",
+      "type": "country",
+      "countryCode": "MA",
+      "confidence": "high",
+      "note": null
+    },
+    "place:cusco": {
+      "kind": "resolved",
+      "path": "peru/cuzco-department/cusco",
+      "name": "Cusco",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:istanbul": {
+      "kind": "resolved",
+      "path": "turkey/istanbul",
+      "name": "Istanbul",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:amsterdam": {
+      "kind": "resolved",
+      "path": "netherlands/north-holland/amsterdam",
+      "name": "Amsterdam",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:south africa": {
+      "kind": "resolved",
+      "path": "south-africa",
+      "name": "South Africa",
+      "type": "country",
+      "countryCode": "ZA",
+      "confidence": "high",
+      "note": null
+    },
+    "place:ontario": {
+      "kind": "resolved",
+      "path": "canada/ontario",
+      "name": "Ontario",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:aberdeen": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland/aberdeen-city/aberdeen",
+      "name": "Aberdeen",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:inverness": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland/highland/inverness",
+      "name": "Inverness",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:los angeles": {
+      "kind": "resolved",
+      "path": "united-states/los-angeles",
+      "name": "Los Angeles",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:malaysia": {
+      "kind": "resolved",
+      "path": "malaysia",
+      "name": "Malaysia",
+      "type": "country",
+      "countryCode": "MY",
+      "confidence": "high",
+      "note": null
+    },
+    "country:tanzania": {
+      "kind": "resolved",
+      "path": "tanzania",
+      "name": "Tanzania",
+      "type": "country",
+      "countryCode": "TZ",
+      "confidence": "high",
+      "note": null
+    },
+    "place:cape town": {
+      "kind": "resolved",
+      "path": "south-africa/western-cape/cape-town",
+      "name": "Cape Town",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:japan": {
+      "kind": "resolved",
+      "path": "japan",
+      "name": "Japan",
+      "type": "country",
+      "countryCode": "JP",
+      "confidence": "high",
+      "note": null
+    },
+    "place:copenhagen": {
+      "kind": "resolved",
+      "path": "denmark/capital-region/copenhagen",
+      "name": "Copenhagen",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:czechia": {
+      "kind": "resolved",
+      "path": "czechia",
+      "name": "Czechia",
+      "type": "country",
+      "countryCode": "CZ",
+      "confidence": "high",
+      "note": "alias of CZ"
+    },
+    "place:lisbon": {
+      "kind": "resolved",
+      "path": "portugal/lisbon",
+      "name": "Lisbon",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:oxford": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/oxfordshire/oxford",
+      "name": "Oxford",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:bali": {
+      "kind": "resolved",
+      "path": "indonesia/bali",
+      "name": "Bali",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "country:wales": {
+      "kind": "resolved",
+      "path": "united-kingdom/wales",
+      "name": "Wales",
+      "type": "nation",
+      "countryCode": "GB",
+      "confidence": "high",
+      "note": "ISO 3166-1 has no code; nation under GB"
+    },
+    "country:greece": {
+      "kind": "resolved",
+      "path": "greece",
+      "name": "Greece",
+      "type": "country",
+      "countryCode": "GR",
+      "confidence": "high",
+      "note": null
+    },
+    "place:sydney": {
+      "kind": "resolved",
+      "path": "australia/new-south-wales/sydney",
+      "name": "Sydney",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:manila": {
+      "kind": "resolved",
+      "path": "philippines/national-capital-region/manila",
+      "name": "Manila",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:mumbai": {
+      "kind": "resolved",
+      "path": "india/maharashtra/mumbai",
+      "name": "Mumbai",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:nepal": {
+      "kind": "resolved",
+      "path": "nepal",
+      "name": "Nepal",
+      "type": "country",
+      "countryCode": "NP",
+      "confidence": "high",
+      "note": null
+    },
+    "place:highland": {
+      "kind": "resolved",
+      "path": "united-states/highland",
+      "name": "Highland",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:italy": {
+      "kind": "resolved",
+      "path": "italy",
+      "name": "Italy",
+      "type": "country",
+      "countryCode": "IT",
+      "confidence": "high",
+      "note": null
+    },
+    "place:new york": {
+      "kind": "resolved",
+      "path": "united-states/new-york/new-york-city",
+      "name": "New York City",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:nairobi": {
+      "kind": "resolved",
+      "path": "kenya/nairobi-county/nairobi",
+      "name": "Nairobi",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:peru": {
+      "kind": "resolved",
+      "path": "peru",
+      "name": "Peru",
+      "type": "country",
+      "countryCode": "PE",
+      "confidence": "high",
+      "note": null
+    },
+    "place:singapore": {
+      "kind": "resolved",
+      "path": "singapore",
+      "name": "Singapore",
+      "type": "country",
+      "countryCode": "SG",
+      "confidence": "high",
+      "note": "used as a place, but is a country"
+    },
+    "country:indonesia": {
+      "kind": "resolved",
+      "path": "indonesia",
+      "name": "Indonesia",
+      "type": "country",
+      "countryCode": "ID",
+      "confidence": "high",
+      "note": null
+    },
+    "country:philippines": {
+      "kind": "resolved",
+      "path": "philippines",
+      "name": "Philippines",
+      "type": "country",
+      "countryCode": "PH",
+      "confidence": "high",
+      "note": null
+    },
+    "place:marrakech": {
+      "kind": "resolved",
+      "path": "morocco/marrakesh-safi/marrakesh",
+      "name": "Marrakesh",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:phnom penh": {
+      "kind": "resolved",
+      "path": "cambodia/phnom-penh",
+      "name": "Phnom Penh",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:cardiff": {
+      "kind": "resolved",
+      "path": "united-kingdom/wales/cardiff",
+      "name": "Cardiff",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:kathmandu": {
+      "kind": "resolved",
+      "path": "nepal/bagmati-province/kathmandu",
+      "name": "Kathmandu",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:singapore": {
+      "kind": "resolved",
+      "path": "singapore",
+      "name": "Singapore",
+      "type": "country",
+      "countryCode": "SG",
+      "confidence": "high",
+      "note": null
+    },
+    "country:portugal": {
+      "kind": "resolved",
+      "path": "portugal",
+      "name": "Portugal",
+      "type": "country",
+      "countryCode": "PT",
+      "confidence": "high",
+      "note": null
+    },
+    "place:yorkshire": {
+      "kind": "resolved",
+      "path": "united-states/virginia/yorkshire",
+      "name": "Yorkshire",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:denmark": {
+      "kind": "resolved",
+      "path": "denmark",
+      "name": "Denmark",
+      "type": "country",
+      "countryCode": "DK",
+      "confidence": "high",
+      "note": null
+    },
+    "country:turkiye": {
+      "kind": "resolved",
+      "path": "turkey",
+      "name": "Turkey",
+      "type": "country",
+      "countryCode": "TR",
+      "confidence": "high",
+      "note": "alias of TR"
+    },
+    "country:ireland": {
+      "kind": "resolved",
+      "path": "ireland",
+      "name": "Ireland",
+      "type": "country",
+      "countryCode": "IE",
+      "confidence": "high",
+      "note": null
+    },
+    "place:new york city": {
+      "kind": "resolved",
+      "path": "united-states/new-york-city",
+      "name": "New York City",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:norway": {
+      "kind": "resolved",
+      "path": "norway",
+      "name": "Norway",
+      "type": "country",
+      "countryCode": "NO",
+      "confidence": "high",
+      "note": null
+    },
+    "country:new zealand": {
+      "kind": "resolved",
+      "path": "new-zealand",
+      "name": "New Zealand",
+      "type": "country",
+      "countryCode": "NZ",
+      "confidence": "high",
+      "note": null
+    },
+    "place:phuket": {
+      "kind": "resolved",
+      "path": "thailand/phuket",
+      "name": "Phuket",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:cornwall": {
+      "kind": "resolved",
+      "path": "canada/cornwall",
+      "name": "Cornwall",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:arusha": {
+      "kind": "resolved",
+      "path": "tanzania/arusha",
+      "name": "Arusha",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:poland": {
+      "kind": "resolved",
+      "path": "poland",
+      "name": "Poland",
+      "type": "country",
+      "countryCode": "PL",
+      "confidence": "high",
+      "note": null
+    },
+    "place:florida": {
+      "kind": "resolved",
+      "path": "united-states/florida",
+      "name": "Florida",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:hanoi": {
+      "kind": "resolved",
+      "path": "vietnam/hanoi",
+      "name": "Hanoi",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:osaka": {
+      "kind": "resolved",
+      "path": "japan/osaka",
+      "name": "Osaka",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:munich": {
+      "kind": "resolved",
+      "path": "germany/bavaria/munich",
+      "name": "Munich",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:hoi an": {
+      "kind": "resolved",
+      "path": "vietnam/da-nang-city/hoi-an",
+      "name": "Hoi An",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:new jersey": {
+      "kind": "resolved",
+      "path": "united-states/new-jersey",
+      "name": "New Jersey",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:manchester": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/manchester",
+      "name": "Manchester",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:brisbane": {
+      "kind": "resolved",
+      "path": "australia/queensland/brisbane",
+      "name": "Brisbane",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:kent": {
+      "kind": "resolved",
+      "path": "united-states/washington/kent",
+      "name": "Kent",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:athens": {
+      "kind": "resolved",
+      "path": "greece/attica/athens",
+      "name": "Athens",
+      "type": "city",
+      "confidence": "high",
+      "note": "mostly GR (8/9); also named under US (1)"
+    },
+    "place:san francisco": {
+      "kind": "resolved",
+      "path": "united-states/san-francisco",
+      "name": "San Francisco",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:guatemala": {
+      "kind": "resolved",
+      "path": "guatemala",
+      "name": "Guatemala",
+      "type": "country",
+      "countryCode": "GT",
+      "confidence": "high",
+      "note": null
+    },
+    "place:vancouver": {
+      "kind": "resolved",
+      "path": "canada/british-columbia/vancouver",
+      "name": "Vancouver",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:leeds": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/city-and-borough-of-leeds/leeds",
+      "name": "Leeds",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:merseyside": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/merseyside",
+      "name": "Merseyside",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:auckland": {
+      "kind": "resolved",
+      "path": "new-zealand/auckland",
+      "name": "Auckland",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:rwanda": {
+      "kind": "resolved",
+      "path": "rwanda",
+      "name": "Rwanda",
+      "type": "country",
+      "countryCode": "RW",
+      "confidence": "high",
+      "note": null
+    },
+    "place:kigali": {
+      "kind": "resolved",
+      "path": "rwanda/kigali",
+      "name": "Kigali",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:oslo": {
+      "kind": "resolved",
+      "path": "norway/oslo",
+      "name": "Oslo",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:marseille": {
+      "kind": "resolved",
+      "path": "france/provence-alpes-cote-dazur/marseille",
+      "name": "Marseille",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:aberdeenshire": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland/aberdeenshire",
+      "name": "Aberdeenshire",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "country:sri lanka": {
+      "kind": "resolved",
+      "path": "sri-lanka",
+      "name": "Sri Lanka",
+      "type": "country",
+      "countryCode": "LK",
+      "confidence": "high",
+      "note": null
+    },
+    "place:victoria": {
+      "kind": "resolved",
+      "path": "australia/victoria",
+      "name": "Victoria",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:battambang": {
+      "kind": "resolved",
+      "path": "cambodia/battambang",
+      "name": "Battambang",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:hertfordshire": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/hertfordshire",
+      "name": "Hertfordshire",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:essaouira": {
+      "kind": "resolved",
+      "path": "morocco/essaouira",
+      "name": "Essaouira",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:delhi": {
+      "kind": "resolved",
+      "path": "india/delhi",
+      "name": "Delhi",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:johannesburg": {
+      "kind": "resolved",
+      "path": "south-africa/gauteng/johannesburg",
+      "name": "Johannesburg",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:switzerland": {
+      "kind": "resolved",
+      "path": "switzerland",
+      "name": "Switzerland",
+      "type": "country",
+      "countryCode": "CH",
+      "confidence": "high",
+      "note": null
+    },
+    "country:uganda": {
+      "kind": "resolved",
+      "path": "uganda",
+      "name": "Uganda",
+      "type": "country",
+      "countryCode": "UG",
+      "confidence": "high",
+      "note": null
+    },
+    "place:sa pa": {
+      "kind": "resolved",
+      "path": "vietnam/lao-cai/sa-pa",
+      "name": "Sa Pa",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:colombia": {
+      "kind": "resolved",
+      "path": "colombia",
+      "name": "Colombia",
+      "type": "country",
+      "countryCode": "CO",
+      "confidence": "high",
+      "note": null
+    },
+    "place:dublin": {
+      "kind": "resolved",
+      "path": "ireland/leinster/dublin",
+      "name": "Dublin",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:san diego": {
+      "kind": "resolved",
+      "path": "united-states/san-diego",
+      "name": "San Diego",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:oxfordshire": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/oxfordshire",
+      "name": "Oxfordshire",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "country:egypt": {
+      "kind": "resolved",
+      "path": "egypt",
+      "name": "Egypt",
+      "type": "country",
+      "countryCode": "EG",
+      "confidence": "high",
+      "note": null
+    },
+    "country:hong kong": {
+      "kind": "resolved",
+      "path": "hong-kong",
+      "name": "Hong Kong",
+      "type": "country",
+      "countryCode": "HK",
+      "confidence": "high",
+      "note": "alias of HK"
+    },
+    "place:brighton": {
+      "kind": "resolved",
+      "path": "australia/brighton",
+      "name": "Brighton",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:lanarkshire": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland/lanarkshire",
+      "name": "Lanarkshire",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:tirana": {
+      "kind": "resolved",
+      "path": "albania/tirana",
+      "name": "Tirana",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:seoul": {
+      "kind": "resolved",
+      "path": "south-korea/seoul",
+      "name": "Seoul",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:vientiane": {
+      "kind": "resolved",
+      "path": "laos/vientiane-prefecture/vientiane",
+      "name": "Vientiane",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:jaipur": {
+      "kind": "resolved",
+      "path": "india/rajasthan/jaipur",
+      "name": "Jaipur",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:kampot": {
+      "kind": "resolved",
+      "path": "cambodia/kampot",
+      "name": "Kampot",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:the hague": {
+      "kind": "resolved",
+      "path": "netherlands/south-holland/the-hague",
+      "name": "The Hague",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:north carolina": {
+      "kind": "resolved",
+      "path": "united-states/north-carolina",
+      "name": "North Carolina",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:rome": {
+      "kind": "resolved",
+      "path": "italy/lazio/rome",
+      "name": "Rome",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:madrid": {
+      "kind": "resolved",
+      "path": "spain/madrid",
+      "name": "Madrid",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:queensland": {
+      "kind": "resolved",
+      "path": "australia/queensland",
+      "name": "Queensland",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:bristol": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/city-of-bristol/bristol",
+      "name": "Bristol",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:north yorkshire": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/north-yorkshire",
+      "name": "North Yorkshire",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:koh lanta": {
+      "kind": "resolved",
+      "path": "thailand/krabi/ko-lanta",
+      "name": "Ko Lanta",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:hamburg": {
+      "kind": "resolved",
+      "path": "germany/hamburg",
+      "name": "Hamburg",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:da nang": {
+      "kind": "resolved",
+      "path": "vietnam/da-nang",
+      "name": "Da Nang",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:milan": {
+      "kind": "resolved",
+      "path": "italy/lombardy/milan",
+      "name": "Milan",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:sheffield": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/sheffield",
+      "name": "Sheffield",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:brno": {
+      "kind": "resolved",
+      "path": "czechia/south-moravian/brno",
+      "name": "Brno",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:cairo": {
+      "kind": "resolved",
+      "path": "egypt/cairo",
+      "name": "Cairo",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:albania": {
+      "kind": "resolved",
+      "path": "albania",
+      "name": "Albania",
+      "type": "country",
+      "countryCode": "AL",
+      "confidence": "high",
+      "note": null
+    },
+    "country:belgium": {
+      "kind": "resolved",
+      "path": "belgium",
+      "name": "Belgium",
+      "type": "country",
+      "countryCode": "BE",
+      "confidence": "high",
+      "note": null
+    },
+    "country:austria": {
+      "kind": "resolved",
+      "path": "austria",
+      "name": "Austria",
+      "type": "country",
+      "countryCode": "AT",
+      "confidence": "high",
+      "note": null
+    },
+    "place:agra": {
+      "kind": "resolved",
+      "path": "india/uttar-pradesh/agra",
+      "name": "Agra",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:georgia": {
+      "kind": "resolved",
+      "path": "georgia",
+      "name": "Georgia",
+      "type": "country",
+      "countryCode": "GE",
+      "confidence": "high",
+      "note": null
+    },
+    "place:devon": {
+      "kind": "resolved",
+      "path": "south-africa/devon",
+      "name": "Devon",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:vienna": {
+      "kind": "resolved",
+      "path": "austria/vienna",
+      "name": "Vienna",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:isle of wight": {
+      "kind": "resolved",
+      "path": "united-states/isle-of-wight",
+      "name": "Isle of Wight",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:costa rica": {
+      "kind": "resolved",
+      "path": "costa-rica",
+      "name": "Costa Rica",
+      "type": "country",
+      "countryCode": "CR",
+      "confidence": "high",
+      "note": null
+    },
+    "place:british colombia": {
+      "kind": "resolved",
+      "path": "canada/british-columbia",
+      "name": "British Columbia",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:ninh binh": {
+      "kind": "resolved",
+      "path": "vietnam/ninh-binh/hoa-lu",
+      "name": "Hoa Lư",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:alaska": {
+      "kind": "resolved",
+      "path": "united-states/alaska",
+      "name": "Alaska",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:texas": {
+      "kind": "resolved",
+      "path": "united-states/texas",
+      "name": "Texas",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:york": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/city-of-york/york",
+      "name": "York",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:penang": {
+      "kind": "resolved",
+      "path": "malaysia/penang/george-town",
+      "name": "George Town",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:bologna": {
+      "kind": "resolved",
+      "path": "italy/emilia-romagna/bologna",
+      "name": "Bologna",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:nottingham": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/nottingham",
+      "name": "Nottingham",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:british columbia": {
+      "kind": "resolved",
+      "path": "canada/british-columbia",
+      "name": "British Columbia",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "country:south korea": {
+      "kind": "resolved",
+      "path": "south-korea",
+      "name": "South Korea",
+      "type": "country",
+      "countryCode": "KR",
+      "confidence": "high",
+      "note": "alias of KR"
+    },
+    "place:toronto": {
+      "kind": "resolved",
+      "path": "canada/toronto",
+      "name": "Toronto",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:malawi": {
+      "kind": "resolved",
+      "path": "malawi",
+      "name": "Malawi",
+      "type": "country",
+      "countryCode": "MW",
+      "confidence": "high",
+      "note": null
+    },
+    "place:cartagena": {
+      "kind": "resolved",
+      "path": "colombia/bolivar/cartagena",
+      "name": "Cartagena",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:ruhengeri": {
+      "kind": "resolved",
+      "path": "rwanda/northern-province/musanze",
+      "name": "Musanze",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:pennsylvania": {
+      "kind": "resolved",
+      "path": "united-states/pennsylvania",
+      "name": "Pennsylvania",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "country:malta": {
+      "kind": "resolved",
+      "path": "malta",
+      "name": "Malta",
+      "type": "country",
+      "countryCode": "MT",
+      "confidence": "high",
+      "note": null
+    },
+    "place:bedford": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/bedford",
+      "name": "Bedford",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:sandakan": {
+      "kind": "resolved",
+      "path": "malaysia/sabah/sandakan",
+      "name": "Sandakan",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:massachusetts": {
+      "kind": "resolved",
+      "path": "united-states/massachusetts",
+      "name": "Massachusetts",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:kolkata": {
+      "kind": "resolved",
+      "path": "india/west-bengal/kolkata",
+      "name": "Kolkata",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:washington dc": {
+      "kind": "resolved",
+      "path": "united-states/district-of-columbia/washington",
+      "name": "Washington",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:pai": {
+      "kind": "resolved",
+      "path": "thailand/pai",
+      "name": "Pai",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:lille": {
+      "kind": "resolved",
+      "path": "france/hauts-de-france/lille",
+      "name": "Lille",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:rotterdam": {
+      "kind": "resolved",
+      "path": "netherlands/rotterdam",
+      "name": "Rotterdam",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:zanzibar": {
+      "kind": "resolved",
+      "path": "tanzania/zanzibar-urban-west/zanzibar",
+      "name": "Zanzibar",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:ecuador": {
+      "kind": "resolved",
+      "path": "ecuador",
+      "name": "Ecuador",
+      "type": "country",
+      "countryCode": "EC",
+      "confidence": "high",
+      "note": null
+    },
+    "country:romania": {
+      "kind": "resolved",
+      "path": "romania",
+      "name": "Romania",
+      "type": "country",
+      "countryCode": "RO",
+      "confidence": "high",
+      "note": null
+    },
+    "place:rhodes": {
+      "kind": "resolved",
+      "path": "greece/south-aegean/rhodes",
+      "name": "Rhodes",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:ethiopia": {
+      "kind": "resolved",
+      "path": "ethiopia",
+      "name": "Ethiopia",
+      "type": "country",
+      "countryCode": "ET",
+      "confidence": "high",
+      "note": null
+    },
+    "place:kuala lumpur": {
+      "kind": "resolved",
+      "path": "malaysia/kuala-lumpur",
+      "name": "Kuala Lumpur",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:christchurch": {
+      "kind": "resolved",
+      "path": "new-zealand/canterbury/christchurch",
+      "name": "Christchurch",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:northern ireland": {
+      "kind": "resolved",
+      "path": "united-kingdom/northern-ireland",
+      "name": "Northern Ireland",
+      "type": "nation",
+      "countryCode": "GB",
+      "confidence": "high",
+      "note": "ISO 3166-1 has no code; nation under GB"
+    },
+    "place:villimale": {
+      "kind": "resolved",
+      "path": "maldives/villimale",
+      "name": "Villimalé",
+      "type": "city",
+      "confidence": "low",
+      "inferred": true,
+      "note": "not in the gazetteer; placed under Maldives from the listing's country"
+    },
+    "place:dumfries": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland/dumfries-and-galloway/dumfries",
+      "name": "Dumfries",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:aarhus": {
+      "kind": "resolved",
+      "path": "denmark/central-jutland/arhus",
+      "name": "Århus",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:melaka": {
+      "kind": "resolved",
+      "path": "malaysia/melaka/malacca",
+      "name": "Malacca",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:zurich": {
+      "kind": "resolved",
+      "path": "switzerland/zurich",
+      "name": "Zürich",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:krabi": {
+      "kind": "resolved",
+      "path": "thailand/krabi",
+      "name": "Krabi",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:koh tao": {
+      "kind": "resolved",
+      "path": "thailand/surat-thani/koh-tao",
+      "name": "Koh Tao",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:naples": {
+      "kind": "resolved",
+      "path": "italy/campania/naples",
+      "name": "Naples",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:ljubljana": {
+      "kind": "resolved",
+      "path": "slovenia/ljubljana",
+      "name": "Ljubljana",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:utrecht": {
+      "kind": "resolved",
+      "path": "netherlands/utrecht",
+      "name": "Utrecht",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:madagascar": {
+      "kind": "resolved",
+      "path": "madagascar",
+      "name": "Madagascar",
+      "type": "country",
+      "countryCode": "MG",
+      "confidence": "high",
+      "note": null
+    },
+    "place:suffolk": {
+      "kind": "resolved",
+      "path": "united-states/suffolk",
+      "name": "Suffolk",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:mondulkiri": {
+      "kind": "resolved",
+      "path": "cambodia/mondolkiri/sen-monorom",
+      "name": "Sen Monorom",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:whistler": {
+      "kind": "resolved",
+      "path": "canada/whistler",
+      "name": "Whistler",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:shkoder": {
+      "kind": "resolved",
+      "path": "albania/shkoder-county/shkoder",
+      "name": "Shkodër",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:angus": {
+      "kind": "resolved",
+      "path": "canada/angus",
+      "name": "Angus",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:dundee": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland/dundee-city/dundee",
+      "name": "Dundee",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:missouri": {
+      "kind": "resolved",
+      "path": "united-states/missouri",
+      "name": "Missouri",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:lilongwe": {
+      "kind": "resolved",
+      "path": "malawi/central-region/lilongwe",
+      "name": "Lilongwe",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:tamraght": {
+      "kind": "resolved",
+      "path": "morocco/tamraght",
+      "name": "Tamraght",
+      "type": "city",
+      "confidence": "low",
+      "inferred": true,
+      "note": "not in the gazetteer; placed under Morocco from the listing's country"
+    },
+    "country:croatia": {
+      "kind": "resolved",
+      "path": "croatia",
+      "name": "Croatia",
+      "type": "country",
+      "countryCode": "HR",
+      "confidence": "high",
+      "note": null
+    },
+    "place:ghent": {
+      "kind": "resolved",
+      "path": "belgium/flanders/gent",
+      "name": "Gent",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:aruba": {
+      "kind": "resolved",
+      "path": "aruba",
+      "name": "Aruba",
+      "type": "country",
+      "countryCode": "AW",
+      "confidence": "high",
+      "note": "used as a place, but is a country"
+    },
+    "place:oregon": {
+      "kind": "resolved",
+      "path": "united-states/oregon",
+      "name": "Oregon",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:philadelphia": {
+      "kind": "resolved",
+      "path": "united-states/philadelphia",
+      "name": "Philadelphia",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:perth": {
+      "kind": "resolved",
+      "path": "australia/western-australia/perth",
+      "name": "Perth",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:brasov": {
+      "kind": "resolved",
+      "path": "romania/brasov-county/brasov",
+      "name": "Braşov",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:somerset": {
+      "kind": "resolved",
+      "path": "united-states/bellflower",
+      "name": "Bellflower",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:hitchin": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/hitchin",
+      "name": "Hitchin",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:xela": {
+      "kind": "resolved",
+      "path": "guatemala/quetzaltenango",
+      "name": "Quetzaltenango",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:hawaii": {
+      "kind": "resolved",
+      "path": "united-states/hawaii",
+      "name": "Hawaii",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:vilnius": {
+      "kind": "resolved",
+      "path": "lithuania/vilnius",
+      "name": "Vilnius",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:san jose": {
+      "kind": "resolved",
+      "path": "costa-rica/san-jose",
+      "name": "San José",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:dharamshala": {
+      "kind": "resolved",
+      "path": "india/himachal-pradesh/dharamsala",
+      "name": "Dharamsala",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:whitstable": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/kent/whitstable",
+      "name": "Whitstable",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:canberra": {
+      "kind": "resolved",
+      "path": "australia/australian-capital-territory/canberra",
+      "name": "Canberra",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:sweden": {
+      "kind": "resolved",
+      "path": "sweden",
+      "name": "Sweden",
+      "type": "country",
+      "countryCode": "SE",
+      "confidence": "high",
+      "note": null
+    },
+    "country:iceland": {
+      "kind": "resolved",
+      "path": "iceland",
+      "name": "Iceland",
+      "type": "country",
+      "countryCode": "IS",
+      "confidence": "high",
+      "note": null
+    },
+    "place:manitoulin island": {
+      "kind": "resolved",
+      "path": "canada/ontario/manitoulin-island",
+      "name": "Manitoulin Island",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:nova scotia": {
+      "kind": "resolved",
+      "path": "canada/nova-scotia",
+      "name": "Nova Scotia",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:basel": {
+      "kind": "resolved",
+      "path": "switzerland/basel-city/basel",
+      "name": "Basel",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:ukraine": {
+      "kind": "resolved",
+      "path": "ukraine",
+      "name": "Ukraine",
+      "type": "country",
+      "countryCode": "UA",
+      "confidence": "high",
+      "note": null
+    },
+    "place:melrose": {
+      "kind": "resolved",
+      "path": "united-states/redmond",
+      "name": "Redmond",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:ohio": {
+      "kind": "resolved",
+      "path": "united-states/ohio",
+      "name": "Ohio",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:indiana": {
+      "kind": "resolved",
+      "path": "united-states/indiana",
+      "name": "Indiana",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:arizona": {
+      "kind": "resolved",
+      "path": "united-states/arizona",
+      "name": "Arizona",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "country:mexico": {
+      "kind": "resolved",
+      "path": "mexico",
+      "name": "Mexico",
+      "type": "country",
+      "countryCode": "MX",
+      "confidence": "high",
+      "note": null
+    },
+    "country:zambia": {
+      "kind": "resolved",
+      "path": "zambia",
+      "name": "Zambia",
+      "type": "country",
+      "countryCode": "ZM",
+      "confidence": "high",
+      "note": null
+    },
+    "country:china": {
+      "kind": "resolved",
+      "path": "china",
+      "name": "China",
+      "type": "country",
+      "countryCode": "CN",
+      "confidence": "high",
+      "note": null
+    },
+    "place:nationwide": {
+      "kind": "non-place",
+      "note": "A scope, not a location."
+    },
+    "country:maldives": {
+      "kind": "resolved",
+      "path": "maldives",
+      "name": "Maldives",
+      "type": "country",
+      "countryCode": "MV",
+      "confidence": "high",
+      "note": null
+    },
+    "place:amman": {
+      "kind": "resolved",
+      "path": "jordan/amman",
+      "name": "Amman",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:ipoh": {
+      "kind": "resolved",
+      "path": "malaysia/perak/ipoh",
+      "name": "Ipoh",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:florence": {
+      "kind": "resolved",
+      "path": "italy/tuscany/florence",
+      "name": "Florence",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:nicosia": {
+      "kind": "resolved",
+      "path": "cyprus/nicosia",
+      "name": "Nicosia",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:south yorkshire": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/south-yorkshire",
+      "name": "South Yorkshire",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:mannar": {
+      "kind": "resolved",
+      "path": "sri-lanka/northern-province/mannar",
+      "name": "Mannar",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:giza": {
+      "kind": "resolved",
+      "path": "egypt/giza",
+      "name": "Giza",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:birmingham": {
+      "kind": "resolved",
+      "path": "united-states/alabama/birmingham",
+      "name": "Birmingham",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:sukhothai": {
+      "kind": "resolved",
+      "path": "thailand/sukhothai",
+      "name": "Sukhothai",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:harrogate": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/harrogate",
+      "name": "Harrogate",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:brussels": {
+      "kind": "resolved",
+      "path": "belgium/brussels-capital/brussels",
+      "name": "Brussels",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:agadir": {
+      "kind": "resolved",
+      "path": "morocco/souss-massa/agadir",
+      "name": "Agadir",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:taghazout": {
+      "kind": "resolved",
+      "path": "morocco/taghazout",
+      "name": "Taghazout",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:new south wales": {
+      "kind": "resolved",
+      "path": "australia/new-south-wales",
+      "name": "New South Wales",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:fraserburgh": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland/fraserburgh",
+      "name": "Fraserburgh",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:corfu": {
+      "kind": "resolved",
+      "path": "greece/ionian-islands/corfu",
+      "name": "Corfu",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:lanzarote": {
+      "kind": "resolved",
+      "path": "spain/lanzarote",
+      "name": "Lanzarote",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:moray": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland/moray",
+      "name": "Moray",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:tenerife": {
+      "kind": "resolved",
+      "path": "spain/canary-islands/santa-cruz-de-tenerife",
+      "name": "Santa Cruz de Tenerife",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:norfolk": {
+      "kind": "resolved",
+      "path": "united-states/norfolk",
+      "name": "Norfolk",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:harvard": {
+      "kind": "resolved",
+      "path": "united-states/illinois/harvard",
+      "name": "Harvard",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:varanasi": {
+      "kind": "resolved",
+      "path": "india/varanasi",
+      "name": "Varanasi",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:new delhi": {
+      "kind": "resolved",
+      "path": "india/delhi",
+      "name": "Delhi",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:bengaluru": {
+      "kind": "resolved",
+      "path": "india/karnataka/bengaluru",
+      "name": "Bengaluru",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:chi phat": {
+      "kind": "resolved",
+      "path": "cambodia/chi-phat",
+      "name": "Chi Phat",
+      "type": "city",
+      "confidence": "low",
+      "inferred": true,
+      "note": "not in the gazetteer; placed under Cambodia from the listing's country"
+    },
+    "place:salawas": {
+      "kind": "resolved",
+      "path": "india/salawas",
+      "name": "Salawas",
+      "type": "city",
+      "confidence": "low",
+      "inferred": true,
+      "note": "not in the gazetteer; placed under India from the listing's country"
+    },
+    "place:ban houayxay": {
+      "kind": "resolved",
+      "path": "laos/bokeo/ban-houakhoua",
+      "name": "Ban Houakhoua",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:freetown": {
+      "kind": "resolved",
+      "path": "sierra-leone/western-area/freetown",
+      "name": "Freetown",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:delft": {
+      "kind": "resolved",
+      "path": "netherlands/delft",
+      "name": "Delft",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:winnipeg mb": {
+      "kind": "resolved",
+      "path": "canada/manitoba/winnipeg",
+      "name": "Winnipeg",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:wiltshire": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/wiltshire",
+      "name": "Wiltshire",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:colorado": {
+      "kind": "resolved",
+      "path": "united-states/colorado",
+      "name": "Colorado",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:bacolod": {
+      "kind": "resolved",
+      "path": "philippines/western-visayas/bacolod-city",
+      "name": "Bacolod City",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:bulacan": {
+      "kind": "resolved",
+      "path": "philippines/central-luzon/bulacan",
+      "name": "Bulacan",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:serbia": {
+      "kind": "resolved",
+      "path": "serbia",
+      "name": "Serbia",
+      "type": "country",
+      "countryCode": "RS",
+      "confidence": "high",
+      "note": null
+    },
+    "place:bangor": {
+      "kind": "resolved",
+      "path": "united-kingdom/northern-ireland/ards-and-north-down/bangor",
+      "name": "Bangor",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:houston": {
+      "kind": "resolved",
+      "path": "united-states/houston",
+      "name": "Houston",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:columbus": {
+      "kind": "resolved",
+      "path": "united-states/columbus",
+      "name": "Columbus",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:ortaca": {
+      "kind": "resolved",
+      "path": "turkey/mugla/ortaca",
+      "name": "Ortaca",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:mallorca": {
+      "kind": "resolved",
+      "path": "spain/mallorca",
+      "name": "Mallorca",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:georgia": {
+      "kind": "resolved",
+      "path": "georgia",
+      "name": "Georgia",
+      "type": "country",
+      "countryCode": "GE",
+      "confidence": "high",
+      "note": "used as a place, but is a country"
+    },
+    "place:livingstone": {
+      "kind": "resolved",
+      "path": "zambia/southern-province/livingstone",
+      "name": "Livingstone",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:chengdu": {
+      "kind": "resolved",
+      "path": "china/sichuan/chengdu",
+      "name": "Chengdu",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:tromso": {
+      "kind": "resolved",
+      "path": "norway/troms/tromso",
+      "name": "Tromsø",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:akaroa": {
+      "kind": "resolved",
+      "path": "new-zealand/akaroa",
+      "name": "Akaroa",
+      "type": "city",
+      "confidence": "low",
+      "inferred": true,
+      "note": "not in the gazetteer; placed under New Zealand from the listing's country"
+    },
+    "place:swansea": {
+      "kind": "resolved",
+      "path": "united-kingdom/wales/city-and-county-of-swansea/swansea",
+      "name": "Swansea",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:namibia": {
+      "kind": "resolved",
+      "path": "namibia",
+      "name": "Namibia",
+      "type": "country",
+      "countryCode": "NA",
+      "confidence": "high",
+      "note": null
+    },
+    "place:iowa": {
+      "kind": "resolved",
+      "path": "united-states/iowa",
+      "name": "Iowa",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:pella": {
+      "kind": "resolved",
+      "path": "united-states/pella",
+      "name": "Pella",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:wellington": {
+      "kind": "resolved",
+      "path": "new-zealand/wellington-region/wellington",
+      "name": "Wellington",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:jordan": {
+      "kind": "resolved",
+      "path": "jordan",
+      "name": "Jordan",
+      "type": "country",
+      "countryCode": "JO",
+      "confidence": "high",
+      "note": null
+    },
+    "place:antigua": {
+      "kind": "resolved",
+      "path": "guatemala/sacatepequez/antigua-guatemala",
+      "name": "Antigua Guatemala",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:dumfries and galloway": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland/dumfries-and-galloway",
+      "name": "Dumfries and Galloway",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:shetland": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland/shetland",
+      "name": "Shetland",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:burnside": {
+      "kind": "resolved",
+      "path": "united-kingdom/burnside",
+      "name": "Burnside",
+      "type": "city",
+      "confidence": "low",
+      "inferred": true,
+      "note": "not in the gazetteer; placed under United Kingdom from the listing's country"
+    },
+    "place:idaho": {
+      "kind": "resolved",
+      "path": "united-states/idaho",
+      "name": "Idaho",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:bicester": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/bicester",
+      "name": "Bicester",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:finland": {
+      "kind": "resolved",
+      "path": "finland",
+      "name": "Finland",
+      "type": "country",
+      "countryCode": "FI",
+      "confidence": "high",
+      "note": null
+    },
+    "place:helsinki": {
+      "kind": "resolved",
+      "path": "finland/uusimaa/helsinki",
+      "name": "Helsinki",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:bergen": {
+      "kind": "resolved",
+      "path": "norway/vestland/bergen",
+      "name": "Bergen",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:aalborg": {
+      "kind": "resolved",
+      "path": "denmark/north-denmark/aalborg",
+      "name": "Aalborg",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:struer": {
+      "kind": "resolved",
+      "path": "denmark/struer",
+      "name": "Struer",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:taiping": {
+      "kind": "resolved",
+      "path": "malaysia/taiping",
+      "name": "Taiping",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:bergamo": {
+      "kind": "resolved",
+      "path": "italy/bergamo",
+      "name": "Bergamo",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:cagliari": {
+      "kind": "resolved",
+      "path": "italy/sardinia/cagliari",
+      "name": "Cagliari",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:catania": {
+      "kind": "resolved",
+      "path": "italy/sicily/catania",
+      "name": "Catania",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:genoa": {
+      "kind": "resolved",
+      "path": "italy/liguria/genoa",
+      "name": "Genoa",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:parma": {
+      "kind": "resolved",
+      "path": "italy/parma",
+      "name": "Parma",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:pavia": {
+      "kind": "resolved",
+      "path": "italy/pavia",
+      "name": "Pavia",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:turin": {
+      "kind": "resolved",
+      "path": "italy/piedmont/turin",
+      "name": "Turin",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:valencia": {
+      "kind": "resolved",
+      "path": "spain/valencia",
+      "name": "Valencia",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:slovenia": {
+      "kind": "resolved",
+      "path": "slovenia",
+      "name": "Slovenia",
+      "type": "country",
+      "countryCode": "SI",
+      "confidence": "high",
+      "note": null
+    },
+    "place:chiang dao": {
+      "kind": "resolved",
+      "path": "thailand/chiang-dao",
+      "name": "Chiang Dao",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:cyprus": {
+      "kind": "resolved",
+      "path": "cyprus",
+      "name": "Cyprus",
+      "type": "country",
+      "countryCode": "CY",
+      "confidence": "high",
+      "note": null
+    },
+    "place:ipswich": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/suffolk/ipswich",
+      "name": "Ipswich",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:dalat": {
+      "kind": "resolved",
+      "path": "vietnam/lam-dong/a-lat",
+      "name": "Ðà Lạt",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:chiang rai": {
+      "kind": "resolved",
+      "path": "thailand/chiang-rai",
+      "name": "Chiang Rai",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:cromarty": {
+      "kind": "resolved",
+      "path": "jamaica/saint-catherine-parish/cromarty",
+      "name": "Cromarty",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:zhongshan": {
+      "kind": "resolved",
+      "path": "china/guangdong/zhongshan",
+      "name": "Zhongshan",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:stanford": {
+      "kind": "resolved",
+      "path": "south-africa/stanford",
+      "name": "Stanford",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:toulouse": {
+      "kind": "resolved",
+      "path": "france/occitanie/toulouse",
+      "name": "Toulouse",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:lyon": {
+      "kind": "resolved",
+      "path": "france/auvergne-rhone-alpes/lyon",
+      "name": "Lyon",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:badrashin": {
+      "kind": "resolved",
+      "path": "egypt/badrashin",
+      "name": "Badrashin",
+      "type": "city",
+      "confidence": "low",
+      "inferred": true,
+      "note": "not in the gazetteer; placed under Egypt from the listing's country"
+    },
+    "place:bonito": {
+      "kind": "resolved",
+      "path": "brazil/pernambuco/bonito",
+      "name": "Bonito",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:arequipa": {
+      "kind": "resolved",
+      "path": "peru/arequipa",
+      "name": "Arequipa",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:yanahuara": {
+      "kind": "resolved",
+      "path": "peru/yanahuara",
+      "name": "Yanahuara",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:napo": {
+      "kind": "resolved",
+      "path": "ecuador/napo",
+      "name": "Napo",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "country:bulgaria": {
+      "kind": "resolved",
+      "path": "bulgaria",
+      "name": "Bulgaria",
+      "type": "country",
+      "countryCode": "BG",
+      "confidence": "high",
+      "note": null
+    },
+    "place:sofia": {
+      "kind": "resolved",
+      "path": "bulgaria/sofia-capital/sofia",
+      "name": "Sofia",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:alice springs": {
+      "kind": "resolved",
+      "path": "australia/northern-territory/alice-springs",
+      "name": "Alice Springs",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:toa payoh": {
+      "kind": "resolved",
+      "path": "singapore/toa-payoh-new-town",
+      "name": "Toa Payoh New Town",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:outram": {
+      "kind": "resolved",
+      "path": "singapore/outram",
+      "name": "Outram",
+      "type": "city",
+      "confidence": "low",
+      "inferred": true,
+      "note": "not in the gazetteer; placed under Singapore from the listing's country"
+    },
+    "place:rocher": {
+      "kind": "resolved",
+      "path": "singapore/rocher",
+      "name": "Rocher",
+      "type": "city",
+      "confidence": "low",
+      "inferred": true,
+      "note": "not in the gazetteer; placed under Singapore from the listing's country"
+    },
+    "place:kruja": {
+      "kind": "resolved",
+      "path": "albania/durres-county/kruje",
+      "name": "Krujë",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:brunei": {
+      "kind": "resolved",
+      "path": "brunei",
+      "name": "Brunei",
+      "type": "country",
+      "countryCode": "BN",
+      "confidence": "high",
+      "note": null
+    },
+    "place:dumaguete": {
+      "kind": "resolved",
+      "path": "philippines/central-visayas/dumaguete",
+      "name": "Dumaguete",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:cavite": {
+      "kind": "resolved",
+      "path": "philippines/calabarzon/cavite-city",
+      "name": "Cavite City",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:ibajay": {
+      "kind": "resolved",
+      "path": "philippines/ibajay",
+      "name": "Ibajay",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:mandaluyong": {
+      "kind": "resolved",
+      "path": "philippines/mandaluyong-city",
+      "name": "Mandaluyong City",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:busan": {
+      "kind": "resolved",
+      "path": "south-korea/busan",
+      "name": "Busan",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:kampala": {
+      "kind": "resolved",
+      "path": "uganda/central-region/kampala",
+      "name": "Kampala",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:jinja": {
+      "kind": "resolved",
+      "path": "uganda/eastern-region/jinja",
+      "name": "Jinja",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:prince edward island": {
+      "kind": "resolved",
+      "path": "canada/prince-edward-island",
+      "name": "Prince Edward Island",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:joshua tree": {
+      "kind": "resolved",
+      "path": "united-states/joshua-tree",
+      "name": "Joshua Tree",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:kortrijk": {
+      "kind": "resolved",
+      "path": "belgium/kortrijk",
+      "name": "Kortrijk",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:hokkaido": {
+      "kind": "resolved",
+      "path": "japan/hokkaido",
+      "name": "Hokkaido",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:tsurui": {
+      "kind": "resolved",
+      "path": "japan/tsurui",
+      "name": "Tsurui",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:montreal": {
+      "kind": "resolved",
+      "path": "canada/quebec/montreal",
+      "name": "Montréal",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:lamu": {
+      "kind": "resolved",
+      "path": "kenya/lamu",
+      "name": "Lamu",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:apeldoorn": {
+      "kind": "resolved",
+      "path": "netherlands/gelderland/apeldoorn",
+      "name": "Apeldoorn",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:isle of lewis": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland/eilean-siar/isle-of-lewis",
+      "name": "Isle of Lewis",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:south australia": {
+      "kind": "resolved",
+      "path": "australia/south-australia",
+      "name": "South Australia",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:victoria au": {
+      "kind": "resolved",
+      "path": "australia/victoria",
+      "name": "Victoria",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:woodbridge": {
+      "kind": "resolved",
+      "path": "united-states/woodbridge",
+      "name": "Woodbridge",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:saba": {
+      "kind": "resolved",
+      "path": "burkina-faso/centre/saaba",
+      "name": "Saaba",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:ella": {
+      "kind": "resolved",
+      "path": "sri-lanka/uva-province/ella-town",
+      "name": "Ella Town",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:palomino": {
+      "kind": "resolved",
+      "path": "colombia/valle-del-cauca-department/riofrio",
+      "name": "Riofrío",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:charlotte": {
+      "kind": "resolved",
+      "path": "united-states/charlotte",
+      "name": "Charlotte",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:charlotte nc": {
+      "kind": "resolved",
+      "path": "united-states/charlotte",
+      "name": "Charlotte",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:county durham": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/county-durham",
+      "name": "County Durham",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:co durham": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/county-durham",
+      "name": "County Durham",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:scarborough": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/scarborough",
+      "name": "Scarborough",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:arbesbach": {
+      "kind": "resolved",
+      "path": "austria/lower-austria/arbesbach",
+      "name": "Arbesbach",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:belitsa": {
+      "kind": "resolved",
+      "path": "bulgaria/blagoevgrad/belitsa",
+      "name": "Belitsa",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:domazhyr": {
+      "kind": "resolved",
+      "path": "ukraine/domazhyr",
+      "name": "Domazhyr",
+      "type": "city",
+      "confidence": "low",
+      "inferred": true,
+      "note": "not in the gazetteer; placed under Ukraine from the listing's country"
+    },
+    "place:prishtina": {
+      "kind": "resolved",
+      "path": "kosovo/pristina",
+      "name": "Pristina",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:cambridge": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/cambridgeshire/cambridge",
+      "name": "Cambridge",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:kandy": {
+      "kind": "resolved",
+      "path": "sri-lanka/central-province/kandy",
+      "name": "Kandy",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:zugdidi": {
+      "kind": "resolved",
+      "path": "georgia/samegrelo-and-zemo-svaneti/zugdidi",
+      "name": "Zugdidi",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:tsnori": {
+      "kind": "resolved",
+      "path": "georgia/kakheti/tsnori",
+      "name": "Tsnori",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:batumi": {
+      "kind": "resolved",
+      "path": "georgia/adjara/batumi",
+      "name": "Batumi",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:rustavi": {
+      "kind": "resolved",
+      "path": "georgia/kvemo-kartli/rustavi",
+      "name": "Rustavi",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:lusaka": {
+      "kind": "resolved",
+      "path": "zambia/lusaka-province/lusaka",
+      "name": "Lusaka",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:luxor": {
+      "kind": "resolved",
+      "path": "egypt/luxor",
+      "name": "Luxor",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:alexandria": {
+      "kind": "resolved",
+      "path": "egypt/alexandria",
+      "name": "Alexandria",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:galapagos": {
+      "kind": "resolved",
+      "path": "ecuador/galapagos",
+      "name": "Galápagos",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:rajasthan": {
+      "kind": "resolved",
+      "path": "india/rajasthan",
+      "name": "Rajasthan",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:ait benhaddou": {
+      "kind": "resolved",
+      "path": "morocco/ait-benhaddou",
+      "name": "Aït Benhaddou",
+      "type": "city",
+      "confidence": "low",
+      "inferred": true,
+      "note": "not in the gazetteer; placed under Morocco from the listing's country"
+    },
+    "place:krizevci": {
+      "kind": "resolved",
+      "path": "croatia/koprivnica-krizevci/krizevci",
+      "name": "Križevci",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:annandale": {
+      "kind": "resolved",
+      "path": "united-states/annandale",
+      "name": "Annandale",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:llandudno": {
+      "kind": "resolved",
+      "path": "united-kingdom/wales/conwy/llandudno",
+      "name": "Llandudno",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:colwyn bay": {
+      "kind": "resolved",
+      "path": "united-kingdom/wales/colwyn-bay",
+      "name": "Colwyn Bay",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:mansfield": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/nottinghamshire/mansfield",
+      "name": "Mansfield",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:gyumri": {
+      "kind": "resolved",
+      "path": "armenia/shirak/gyumri",
+      "name": "Gyumri",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:enfield": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/enfield-town",
+      "name": "Enfield Town",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:deventer": {
+      "kind": "resolved",
+      "path": "netherlands/overijssel/deventer",
+      "name": "Deventer",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:aruba": {
+      "kind": "resolved",
+      "path": "aruba",
+      "name": "Aruba",
+      "type": "country",
+      "countryCode": "AW",
+      "confidence": "high",
+      "note": null
+    },
+    "place:creswell": {
+      "kind": "resolved",
+      "path": "united-states/kansas/arkansas-city",
+      "name": "Arkansas City",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:santorini": {
+      "kind": "resolved",
+      "path": "greece/south-aegean/santorini",
+      "name": "Santorini",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:ostend": {
+      "kind": "resolved",
+      "path": "belgium/ostend",
+      "name": "Ostend",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:malkerns": {
+      "kind": "resolved",
+      "path": "eswatini/manzini-region/malkerns",
+      "name": "Malkerns",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:firenze": {
+      "kind": "resolved",
+      "path": "italy/florence",
+      "name": "Florence",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:worldwide": {
+      "kind": "non-place",
+      "note": "A scope, not a location. Use the listing `scope` field."
+    },
+    "place:cordoba": {
+      "kind": "resolved",
+      "path": "argentina/cordoba",
+      "name": "Córdoba",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:st julians": {
+      "kind": "resolved",
+      "path": "malta/saint-julian/san-giljan",
+      "name": "San Ġiljan",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:conwy": {
+      "kind": "resolved",
+      "path": "united-kingdom/wales/conwy",
+      "name": "Conwy",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:marsaskala": {
+      "kind": "resolved",
+      "path": "malta/marsaskala",
+      "name": "Marsaskala",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:inverurie": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland/inverurie",
+      "name": "Inverurie",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:palermo": {
+      "kind": "resolved",
+      "path": "italy/palermo",
+      "name": "Palermo",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:odense": {
+      "kind": "resolved",
+      "path": "denmark/south-denmark/odense",
+      "name": "Odense",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:beirut": {
+      "kind": "resolved",
+      "path": "lebanon/beirut",
+      "name": "Beirut",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:hinteregg": {
+      "kind": "resolved",
+      "path": "switzerland/hinteregg",
+      "name": "Hinteregg",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:wolverhampton": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/wolverhampton",
+      "name": "Wolverhampton",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:newbury": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/west-berkshire/newbury",
+      "name": "Newbury",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:biggar": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland/south-lanarkshire/biggar",
+      "name": "Biggar",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:dumbarton": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland/west-dunbartonshire/dumbarton",
+      "name": "Dumbarton",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:wodonga": {
+      "kind": "resolved",
+      "path": "australia/wodonga",
+      "name": "Wodonga",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:alicante": {
+      "kind": "resolved",
+      "path": "spain/alicante",
+      "name": "Alicante",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:menorca": {
+      "kind": "resolved",
+      "path": "spain/menorca",
+      "name": "Menorca",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:palo alto": {
+      "kind": "resolved",
+      "path": "united-states/palo-alto",
+      "name": "Palo Alto",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:liscarroll": {
+      "kind": "resolved",
+      "path": "ireland/liscarroll",
+      "name": "Liscarroll",
+      "type": "city",
+      "confidence": "low",
+      "inferred": true,
+      "note": "not in the gazetteer; placed under Ireland from the listing's country"
+    },
+    "place:gradil": {
+      "kind": "resolved",
+      "path": "portugal/gradil",
+      "name": "Gradil",
+      "type": "city",
+      "confidence": "low",
+      "inferred": true,
+      "note": "not in the gazetteer; placed under Portugal from the listing's country"
+    },
+    "place:torun": {
+      "kind": "resolved",
+      "path": "poland/kujawsko-pomorskie/torun",
+      "name": "Toruń",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:kadlin": {
+      "kind": "resolved",
+      "path": "czechia/kadlin",
+      "name": "Kadlín",
+      "type": "city",
+      "confidence": "low",
+      "inferred": true,
+      "note": "not in the gazetteer; placed under Czechia from the listing's country"
+    },
+    "place:looe": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/cornwall/looe",
+      "name": "Looe",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:cologne": {
+      "kind": "resolved",
+      "path": "germany/north-rhine-westphalia/koln",
+      "name": "Köln",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:frankfurt": {
+      "kind": "resolved",
+      "path": "germany/hesse/frankfurt-am-main",
+      "name": "Frankfurt am Main",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:blackpool": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/blackpool",
+      "name": "Blackpool",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:fes": {
+      "kind": "resolved",
+      "path": "morocco/fes-meknes/fes",
+      "name": "Fes",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:chorleywood": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/chorleywood",
+      "name": "Chorleywood",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:watford": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/watford",
+      "name": "Watford",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:tbilisi": {
+      "kind": "resolved",
+      "path": "georgia/tbilisi",
+      "name": "Tbilisi",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:tblisi": {
+      "kind": "resolved",
+      "path": "georgia",
+      "name": "Georgia",
+      "type": "country",
+      "countryCode": "GE",
+      "confidence": "high",
+      "note": "used as a place, but is a country"
+    },
+    "place:alberta": {
+      "kind": "resolved",
+      "path": "canada/alberta",
+      "name": "Alberta",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:lumbini": {
+      "kind": "resolved",
+      "path": "nepal/lumbini",
+      "name": "Lumbini",
+      "type": "city",
+      "confidence": "low",
+      "inferred": true,
+      "note": "not in the gazetteer; placed under Nepal from the listing's country"
+    },
+    "place:witney": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/witney",
+      "name": "Witney",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:county armagh": {
+      "kind": "resolved",
+      "path": "united-kingdom/northern-ireland/county-armagh",
+      "name": "County Armagh",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:craigavon": {
+      "kind": "resolved",
+      "path": "united-kingdom/northern-ireland/armagh-city-banbridge-and-craigavon/craigavon",
+      "name": "Craigavon",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:kinross": {
+      "kind": "resolved",
+      "path": "south-africa/mpumalanga/kinross",
+      "name": "Kinross",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:lynn": {
+      "kind": "resolved",
+      "path": "united-states/lynn",
+      "name": "Lynn",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:kanungu": {
+      "kind": "resolved",
+      "path": "uganda/western-region/kanungu",
+      "name": "Kanungu",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:campo": {
+      "kind": "resolved",
+      "path": "united-states/campo",
+      "name": "Campo",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:newton abbot": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/devon/newton-abbot",
+      "name": "Newton Abbot",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:st albans": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/st-albans",
+      "name": "St Albans",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:stamford": {
+      "kind": "resolved",
+      "path": "united-states/connecticut/stamford",
+      "name": "Stamford",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:beverstedt": {
+      "kind": "resolved",
+      "path": "germany/lower-saxony/beverstedt",
+      "name": "Beverstedt",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:todmorden": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/calderdale/todmorden",
+      "name": "Todmorden",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:oldham": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/borough-of-oldham/oldham",
+      "name": "Oldham",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:stockport": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/borough-of-stockport/stockport",
+      "name": "Stockport",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:lancashire": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/lancashire",
+      "name": "Lancashire",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:morecambe": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/morecambe",
+      "name": "Morecambe",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:kanchanaburi": {
+      "kind": "resolved",
+      "path": "thailand/kanchanaburi",
+      "name": "Kanchanaburi",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:pushkar": {
+      "kind": "resolved",
+      "path": "india/pushkar",
+      "name": "Pushkar",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:tasmania": {
+      "kind": "resolved",
+      "path": "australia/tasmania",
+      "name": "Tasmania",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:freedom": {
+      "kind": "resolved",
+      "path": "united-states/alliance",
+      "name": "Alliance",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:kentucky": {
+      "kind": "resolved",
+      "path": "united-states/kentucky",
+      "name": "Kentucky",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:lexington": {
+      "kind": "resolved",
+      "path": "united-states/lexington",
+      "name": "Lexington",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:northamptonshire": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/northamptonshire",
+      "name": "Northamptonshire",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:little irchester": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/northamptonshire/little-irchester",
+      "name": "Little Irchester",
+      "type": "city",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:brentwood": {
+      "kind": "resolved",
+      "path": "united-states/brentwood",
+      "name": "Brentwood",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:santa rosa": {
+      "kind": "resolved",
+      "path": "united-states/santa-rosa",
+      "name": "Santa Rosa",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:temecula": {
+      "kind": "resolved",
+      "path": "united-states/temecula",
+      "name": "Temecula",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:tonbridge": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/tonbridge",
+      "name": "Tonbridge",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:worcestershire": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/worcestershire",
+      "name": "Worcestershire",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:evesham": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/evesham",
+      "name": "Evesham",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:worchestershire": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/worcestershire",
+      "name": "Worcestershire",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:pisa": {
+      "kind": "resolved",
+      "path": "italy/pisa",
+      "name": "Pisa",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:dalton": {
+      "kind": "resolved",
+      "path": "united-states/georgia/dalton",
+      "name": "Dalton",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:laupahoehoe": {
+      "kind": "resolved",
+      "path": "united-states/laupahoehoe",
+      "name": "Laupāhoehoe",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:eugene": {
+      "kind": "resolved",
+      "path": "united-states/eugene",
+      "name": "Eugene",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:lithuania": {
+      "kind": "resolved",
+      "path": "lithuania",
+      "name": "Lithuania",
+      "type": "country",
+      "countryCode": "LT",
+      "confidence": "high",
+      "note": null
+    },
+    "place:milton keynes": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/milton-keynes",
+      "name": "Milton Keynes",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:peckham": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/peckham",
+      "name": "Peckham",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:kuterevo": {
+      "kind": "resolved",
+      "path": "croatia/kuterevo",
+      "name": "Kuterevo",
+      "type": "city",
+      "confidence": "low",
+      "inferred": true,
+      "note": "not in the gazetteer; placed under Croatia from the listing's country"
+    },
+    "place:pieterburen": {
+      "kind": "resolved",
+      "path": "netherlands/pieterburen",
+      "name": "Pieterburen",
+      "type": "city",
+      "confidence": "low",
+      "inferred": true,
+      "note": "not in the gazetteer; placed under Netherlands from the listing's country"
+    },
+    "place:sonoma": {
+      "kind": "resolved",
+      "path": "united-states/ennis",
+      "name": "Ennis",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:lamma": {
+      "kind": "resolved",
+      "path": "hong-kong/lamma-island",
+      "name": "Lamma Island",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:shek o": {
+      "kind": "resolved",
+      "path": "hong-kong/southern-district/shek-o",
+      "name": "Shek O",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:solheimar": {
+      "kind": "resolved",
+      "path": "iceland/solheimar",
+      "name": "Sólheimar",
+      "type": "city",
+      "confidence": "low",
+      "inferred": true,
+      "note": "not in the gazetteer; placed under Iceland from the listing's country"
+    },
+    "place:budapest": {
+      "kind": "resolved",
+      "path": "hungary/budapest",
+      "name": "Budapest",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:dorset": {
+      "kind": "resolved",
+      "path": "australia/dorset",
+      "name": "Dorset",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:hampshire": {
+      "kind": "resolved",
+      "path": "united-states/hampshire",
+      "name": "Hampshire",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:hertford": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/hertford",
+      "name": "Hertford",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:santa marta": {
+      "kind": "resolved",
+      "path": "colombia/magdalena-department/santa-marta",
+      "name": "Santa Marta",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:naranjito": {
+      "kind": "resolved",
+      "path": "costa-rica/naranjito",
+      "name": "Naranjito",
+      "type": "city",
+      "confidence": "low",
+      "inferred": true,
+      "note": "not in the gazetteer; placed under Costa Rica from the listing's country"
+    },
+    "place:jodhpur": {
+      "kind": "resolved",
+      "path": "india/jodhpur",
+      "name": "Jodhpur",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:split": {
+      "kind": "resolved",
+      "path": "croatia/split-dalmatia/split",
+      "name": "Split",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:dhanotu": {
+      "kind": "resolved",
+      "path": "india/dhanotu",
+      "name": "Dhanotu",
+      "type": "city",
+      "confidence": "low",
+      "inferred": true,
+      "note": "not in the gazetteer; placed under India from the listing's country"
+    },
+    "place:gozo": {
+      "kind": "resolved",
+      "path": "malta/gozo",
+      "name": "Gozo",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:lucknow": {
+      "kind": "resolved",
+      "path": "india/lucknow",
+      "name": "Lucknow",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:noida": {
+      "kind": "resolved",
+      "path": "india/noida",
+      "name": "Noida",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:indore": {
+      "kind": "resolved",
+      "path": "india/madhya-pradesh/indore",
+      "name": "Indore",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:gili": {
+      "kind": "resolved",
+      "path": "indonesia/west-nusa-tenggara/gili-islands",
+      "name": "Gili Islands",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:camden": {
+      "kind": "resolved",
+      "path": "united-states/camden",
+      "name": "Camden",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:azores": {
+      "kind": "resolved",
+      "path": "portugal/azores",
+      "name": "Azores",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:bronx": {
+      "kind": "resolved",
+      "path": "united-states/the-bronx",
+      "name": "The Bronx",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:anchorage": {
+      "kind": "resolved",
+      "path": "united-states/anchorage",
+      "name": "Anchorage",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:skye": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland/isle-of-skye",
+      "name": "Isle of Skye",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:fort william": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland/fort-william",
+      "name": "Fort William",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:sierra leone": {
+      "kind": "resolved",
+      "path": "sierra-leone",
+      "name": "Sierra Leone",
+      "type": "country",
+      "countryCode": "SL",
+      "confidence": "high",
+      "note": null
+    },
+    "place:findhorn": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland/moray/findhorn",
+      "name": "Findhorn",
+      "type": "city",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:hartlepool": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/hartlepool",
+      "name": "Hartlepool",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:crewe": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/cheshire-east/crewe",
+      "name": "Crewe",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:lowestoft": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/lowestoft",
+      "name": "Lowestoft",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:bournemouth": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/bournemouth-christchurch-and-poole-council/bournemouth",
+      "name": "Bournemouth",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:freeport": {
+      "kind": "resolved",
+      "path": "bahamas/freeport",
+      "name": "Freeport",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:cullen": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland/cullen",
+      "name": "Cullen",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:galle": {
+      "kind": "resolved",
+      "path": "sri-lanka/southern-province/galle",
+      "name": "Galle",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:sihanoukville": {
+      "kind": "resolved",
+      "path": "cambodia/preah-sihanouk/sihanoukville",
+      "name": "Sihanoukville",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:sabah": {
+      "kind": "resolved",
+      "path": "malaysia/sabah",
+      "name": "Sabah",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:schiedam": {
+      "kind": "resolved",
+      "path": "netherlands/schiedam",
+      "name": "Schiedam",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:vlaardingen": {
+      "kind": "resolved",
+      "path": "netherlands/vlaardingen",
+      "name": "Vlaardingen",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:gelderland": {
+      "kind": "resolved",
+      "path": "netherlands/gelderland",
+      "name": "Gelderland",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:ibiza": {
+      "kind": "resolved",
+      "path": "spain/balearic-islands/ibiza",
+      "name": "Ibiza",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:gairloch": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland/wester-ross/gairloch",
+      "name": "Gairloch",
+      "type": "city",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:western ross": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland/wester-ross",
+      "name": "Wester Ross",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:raleigh": {
+      "kind": "resolved",
+      "path": "united-states/raleigh",
+      "name": "Raleigh",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:chepstow": {
+      "kind": "resolved",
+      "path": "united-kingdom/wales/monmouthshire/chepstow",
+      "name": "Chepstow",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:monmouthshire": {
+      "kind": "resolved",
+      "path": "united-kingdom/wales/monmouthshire",
+      "name": "Monmouthshire",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:acton": {
+      "kind": "resolved",
+      "path": "united-states/acton",
+      "name": "Acton",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:maidstone": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/maidstone",
+      "name": "Maidstone",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:shropshire": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/shropshire",
+      "name": "Shropshire",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "country:palestine": {
+      "kind": "resolved",
+      "path": "palestinian-territory",
+      "name": "Palestinian Territory",
+      "type": "country",
+      "countryCode": "PS",
+      "confidence": "high",
+      "note": "alias of PS"
+    },
+    "place:jericho": {
+      "kind": "resolved",
+      "path": "palestinian-territory/west-bank/jericho",
+      "name": "Jericho",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:bethlethem": {
+      "kind": "resolved",
+      "path": "palestinian-territory/bethlehem",
+      "name": "Bethlehem",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:isle of arran": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland/north-ayrshire/isle-of-arran",
+      "name": "Isle of Arran",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:koh samui": {
+      "kind": "resolved",
+      "path": "thailand/ko-samui",
+      "name": "Ko Samui",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:wollongong": {
+      "kind": "resolved",
+      "path": "australia/wollongong",
+      "name": "Wollongong",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:malmo": {
+      "kind": "resolved",
+      "path": "sweden/skane/malmo",
+      "name": "Malmö",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:wasilla": {
+      "kind": "resolved",
+      "path": "united-states/wasilla",
+      "name": "Wasilla",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:yukon": {
+      "kind": "resolved",
+      "path": "canada/yukon",
+      "name": "Yukon",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:saskatoon": {
+      "kind": "resolved",
+      "path": "canada/saskatchewan/saskatoon",
+      "name": "Saskatoon",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:saskatchewan": {
+      "kind": "resolved",
+      "path": "canada/saskatchewan",
+      "name": "Saskatchewan",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:cape breton": {
+      "kind": "resolved",
+      "path": "canada/nova-scotia/cape-breton-island",
+      "name": "Cape Breton Island",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:louisiana": {
+      "kind": "resolved",
+      "path": "united-states/louisiana",
+      "name": "Louisiana",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:lafayette": {
+      "kind": "resolved",
+      "path": "united-states/lafayette",
+      "name": "Lafayette",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:richmond": {
+      "kind": "resolved",
+      "path": "canada/richmond",
+      "name": "Richmond",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:bern": {
+      "kind": "resolved",
+      "path": "switzerland/bern",
+      "name": "Bern",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:khayelitsha": {
+      "kind": "resolved",
+      "path": "south-africa/khayelitsha",
+      "name": "Khayelitsha",
+      "type": "city",
+      "confidence": "low",
+      "inferred": true,
+      "note": "not in the gazetteer; placed under South Africa from the listing's country"
+    },
+    "place:mbale": {
+      "kind": "resolved",
+      "path": "uganda/mbale",
+      "name": "Mbale",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:belgrade": {
+      "kind": "resolved",
+      "path": "serbia/central-serbia/belgrade",
+      "name": "Belgrade",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:kalochori": {
+      "kind": "resolved",
+      "path": "greece/central-macedonia/kalochori",
+      "name": "Kalochóri",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:tunisia": {
+      "kind": "resolved",
+      "path": "tunisia",
+      "name": "Tunisia",
+      "type": "country",
+      "countryCode": "TN",
+      "confidence": "high",
+      "note": null
+    },
+    "place:tunis": {
+      "kind": "resolved",
+      "path": "tunisia/tunis-governorate/tunis",
+      "name": "Tunis",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:stonetown": {
+      "kind": "resolved",
+      "path": "tanzania/zanzibar-urban-west/stone-town",
+      "name": "Stone Town",
+      "type": "city",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:quito": {
+      "kind": "resolved",
+      "path": "ecuador/pichincha/quito",
+      "name": "Quito",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:west yorkshire": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/west-yorkshire",
+      "name": "West Yorkshire",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:knottingley": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/city-and-borough-of-wakefield/knottingley",
+      "name": "Knottingley",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:durham": {
+      "kind": "resolved",
+      "path": "united-states/durham",
+      "name": "Durham",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:donegal": {
+      "kind": "resolved",
+      "path": "ireland/county-donegal",
+      "name": "County Donegal",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:scottish borders": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland/scottish-borders",
+      "name": "Scottish Borders",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:flintshire": {
+      "kind": "resolved",
+      "path": "united-kingdom/wales/flintshire",
+      "name": "Flintshire",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:deeside": {
+      "kind": "resolved",
+      "path": "united-kingdom/wales/county-of-flintshire/deeside",
+      "name": "Deeside",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:dallas": {
+      "kind": "resolved",
+      "path": "united-states/dallas",
+      "name": "Dallas",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:chapel hill": {
+      "kind": "resolved",
+      "path": "united-states/chapel-hill",
+      "name": "Chapel Hill",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:nashville": {
+      "kind": "resolved",
+      "path": "united-states/tennessee/nashville",
+      "name": "Nashville",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:fishers": {
+      "kind": "resolved",
+      "path": "united-states/fishers",
+      "name": "Fishers",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:tennesse": {
+      "kind": "resolved",
+      "path": "united-states/tennessee",
+      "name": "Tennessee",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:chicago": {
+      "kind": "resolved",
+      "path": "united-states/chicago",
+      "name": "Chicago",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:illinois": {
+      "kind": "resolved",
+      "path": "united-states/illinois",
+      "name": "Illinois",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:orlando": {
+      "kind": "resolved",
+      "path": "united-states/orlando",
+      "name": "Orlando",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:pasadena": {
+      "kind": "resolved",
+      "path": "united-states/pasadena",
+      "name": "Pasadena",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:searcy": {
+      "kind": "resolved",
+      "path": "united-states/arkansas/searcy",
+      "name": "Searcy",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:arkansas": {
+      "kind": "resolved",
+      "path": "united-states/arkansas",
+      "name": "Arkansas",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:phoenix": {
+      "kind": "resolved",
+      "path": "united-states/phoenix",
+      "name": "Phoenix",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:leicester": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/city-of-leicester/leicester",
+      "name": "Leicester",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:atlanta": {
+      "kind": "resolved",
+      "path": "united-states/atlanta",
+      "name": "Atlanta",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:berkeley": {
+      "kind": "resolved",
+      "path": "united-states/berkeley",
+      "name": "Berkeley",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:redcliffe qld": {
+      "kind": "resolved",
+      "path": "australia/redcliffe",
+      "name": "Redcliffe",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:geelong vic": {
+      "kind": "resolved",
+      "path": "australia/geelong",
+      "name": "Geelong",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:erskineville nsw": {
+      "kind": "resolved",
+      "path": "australia/erskineville",
+      "name": "Erskineville",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:quintana roo": {
+      "kind": "resolved",
+      "path": "mexico/quintana-roo",
+      "name": "Quintana Roo",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:akumal": {
+      "kind": "resolved",
+      "path": "mexico/akumal",
+      "name": "Akumal",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:montenegro": {
+      "kind": "resolved",
+      "path": "montenegro",
+      "name": "Montenegro",
+      "type": "country",
+      "countryCode": "ME",
+      "confidence": "high",
+      "note": null
+    },
+    "place:kotor": {
+      "kind": "resolved",
+      "path": "montenegro/kotor",
+      "name": "Kotor",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:phitsanulok": {
+      "kind": "resolved",
+      "path": "thailand/phitsanulok",
+      "name": "Phitsanulok",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:tam dao": {
+      "kind": "resolved",
+      "path": "vietnam/phu-tho/tam-ao",
+      "name": "Tam Đảo",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:iraq": {
+      "kind": "resolved",
+      "path": "iraq",
+      "name": "Iraq",
+      "type": "country",
+      "countryCode": "IQ",
+      "confidence": "high",
+      "note": null
+    },
+    "place:tarapoto": {
+      "kind": "resolved",
+      "path": "peru/san-martin-department/tarapoto",
+      "name": "Tarapoto",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:belfast": {
+      "kind": "resolved",
+      "path": "united-kingdom/northern-ireland/city-of-belfast/belfast",
+      "name": "Belfast",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:pakistan": {
+      "kind": "resolved",
+      "path": "pakistan",
+      "name": "Pakistan",
+      "type": "country",
+      "countryCode": "PK",
+      "confidence": "high",
+      "note": null
+    },
+    "place:sumatra": {
+      "kind": "resolved",
+      "path": "indonesia/sumatra",
+      "name": "Sumatra",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:built lawang": {
+      "kind": "resolved",
+      "path": "indonesia/built-lawang",
+      "name": "Built Lawang",
+      "type": "city",
+      "confidence": "low",
+      "inferred": true,
+      "note": "not in the gazetteer; placed under Indonesia from the listing's country"
+    },
+    "place:puerto rico": {
+      "kind": "resolved",
+      "path": "puerto-rico",
+      "name": "Puerto Rico",
+      "type": "country",
+      "countryCode": "PR",
+      "confidence": "high",
+      "note": "used as a place, but is a country"
+    },
+    "place:lower hutt": {
+      "kind": "resolved",
+      "path": "new-zealand/lower-hutt",
+      "name": "Lower Hutt",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:hamilton": {
+      "kind": "resolved",
+      "path": "new-zealand/waikato-region/hamilton",
+      "name": "Hamilton",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:mombasa": {
+      "kind": "resolved",
+      "path": "kenya/mombasa-county/mombasa",
+      "name": "Mombasa",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:jamaica": {
+      "kind": "resolved",
+      "path": "jamaica",
+      "name": "Jamaica",
+      "type": "country",
+      "countryCode": "JM",
+      "confidence": "high",
+      "note": null
+    },
+    "place:kingston": {
+      "kind": "resolved",
+      "path": "jamaica/kingston",
+      "name": "Kingston",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:sevilla": {
+      "kind": "resolved",
+      "path": "spain/andalusia/sevilla",
+      "name": "Sevilla",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:cork": {
+      "kind": "resolved",
+      "path": "ireland/munster/cork",
+      "name": "Cork",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:co clare": {
+      "kind": "resolved",
+      "path": "ireland/county-clare",
+      "name": "County Clare",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:galway": {
+      "kind": "resolved",
+      "path": "ireland/connacht/galway",
+      "name": "Galway",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:sligo": {
+      "kind": "resolved",
+      "path": "ireland/sligo",
+      "name": "Sligo",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:bonnybridge": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland/falkirk/bonnybridge",
+      "name": "Bonnybridge",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:aberfoyle": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland/stirling/aberfoyle",
+      "name": "Aberfoyle",
+      "type": "city",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:isle of skye": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland/isle-of-skye",
+      "name": "Isle of Skye",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:carlisle": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/cumbria/carlisle",
+      "name": "Carlisle",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:orkney": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland/orkney",
+      "name": "Orkney",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:mae sot": {
+      "kind": "resolved",
+      "path": "thailand/tak/mae-sot",
+      "name": "Mae Sot",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:catalonia": {
+      "kind": "resolved",
+      "path": "spain/catalonia",
+      "name": "Catalonia",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "country:panana": {
+      "kind": "resolved",
+      "path": "panama",
+      "name": "Panama",
+      "type": "country",
+      "countryCode": "PA",
+      "confidence": "high",
+      "note": "alias of PA"
+    },
+    "place:himalayas": {
+      "kind": "resolved",
+      "path": "nepal/himalayas",
+      "name": "Himalayas",
+      "type": "region",
+      "confidence": "high",
+      "note": "Mountain range used as a locale; placed under Nepal from the listing"
+    },
+    "place:lewiston": {
+      "kind": "resolved",
+      "path": "united-states/maine/lewiston",
+      "name": "Lewiston",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:krakow": {
+      "kind": "resolved",
+      "path": "poland/lesser-poland/krakow",
+      "name": "Kraków",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:durban": {
+      "kind": "resolved",
+      "path": "south-africa/kwazulu-natal/durban",
+      "name": "Durban",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:greater london": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/greater-london",
+      "name": "Greater London",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:stockholm": {
+      "kind": "resolved",
+      "path": "sweden/stockholm",
+      "name": "Stockholm",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:stokholm": {
+      "kind": "resolved",
+      "path": "sweden/stockholm",
+      "name": "Stockholm",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:jonkoping": {
+      "kind": "resolved",
+      "path": "sweden/jonkoping",
+      "name": "Jönköping",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:praesto": {
+      "kind": "resolved",
+      "path": "denmark/zealand/praesto",
+      "name": "Præstø",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:wroclaw": {
+      "kind": "resolved",
+      "path": "poland/lower-silesia/wroclaw",
+      "name": "Wrocław",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:kuwait": {
+      "kind": "resolved",
+      "path": "kuwait",
+      "name": "Kuwait",
+      "type": "country",
+      "countryCode": "KW",
+      "confidence": "high",
+      "note": null
+    },
+    "place:kuwait city": {
+      "kind": "resolved",
+      "path": "kuwait/al-asimah/kuwait-city",
+      "name": "Kuwait City",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:beograd": {
+      "kind": "resolved",
+      "path": "serbia/belgrade",
+      "name": "Belgrade",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:myanmar": {
+      "kind": "resolved",
+      "path": "myanmar",
+      "name": "Myanmar",
+      "type": "country",
+      "countryCode": "MM",
+      "confidence": "high",
+      "note": null
+    },
+    "place:maharashtra": {
+      "kind": "resolved",
+      "path": "india/maharashtra",
+      "name": "Maharashtra",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:morondava": {
+      "kind": "resolved",
+      "path": "madagascar/menabe/morondava",
+      "name": "Morondava",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:cozumel": {
+      "kind": "resolved",
+      "path": "mexico/cozumel",
+      "name": "Cozumel",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:bukit": {
+      "kind": "resolved",
+      "path": "indonesia/bukit",
+      "name": "Bukit",
+      "type": "city",
+      "confidence": "low",
+      "inferred": true,
+      "note": "not in the gazetteer; placed under Indonesia from the listing's country"
+    },
+    "place:kanto": {
+      "kind": "resolved",
+      "path": "japan/kanto",
+      "name": "Kantō",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:aboyne": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland/aboyne",
+      "name": "Aboyne",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:henan": {
+      "kind": "resolved",
+      "path": "china/hunan/hengyang",
+      "name": "Hengyang",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:wuzhi": {
+      "kind": "resolved",
+      "path": "china/henan/mucheng",
+      "name": "Mucheng",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:wuwei": {
+      "kind": "resolved",
+      "path": "china/gansu/wuwei",
+      "name": "Wuwei",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:brazil": {
+      "kind": "resolved",
+      "path": "brazil",
+      "name": "Brazil",
+      "type": "country",
+      "countryCode": "BR",
+      "confidence": "high",
+      "note": null
+    },
+    "place:remote": {
+      "kind": "non-place",
+      "note": "A scope, not a location. One published listing is affected."
+    },
+    "place:manitoba": {
+      "kind": "resolved",
+      "path": "canada/manitoba",
+      "name": "Manitoba",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:winnipeg": {
+      "kind": "resolved",
+      "path": "canada/winnipeg",
+      "name": "Winnipeg",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:abiansemal": {
+      "kind": "resolved",
+      "path": "indonesia/abiansemal",
+      "name": "Abiansemal",
+      "type": "city",
+      "confidence": "low",
+      "inferred": true,
+      "note": "not in the gazetteer; placed under Indonesia from the listing's country"
+    },
+    "place:peten": {
+      "kind": "resolved",
+      "path": "guatemala/peten",
+      "name": "Petén",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:flores": {
+      "kind": "resolved",
+      "path": "guatemala/flores",
+      "name": "Flores",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:dutch caribbean": {
+      "kind": "non-place",
+      "note": "A grouping. Split into Aruba (AW) and Bonaire, Sint Eustatius and Saba (BQ)."
+    },
+    "country:kosovo": {
+      "kind": "resolved",
+      "path": "kosovo",
+      "name": "Kosovo",
+      "type": "country",
+      "countryCode": "XK",
+      "confidence": "high",
+      "note": "alias of XK"
+    },
+    "place:greater manchester": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/greater-manchester",
+      "name": "Greater Manchester",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "country:dr congo": {
+      "kind": "resolved",
+      "path": "democratic-republic-of-the-congo",
+      "name": "Democratic Republic of the Congo",
+      "type": "country",
+      "countryCode": "CD",
+      "confidence": "high",
+      "note": "alias of CD"
+    },
+    "country:guinea": {
+      "kind": "resolved",
+      "path": "guinea",
+      "name": "Guinea",
+      "type": "country",
+      "countryCode": "GN",
+      "confidence": "high",
+      "note": null
+    },
+    "place:connecticut": {
+      "kind": "resolved",
+      "path": "united-states/connecticut",
+      "name": "Connecticut",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:conneticut": {
+      "kind": "resolved",
+      "path": "united-states/connecticut",
+      "name": "Connecticut",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "country:armenia": {
+      "kind": "resolved",
+      "path": "armenia",
+      "name": "Armenia",
+      "type": "country",
+      "countryCode": "AM",
+      "confidence": "high",
+      "note": null
+    },
+    "place:teignmouth": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/teignmouth",
+      "name": "Teignmouth",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:exmouth": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/exmouth",
+      "name": "Exmouth",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:akershus": {
+      "kind": "resolved",
+      "path": "norway/akershus",
+      "name": "Akershus",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "country:eswatini": {
+      "kind": "resolved",
+      "path": "eswatini",
+      "name": "Eswatini",
+      "type": "country",
+      "countryCode": "SZ",
+      "confidence": "high",
+      "note": "alias of SZ"
+    },
+    "country:taiwan": {
+      "kind": "resolved",
+      "path": "taiwan",
+      "name": "Taiwan",
+      "type": "country",
+      "countryCode": "TW",
+      "confidence": "high",
+      "note": null
+    },
+    "country:argentina": {
+      "kind": "resolved",
+      "path": "argentina",
+      "name": "Argentina",
+      "type": "country",
+      "countryCode": "AR",
+      "confidence": "high",
+      "note": null
+    },
+    "place:perth and kinross": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland/perth-and-kinross",
+      "name": "Perth and Kinross",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:los valles": {
+      "kind": "resolved",
+      "path": "spain/valles",
+      "name": "Vallés",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:madeira": {
+      "kind": "resolved",
+      "path": "portugal/madeira",
+      "name": "Madeira",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:south moravia": {
+      "kind": "resolved",
+      "path": "czechia/south-moravia",
+      "name": "South Moravia",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "country:slovakia": {
+      "kind": "resolved",
+      "path": "slovakia",
+      "name": "Slovakia",
+      "type": "country",
+      "countryCode": "SK",
+      "confidence": "high",
+      "note": null
+    },
+    "place:bratislava": {
+      "kind": "resolved",
+      "path": "slovakia/bratislava-region/bratislava",
+      "name": "Bratislava",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:marrakesh safi": {
+      "kind": "resolved",
+      "path": "morocco/marrakesh-safi",
+      "name": "Marrakesh-Safi",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "country:lebanon": {
+      "kind": "resolved",
+      "path": "lebanon",
+      "name": "Lebanon",
+      "type": "country",
+      "countryCode": "LB",
+      "confidence": "high",
+      "note": null
+    },
+    "place:berkshire": {
+      "kind": "resolved",
+      "path": "jamaica/westmoreland/berkshire",
+      "name": "Berkshire",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:north canton": {
+      "kind": "resolved",
+      "path": "united-states/north-canton",
+      "name": "North Canton",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:north canton oh": {
+      "kind": "resolved",
+      "path": "united-states/north-canton",
+      "name": "North Canton",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:wroxall": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/warwickshire/wroxall",
+      "name": "Wroxall",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:cameroon": {
+      "kind": "resolved",
+      "path": "cameroon",
+      "name": "Cameroon",
+      "type": "country",
+      "countryCode": "CM",
+      "confidence": "high",
+      "note": null
+    },
+    "place:limbe": {
+      "kind": "resolved",
+      "path": "cameroon/south-west/limbe",
+      "name": "Limbe",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:diani": {
+      "kind": "resolved",
+      "path": "kenya/diani",
+      "name": "Diani",
+      "type": "city",
+      "confidence": "low",
+      "inferred": true,
+      "note": "not in the gazetteer; placed under Kenya from the listing's country"
+    },
+    "place:senmonorom": {
+      "kind": "resolved",
+      "path": "cambodia/sen-monorom",
+      "name": "Sen Monorom",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:nottinghamshire": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/nottinghamshire",
+      "name": "Nottinghamshire",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:chennai": {
+      "kind": "resolved",
+      "path": "india/tamil-nadu/chennai",
+      "name": "Chennai",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:belize": {
+      "kind": "resolved",
+      "path": "belize",
+      "name": "Belize",
+      "type": "country",
+      "countryCode": "BZ",
+      "confidence": "high",
+      "note": null
+    },
+    "place:amritsar": {
+      "kind": "resolved",
+      "path": "india/punjab/amritsar",
+      "name": "Amritsar",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:cochrane": {
+      "kind": "resolved",
+      "path": "canada/cochrane",
+      "name": "Cochrane",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:australian capital territory": {
+      "kind": "resolved",
+      "path": "australia/australian-capital-territory",
+      "name": "Australian Capital Territory",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:merton": {
+      "kind": "resolved",
+      "path": "united-states/wisconsin/merton",
+      "name": "Merton",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:lincolnshire": {
+      "kind": "resolved",
+      "path": "united-states/lincolnshire",
+      "name": "Lincolnshire",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:wanstead": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/wanstead",
+      "name": "Wanstead",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:hue": {
+      "kind": "resolved",
+      "path": "vietnam/thua-thien-hue-province/hue",
+      "name": "Huế",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:cat tien": {
+      "kind": "resolved",
+      "path": "vietnam/cat-tien",
+      "name": "Cát Tiên",
+      "type": "city",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:watkins glen": {
+      "kind": "resolved",
+      "path": "united-states/watkins-glen",
+      "name": "Watkins Glen",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:watkins glen ny": {
+      "kind": "resolved",
+      "path": "united-states/watkins-glen",
+      "name": "Watkins Glen",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:norwich": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/norfolk/norwich",
+      "name": "Norwich",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:high falls": {
+      "kind": "resolved",
+      "path": "united-states/high-falls",
+      "name": "High Falls",
+      "type": "city",
+      "confidence": "low",
+      "inferred": true,
+      "note": "not in the gazetteer; placed under United States from the listing's country"
+    },
+    "place:palmdale": {
+      "kind": "resolved",
+      "path": "australia/palmdale",
+      "name": "Palmdale",
+      "type": "city",
+      "confidence": "low",
+      "inferred": true,
+      "note": "not in the gazetteer; placed under Australia from the listing's country"
+    },
+    "place:palmdale nsw": {
+      "kind": "resolved",
+      "path": "australia/palmdale-nsw",
+      "name": "Palmdale NSW",
+      "type": "city",
+      "confidence": "low",
+      "inferred": true,
+      "note": "not in the gazetteer; placed under Australia from the listing's country"
+    },
+    "place:canary wharf": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/canary-wharf",
+      "name": "Canary Wharf",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:alabama": {
+      "kind": "resolved",
+      "path": "united-states/alabama",
+      "name": "Alabama",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:maryland": {
+      "kind": "resolved",
+      "path": "united-states/maryland",
+      "name": "Maryland",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:michigan": {
+      "kind": "resolved",
+      "path": "united-states/michigan",
+      "name": "Michigan",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:south carolina": {
+      "kind": "resolved",
+      "path": "united-states/south-carolina",
+      "name": "South Carolina",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:auburn": {
+      "kind": "resolved",
+      "path": "united-states/auburn",
+      "name": "Auburn",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:boulder": {
+      "kind": "resolved",
+      "path": "united-states/boulder",
+      "name": "Boulder",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:jacksonville": {
+      "kind": "resolved",
+      "path": "united-states/jacksonville",
+      "name": "Jacksonville",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:savannah": {
+      "kind": "resolved",
+      "path": "united-states/savannah",
+      "name": "Savannah",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:annapolis": {
+      "kind": "resolved",
+      "path": "united-states/annapolis",
+      "name": "Annapolis",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:ann arbor": {
+      "kind": "resolved",
+      "path": "united-states/ann-arbor",
+      "name": "Ann Arbor",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:winston salem": {
+      "kind": "resolved",
+      "path": "united-states/winston-salem",
+      "name": "Winston-Salem",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:wilmington": {
+      "kind": "resolved",
+      "path": "united-states/wilmington",
+      "name": "Wilmington",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:pittsburgh": {
+      "kind": "resolved",
+      "path": "united-states/pittsburgh",
+      "name": "Pittsburgh",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:bethlehem": {
+      "kind": "resolved",
+      "path": "united-states/carmel",
+      "name": "Carmel",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:columbia": {
+      "kind": "resolved",
+      "path": "united-states/columbia",
+      "name": "Columbia",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:charleston": {
+      "kind": "resolved",
+      "path": "united-states/charleston",
+      "name": "Charleston",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:frisco": {
+      "kind": "resolved",
+      "path": "united-states/san-francisco",
+      "name": "San Francisco",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:waco": {
+      "kind": "resolved",
+      "path": "united-states/waco",
+      "name": "Waco",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:birmingham al": {
+      "kind": "resolved",
+      "path": "united-states/birmingham",
+      "name": "Birmingham",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:auburn al": {
+      "kind": "resolved",
+      "path": "united-states/auburn",
+      "name": "Auburn",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:boulder co": {
+      "kind": "resolved",
+      "path": "united-states/boulder",
+      "name": "Boulder",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:jacksonville fl": {
+      "kind": "resolved",
+      "path": "united-states/jacksonville",
+      "name": "Jacksonville",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:athens ga": {
+      "kind": "resolved",
+      "path": "united-states/athens",
+      "name": "Athens",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:savannah ga": {
+      "kind": "resolved",
+      "path": "united-states/savannah",
+      "name": "Savannah",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:annapolis md": {
+      "kind": "resolved",
+      "path": "united-states/annapolis",
+      "name": "Annapolis",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:ann arbor mi": {
+      "kind": "resolved",
+      "path": "united-states/ann-arbor",
+      "name": "Ann Arbor",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:winston salam nc": {
+      "kind": "resolved",
+      "path": "united-states/winston-salem",
+      "name": "Winston-Salem",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:wilmington nc": {
+      "kind": "resolved",
+      "path": "united-states/wilmington",
+      "name": "Wilmington",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:columbus oh": {
+      "kind": "resolved",
+      "path": "united-states/columbus",
+      "name": "Columbus",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:pittsburgh pa": {
+      "kind": "resolved",
+      "path": "united-states/pittsburgh",
+      "name": "Pittsburgh",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:bethlehem pa": {
+      "kind": "resolved",
+      "path": "united-states/carmel",
+      "name": "Carmel",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:columbia sc": {
+      "kind": "resolved",
+      "path": "united-states/columbia",
+      "name": "Columbia",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:charleston sc": {
+      "kind": "resolved",
+      "path": "united-states/charleston",
+      "name": "Charleston",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:frisco tx": {
+      "kind": "resolved",
+      "path": "united-states/san-francisco",
+      "name": "San Francisco",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:houston tx": {
+      "kind": "resolved",
+      "path": "united-states/houston",
+      "name": "Houston",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:waco tx": {
+      "kind": "resolved",
+      "path": "united-states/waco",
+      "name": "Waco",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:hauts de france": {
+      "kind": "resolved",
+      "path": "france/hauts-de-france",
+      "name": "Hauts-de-France",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:angel": {
+      "kind": "resolved",
+      "path": "turkey/diyarbak-r-province/egil",
+      "name": "Eğil",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:hungary": {
+      "kind": "resolved",
+      "path": "hungary",
+      "name": "Hungary",
+      "type": "country",
+      "countryCode": "HU",
+      "confidence": "high",
+      "note": null
+    },
+    "place:rennes": {
+      "kind": "resolved",
+      "path": "france/brittany/rennes",
+      "name": "Rennes",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:tours": {
+      "kind": "resolved",
+      "path": "france/centre-val-de-loire/tours",
+      "name": "Tours",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:cascais": {
+      "kind": "resolved",
+      "path": "portugal/cascais",
+      "name": "Cascais",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:angers": {
+      "kind": "resolved",
+      "path": "france/pays-de-la-loire/angers",
+      "name": "Angers",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:montpellier": {
+      "kind": "resolved",
+      "path": "france/montpellier",
+      "name": "Montpellier",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:nantes": {
+      "kind": "resolved",
+      "path": "france/nantes",
+      "name": "Nantes",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:strasbourg": {
+      "kind": "resolved",
+      "path": "france/grand-est/strasbourg",
+      "name": "Strasbourg",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:lothian": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland/lothian",
+      "name": "Lothian",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:bagmati": {
+      "kind": "resolved",
+      "path": "nepal/bagmati",
+      "name": "Bagmati",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "country:bahamas": {
+      "kind": "resolved",
+      "path": "bahamas",
+      "name": "Bahamas",
+      "type": "country",
+      "countryCode": "BS",
+      "confidence": "high",
+      "note": null
+    },
+    "place:cape maclear": {
+      "kind": "resolved",
+      "path": "malawi/cape-maclear",
+      "name": "Cape Maclear",
+      "type": "city",
+      "confidence": "low",
+      "inferred": true,
+      "note": "not in the gazetteer; placed under Malawi from the listing's country"
+    },
+    "place:eigg": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland/eigg",
+      "name": "Eigg",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:utrect": {
+      "kind": "resolved",
+      "path": "netherlands/utrecht",
+      "name": "Utrecht",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:eindhoven": {
+      "kind": "resolved",
+      "path": "netherlands/north-brabant/eindhoven",
+      "name": "Eindhoven",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:groningen": {
+      "kind": "resolved",
+      "path": "netherlands/groningen",
+      "name": "Groningen",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:maastricht": {
+      "kind": "resolved",
+      "path": "netherlands/limburg/maastricht",
+      "name": "Maastricht",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:porto": {
+      "kind": "resolved",
+      "path": "france/new-aquitaine/bordeaux",
+      "name": "Bordeaux",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:san sabastian": {
+      "kind": "resolved",
+      "path": "spain/basque-country/san-sebastian",
+      "name": "San Sebastián",
+      "type": "city",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:ullapool": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland/wester-ross/ullapool",
+      "name": "Ullapool",
+      "type": "city",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:reykjavik": {
+      "kind": "resolved",
+      "path": "iceland/capital-region/reykjavik",
+      "name": "Reykjavík",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:andros": {
+      "kind": "resolved",
+      "path": "greece/south-aegean/andros",
+      "name": "Andros",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:uttarakhand": {
+      "kind": "resolved",
+      "path": "india/uttarakhand",
+      "name": "Uttarakhand",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:serengeti": {
+      "kind": "resolved",
+      "path": "tanzania/mara/serengeti",
+      "name": "Serengeti",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:kashmir": {
+      "kind": "resolved",
+      "path": "india/kashmir",
+      "name": "Kashmir",
+      "type": "region",
+      "confidence": "high",
+      "note": "Disputed region; placed under India from the listing"
+    },
+    "country:nicaragua": {
+      "kind": "resolved",
+      "path": "nicaragua",
+      "name": "Nicaragua",
+      "type": "country",
+      "countryCode": "NI",
+      "confidence": "high",
+      "note": null
+    },
+    "country:turkey": {
+      "kind": "resolved",
+      "path": "turkey",
+      "name": "Turkey",
+      "type": "country",
+      "countryCode": "TR",
+      "confidence": "high",
+      "note": "alias of TR"
+    },
+    "place:hong kong": {
+      "kind": "resolved",
+      "path": "hong-kong",
+      "name": "Hong Kong",
+      "type": "country",
+      "countryCode": "HK",
+      "confidence": "high",
+      "note": "used as a place, but is a country"
+    },
+    "place:ambilobe": {
+      "kind": "resolved",
+      "path": "madagascar/diana/ambilobe",
+      "name": "Ambilobe",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:guatemala city": {
+      "kind": "resolved",
+      "path": "guatemala/guatemala/guatemala-city",
+      "name": "Guatemala City",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:merida": {
+      "kind": "resolved",
+      "path": "mexico/yucatan/merida",
+      "name": "Mérida",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:middelburg": {
+      "kind": "resolved",
+      "path": "netherlands/zeeland/middelburg",
+      "name": "Middelburg",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:ashford": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/ashford",
+      "name": "Ashford",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:ladakh": {
+      "kind": "resolved",
+      "path": "india/ladakh",
+      "name": "Ladakh",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "country:panama": {
+      "kind": "resolved",
+      "path": "panama",
+      "name": "Panama",
+      "type": "country",
+      "countryCode": "PA",
+      "confidence": "high",
+      "note": null
+    },
+    "place:dol dol": {
+      "kind": "resolved",
+      "path": "kenya/dol-dol",
+      "name": "Dol Dol",
+      "type": "city",
+      "confidence": "low",
+      "inferred": true,
+      "note": "not in the gazetteer; placed under Kenya from the listing's country"
+    },
+    "place:paraa": {
+      "kind": "resolved",
+      "path": "uganda/paraa",
+      "name": "Paraa",
+      "type": "city",
+      "confidence": "low",
+      "inferred": true,
+      "note": "not in the gazetteer; placed under Uganda from the listing's country"
+    },
+    "place:callander": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland/stirling/callander",
+      "name": "Callander",
+      "type": "city",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:perthshire": {
+      "kind": "resolved",
+      "path": "united-kingdom/scotland/perthshire",
+      "name": "Perthshire",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:tierra bomba": {
+      "kind": "resolved",
+      "path": "colombia/bolivar/tierra-bomba",
+      "name": "Tierra Bomba",
+      "type": "region",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:charente": {
+      "kind": "resolved",
+      "path": "france/charente",
+      "name": "Charente",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:ha giang": {
+      "kind": "resolved",
+      "path": "vietnam/tuyen-quang/ha-giang",
+      "name": "Hà Giang",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:chilha": {
+      "kind": "resolved",
+      "path": "nepal/chilha",
+      "name": "Chilha",
+      "type": "city",
+      "confidence": "low",
+      "inferred": true,
+      "note": "not in the gazetteer; placed under Nepal from the listing's country"
+    },
+    "place:campbellford": {
+      "kind": "resolved",
+      "path": "canada/campbellford",
+      "name": "Campbellford",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:mount victoria": {
+      "kind": "resolved",
+      "path": "australia/mount-victoria",
+      "name": "Mount Victoria",
+      "type": "city",
+      "confidence": "low",
+      "inferred": true,
+      "note": "not in the gazetteer; placed under Australia from the listing's country"
+    },
+    "place:phaplu": {
+      "kind": "resolved",
+      "path": "nepal/phaplu",
+      "name": "Phaplu",
+      "type": "city",
+      "confidence": "low",
+      "inferred": true,
+      "note": "not in the gazetteer; placed under Nepal from the listing's country"
+    },
+    "place:dambulla": {
+      "kind": "resolved",
+      "path": "sri-lanka/dambulla",
+      "name": "Dambulla",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:herefordshire": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/herefordshire",
+      "name": "Herefordshire",
+      "type": "region",
+      "confidence": "high",
+      "note": null
+    },
+    "place:ross on wye": {
+      "kind": "resolved",
+      "path": "united-kingdom/england/ross-on-wye",
+      "name": "Ross-on-Wye",
+      "type": "city",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:steung areng valley": {
+      "kind": "resolved",
+      "path": "cambodia/steung-areng-valley",
+      "name": "Steung Areng Valley",
+      "type": "city",
+      "confidence": "low",
+      "inferred": true,
+      "note": "not in the gazetteer; placed under Cambodia from the listing's country"
+    },
+    "country:haiti": {
+      "kind": "resolved",
+      "path": "haiti",
+      "name": "Haiti",
+      "type": "country",
+      "countryCode": "HT",
+      "confidence": "high",
+      "note": null
+    },
+    "place:puducherry": {
+      "kind": "resolved",
+      "path": "india/puducherry",
+      "name": "Puducherry",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "place:kisima": {
+      "kind": "resolved",
+      "path": "kenya/samburu-county/kisima",
+      "name": "Kisima",
+      "type": "city",
+      "confidence": "high",
+      "note": "curated: not available in the gazetteer as a place"
+    },
+    "place:anse a pitres": {
+      "kind": "resolved",
+      "path": "haiti/sud-est/anse-a-pitre",
+      "name": "Anse-à-Pitre",
+      "type": "city",
+      "confidence": "high",
+      "note": null
+    },
+    "country:eritrea": {
+      "kind": "resolved",
+      "path": "eritrea",
+      "name": "Eritrea",
+      "type": "country",
+      "countryCode": "ER",
+      "confidence": "high",
+      "note": null
+    },
+    "country:djibouti": {
+      "kind": "resolved",
+      "path": "djibouti",
+      "name": "Djibouti",
+      "type": "country",
+      "countryCode": "DJ",
+      "confidence": "high",
+      "note": null
+    },
+    "country:somalia": {
+      "kind": "resolved",
+      "path": "somalia",
+      "name": "Somalia",
+      "type": "country",
+      "countryCode": "SO",
+      "confidence": "high",
+      "note": null
+    },
+    "country:sudan": {
+      "kind": "resolved",
+      "path": "sudan",
+      "name": "Sudan",
+      "type": "country",
+      "countryCode": "SD",
+      "confidence": "high",
+      "note": null
+    }
+  }
+}

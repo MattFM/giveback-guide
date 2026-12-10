@@ -15,22 +15,11 @@ const { limit } = Astro.props;
 // Fetch projects from the content collection
 const entries = await getCollection("projects");
 
-// Sort projects by pPublished date (descending order)
-const sortedEntries = entries
-    .map((entry) => ({
-        ...entry,
-        data: {
-            ...entry.data,
-            properties: {
-                ...entry.data.properties,
-                pImageURL: entry.data.properties.pImageURL || "", // Ensure pImageURL is a string
-                pVerify: entry.data.properties.pVerify || "", // Ensure pVerify is a string
-            },
-        },
-    }))
+// Most recently published first.
+const sortedEntries = [...entries]
     .sort((a, b) => {
-        const dateA = a.data.properties.pPublished || new Date(0); // Fallback to epoch if date is missing
-        const dateB = b.data.properties.pPublished || new Date(0); // Fallback to epoch if date is missing
+        const dateA = a.data.published || new Date(0); // Fallback to epoch when a date is missing
+        const dateB = b.data.published || new Date(0); // Fallback to epoch when a date is missing
         return dateB.getTime() - dateA.getTime(); // Most recent first
     });
 

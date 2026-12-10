@@ -5,84 +5,77 @@ type ItemType = 'project' | 'stay';
 
 type ItemIndexEntry = {
   type: ItemType;
-  id: string; // primary id used by SaveToList (pID||pSlug, sID||sSlug)
-  altIds: string[]; // other ids that may have been saved historically
+  id: string; // primary id used by SaveToList (reference, else a derived id)
+  altIds: string[]; // every other id that may have been saved historically
   title: string;
   slug: string;
   url: string;
   image?: string | null;
-  location?: string | null; // locale and country combined
+  location?: string | null;
 };
 
+/**
+ * Saved lists store a plain string, so the index publishes every form an item
+ * might have been saved under:
+ *
+ *   reference   PRO-777, imported from Notion — what existing lists hold
+ *   derived     PRO-42, built from the Directus id — always stable, and the
+ *               fallback for any row created without a reference
+ *   slug        the old pre-reference form
+ */
 export async function GET() {
-  const projects = await getCollection('projects');
-  const stays = await getCollection('stays');
+  const [projects, stays] = await Promise.all([
+    getCollection('projects'),
+    getCollection('stays'),
+  ]);
 
   const items: ItemIndexEntry[] = [];
 
-  for (const p of projects) {
-    const props: any = p.data.properties;
-    const slug = String(props.pSlug || '').trim();
-    const pID = (props.pID ?? '').toString().trim();
-    const id = pID || slug;
-    if (!id || !slug) continue;
-    
-    // Build location string
-    const locale = props.pLocale || '';
-    const country = props.pCountry || '';
-    let location = null;
-    if (locale && country) {
-      location = `${locale}, ${country}`;
-    } else if (locale) {
-      location = locale;
-    } else if (country) {
-      location = country;
-    }
-    
+  for (const project of projects) {
+    const data = project.data;
+    const slug = String(data.slug ?? '').trim();
+    if (!slug) continue;
+
+    const reference = data.reference ?? '';
+    const derived = `PRO-${data.id}`;
+    const id = reference || derived;
+    const location = [data.locale, data.country].filter(Boolean).join(', ') || null;
+
     items.push({
       type: 'project',
       id,
-      altIds: pID && slug ? [pID, slug].filter((v) => v !== id) : [],
-      title: props.pName || props.pTitle || slug,
+      altIds: [reference, derived, slug].filter((value) => value && value !== id),
+      title: data.name || data.title || slug,
       slug,
       url: `/projects/${slug}`,
-      image: props.pImageURL || null,
+      image: data.image || null,
       location,
     });
   }
 
-  for (const s of stays) {
-    const props: any = s.data.properties;
-    const slug = String(props.sSlug || '').trim();
-    const sID = (props.sID ?? '').toString().trim();
-    const id = sID || slug;
-    if (!id || !slug) continue;
-    
-    // Build location string
-    const locale = props.sLocale || '';
-    const country = props.sCountry || '';
-    let location = null;
-    if (locale && country) {
-      location = `${locale}, ${country}`;
-    } else if (locale) {
-      location = locale;
-    } else if (country) {
-      location = country;
-    }
-    
+  for (const stay of stays) {
+    const data = stay.data;
+    const slug = String(data.slug ?? '').trim();
+    if (!slug) continue;
+
+    const reference = data.reference ?? '';
+    const derived = `STA-${data.id}`;
+    const id = reference || derived;
+    const location = [data.locale, data.country].filter(Boolean).join(', ') || null;
+
     items.push({
       type: 'stay',
       id,
-      altIds: sID && slug ? [sID, slug].filter((v) => v !== id) : [],
-      title: props.sName || props.sTitle || slug,
+      altIds: [reference, derived, slug].filter((value) => value && value !== id),
+      title: data.name || data.title || slug,
       slug,
       url: `/stays/${slug}`,
-      image: props.sImageURL1 || props.sImageURL2 || props.sImageURL3 || null,
+      image: data.image || data.image2 || data.image3 || null,
       location,
     });
   }
 
-  // Mark as cacheable (static content). Browsers can cache; update when site rebuilds.
+  // Static content: cacheable, rebuilt when the site rebuilds.
   return new Response(JSON.stringify({ items }), {
     status: 200,
     headers: {

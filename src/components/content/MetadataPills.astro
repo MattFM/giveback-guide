@@ -14,29 +14,30 @@
   Usage (Project):
     <MetadataPills 
       itemType="project"
-      countries={properties.pCountry}
-      cities={properties.pLocale}
-      organizationName={properties.pName}
-      types={properties.pTypesNames}
-      verificationStatus={properties.pVerify}
-      isFree={properties.pFree}
+      countries={properties.country}
+      cities={properties.locale}
+      organizationName={properties.name}
+      types={properties.types}
+      verificationStatus={properties.verified}
+      isFree={properties.free}
     />
     
   Usage (Stay):
     <MetadataPills 
       itemType="stay"
-      countries={properties.sCountry}
-      cities={properties.sLocale}
-      organizationName={properties.sName}
-      types={properties.sCategory}
-      verificationStatus={properties.sVerify}
+      countries={properties.country}
+      cities={properties.locale}
+      organizationName={properties.name}
+      types={properties.types}
+      verificationStatus={properties.verified}
     />
 */
 
-const { 
+import { resolveLocationHref } from "../../lib/location-hubs";
+
+const {
   itemType = 'project',
-  countries = [],
-  cities = [],
+  locations = [],
   organizationName,
   types = [],
   verificationStatus = null,
@@ -51,6 +52,14 @@ function slugify(text: string): string {
     .replace(/\s+/g, '-')
     .replace(/^-|-$/g, '');
 }
+
+// Each place links to the nearest location page that exists, so a listing in a
+// small village points at its region rather than a 404.
+const placesToLink = await Promise.all(
+  (Array.isArray(locations) ? locations : []).map(
+    async (place: { path: string; name: string }) => ({ ...place, href: await resolveLocationHref(place.path) }),
+  ),
+);
 
 // Material Symbols (Rounded) - from https://fonts.google.com/icons
 const icons = {
@@ -79,45 +88,17 @@ const icons = {
     </span>
   )}
 
-  <!-- 3. City/Locale Pills (Clickable) -->
-  {cities && (Array.isArray(cities) ? cities : [cities]).map((city: string) => {
-    // For cities, we need a country to build the URL
-    // Use the first country if multiple exist
-    const firstCountry = Array.isArray(countries) ? countries[0] : countries;
-    if (!firstCountry) return null;
-    
-    const countrySlug = slugify(firstCountry);
-    const citySlug = slugify(city);
-    const url = `/${itemType}s/${countrySlug}/${citySlug}/`;
-    
-    return (
-      <a
-        href={url}
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 text-blue-700 rounded-full hover:bg-blue-100 transition-colors"
-        title={`View all ${itemType}s in ${city}`}
-      >
-        <Fragment set:html={icons.location} />
-        <span class="font-medium">{city}</span>
-      </a>
-    );
-  })}
-
-  <!-- 4. Country Pills (Clickable) -->
-  {countries && (Array.isArray(countries) ? countries : [countries]).map((country: string) => {
-    const countrySlug = slugify(country);
-    const url = `/${itemType}s/${countrySlug}/`;
-    
-    return (
-      <a
-        href={url}
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 text-blue-700 rounded-full hover:bg-blue-100 transition-colors"
-        title={`View all ${itemType}s in ${country}`}
-      >
-        <Fragment set:html={icons.location} />
-        <span class="font-medium">{country}</span>
-      </a>
-    );
-  })}
+  <!-- Place pills: each links to its own location page, which lists projects and stays together. -->
+  {placesToLink.map((place: { path: string; name: string; href: string }) => (
+    <a
+      href={place.href}
+      class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 text-blue-700 rounded-full hover:bg-blue-100 transition-colors"
+      title={`View everything in ${place.name}`}
+    >
+      <Fragment set:html={icons.location} />
+      <span class="font-medium">{place.name}</span>
+    </a>
+  ))}
 
   <!-- 5. Types (Non-clickable) -->
   {types && (Array.isArray(types) ? types : [types]).map((type: string) => (

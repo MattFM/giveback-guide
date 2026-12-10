@@ -14,21 +14,10 @@ const { limit = 6 } = Astro.props;
 
 const entries = await getCollection("projects");
 
-const sortedEntries = entries
-    .map((entry) => ({
-        ...entry,
-        data: {
-            ...entry.data,
-            properties: {
-                ...entry.data.properties,
-                pImageURL: entry.data.properties.pImageURL || "",
-                pVerify: entry.data.properties.pVerify || "",
-            },
-        },
-    }))
+const sortedEntries = [...entries]
     .sort((a, b) => {
-        const dateA = a.data.properties.pPublished || new Date(0);
-        const dateB = b.data.properties.pPublished || new Date(0);
+        const dateA = a.data.published || new Date(0);
+        const dateB = b.data.published || new Date(0);
         return dateB.getTime() - dateA.getTime();
     });
 
@@ -132,21 +121,21 @@ const limitedEntries = sortedEntries.slice(0, limit);
 
 <CarouselContent>
                 {limitedEntries.map((project) => {
-                    const props = project.data.properties;
-                    const validCountries = excludeUkDuplicates(parseCountryList(props.pCountry));
-                    const locales = parseCountryList(props.pLocale);
+                    const props = project.data;
+                    const validCountries = excludeUkDuplicates(parseCountryList(props.country));
+                    const locales = parseCountryList(props.locale);
 
                     return (
                         <CarouselItem>
                             <ContentCard
-                                href={`/projects/${props.pSlug}/`}
-                                image={props.pImageURL}
+                                href={`/projects/${props.slug}/`}
+                                image={props.image}
                                 imageAlt=""
-                                title={props.pTitle}
-                                subtitle={props.pName}
-                                showVerification={props.pVerify}
+                                title={props.title}
+                                subtitle={props.name}
+                                showVerification={props.verified}
 
-                                transitionName={`project-title-${props.pSlug}`}
+                                transitionName={`project-title-${props.slug}`}
                             >
                                 <div
                                     slot="meta"

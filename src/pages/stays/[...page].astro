@@ -13,8 +13,8 @@ export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
 
   // Sort stays by sPublished date (descending order)
   const sortedEntries = entries.sort((a, b) => {
-    const dateA = a.data.properties.sPublished || new Date(0);
-    const dateB = b.data.properties.sPublished || new Date(0);
+    const dateA = a.data.published || new Date(0);
+    const dateB = b.data.published || new Date(0);
     return dateB.getTime() - dateA.getTime(); // Most recent first
   });
 
@@ -38,8 +38,8 @@ const schema = itemListSchema({
   url: new URL(Astro.url.pathname, site).href,
   name: "Sustainable Stays",
   items: page.data.map((stay) => ({
-    name: stay.data.properties.sTitle,
-    url: `/stays/${stay.data.properties.sSlug}/`,
+    name: stay.data.title,
+    url: `/stays/${stay.data.slug}/`,
   })),
   start: page.start,
   total: page.total,

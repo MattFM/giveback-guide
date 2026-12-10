@@ -1,0 +1,265 @@
+---
+/**
+ * Location pages.
+ *
+ * Three shapes share this route because Astro allows only one catch-all, and it
+ * must be last:
+ *
+ *   /locations/<place>/              overview
+ *   /locations/<place>/projects/     every project there, paginated
+ *   /locations/<place>/stays/        every stay there, paginated
+ *
+ * The addresses are generated here rather than parsed from the request, so there
+ * is no ambiguity to resolve at runtime.
+ */
+import { getCollection } from "astro:content";
+import MainLayout from "../../layouts/MainLayout.astro";
+import Breadcrumbs from "../../components/layout/Breadcrumbs.astro";
+import ProjectCard from "../../components/content/ProjectCard.astro";
+import StayCard from "../../components/content/StayCard.astro";
+import Pagination from "../../components/ui/Pagination.astro";
+import { findPostsForPlace } from "../../utils/related";
+import { getBuiltLocationPaths, getLocationCounts } from "../../lib/location-hubs";
+
+export async function getStaticPaths() {
+  const [locations, projects, stays] = await Promise.all([
+    getCollection("locations"),
+    getCollection("projects"),
+    getCollection("stays"),
+  ]);
+
+  const within =
+    (locationPath: string) =>
+    (listing: { data: { locations: Array<{ path: string }> } }) =>
+      listing.data.locations.some(
+        (tagged) => tagged.path === locationPath || tagged.path.startsWith(`${locationPath}/`),
+      );
+
+  const built = await getBuiltLocationPaths();
+  const counts = await getLocationCounts();
+  const paths = [];
+
+  for (const location of locations) {
+    if (!built.has(location.data.path)) continue;
+
+    const match = within(location.data.path);
+    const placeProjects = projects.filter(match).sort((a, b) => b.data.published.getTime() - a.data.published.getTime());
+    const placeStays = stays.filter(match).sort((a, b) => b.data.published.getTime() - a.data.published.getTime());
+
+    paths.push({
+      params: { path: location.data.path },
+      props: {
+        mode: "overview" as const,
+        location: location.data,
+        parentName: locations.find((row) => row.data.path === location.data.parentPath)?.data.name ?? null,
+        projectCount: placeProjects.length,
+        stayCount: placeStays.length,
+        previewProjects: placeProjects.slice(0, 6),
+        previewStays: placeStays.slice(0, 6),
+        children: locations
+          .filter((row) => row.data.parentPath === location.data.path && built.has(row.data.path))
+          .map((row) => ({ path: row.data.path, name: row.data.name, count: counts.get(row.data.path) ?? 0 }))
+          .sort((a, b) => b.count - a.count),
+      },
+    });
+
+    for (const [segment, listings, kind] of [
+      ["projects", placeProjects, "project"],
+      ["stays", placeStays, "stay"],
+    ] as const) {
+      if (listings.length === 0) continue;
+      const lastPage = Math.ceil(listings.length / 24);
+
+      for (let page = 1; page <= lastPage; page += 1) {
+        paths.push({
+          params: { path: page === 1 ? `${location.data.path}/${segment}` : `${location.data.path}/${segment}/${page}` },
+          props: {
+            mode: "list" as const,
+            location: location.data,
+            parentName: locations.find((row) => row.data.path === location.data.parentPath)?.data.name ?? null,
+            kind,
+            listings: listings.slice((page - 1) * 24, page * 24),
+            currentPage: page,
+            lastPage,
+            total: listings.length,
+            baseUrl: `/locations/${location.data.path}/${segment}`,
+          },
+        });
+      }
+    }
+  }
+
+  return paths;
+}
+
+const props = Astro.props;
+
+const placeTitle =
+  props.location.depth >= 2 && props.parentName ? `${props.location.name}, ${props.parentName}` : props.location.name;
+
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "Locations", href: "/locations/" },
+  ...props.location.path
+    .split("/")
+    .slice(0, -1)
+    .map((slug: string, index: number, all: string[]) => {
+      const path = [...all.slice(0, index), slug].join("/");
+      const label = slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+      return { label, href: `/locations/${path}/` };
+    }),
+  { label: props.location.name, href: `/locations/${props.location.path}/` },
+  ...(props.mode === "list" ? [{ label: props.kind === "project" ? "Projects" : "Stays" }] : []),
+];
+
+const title =
+  props.mode === "list"
+    ? `${props.kind === "project" ? "Projects" : "Stays"} in ${placeTitle}${props.currentPage > 1 ? ` (page ${props.currentPage})` : ""} | Give Back Guide`
+    : `${placeTitle} — Projects and Stays | Give Back Guide`;
+
+const description =
+  props.mode === "list"
+    ? `${props.total} ${props.kind === "project" ? "projects" : "places to stay"} in ${placeTitle} that support the local community.`
+    : props.location.intro?.replace(/<[^>]+>/g, " ").trim().slice(0, 155) ||
+      `${props.projectCount} projects and ${props.stayCount} places to stay in ${placeTitle}.`;
+
+const posts = props.mode === "overview" ? await findPostsForPlace([props.location.name]) : [];
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  image={props.location.image ?? undefined}
+  robots={props.mode === "list" && props.currentPage > 1 ? "noindex, follow" : undefined}
+>
+  <section class="bg-white dark:bg-gray-900">
+    <div class="py-8 px-4 mx-auto max-w-screen-xl sm:py-16 lg:px-6">
+      <div class="mb-6">
+        <Breadcrumbs crumbs={crumbs} />
+      </div>
+
+      {
+        props.mode === "overview" ? (
+          <>
+            <div class="max-w-screen-md mb-8">
+              <h1 class="mb-4 text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white">
+                Giving back in {props.location.name}
+              </h1>
+              {props.location.intro ? (
+                <div class="prose prose-lg dark:prose-invert text-gray-500 sm:text-xl dark:text-gray-400" set:html={props.location.intro} />
+              ) : (
+                <p class="text-gray-500 sm:text-xl dark:text-gray-400">
+                  {props.projectCount + props.stayCount === 0
+                    ? `Nothing listed in ${props.location.name} yet.`
+                    : `${props.projectCount} project${props.projectCount === 1 ? "" : "s"} and ${props.stayCount} place${props.stayCount === 1 ? "" : "s"} to stay.`}
+                </p>
+              )}
+            </div>
+
+            {props.children.length > 0 && (
+              <div class="mb-10">
+                <h2 class="mb-3 text-lg font-semibold text-gray-900 dark:text-white">Places within {props.location.name}</h2>
+                <ul class="flex flex-wrap gap-2">
+                  {props.children.map((child: { path: string; name: string; count: number }) => (
+                    <li>
+                      <a
+                        href={`/locations/${child.path}/`}
+                        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-gray-300 text-sm text-gray-700 hover:border-gray-400 dark:border-gray-600 dark:text-gray-300"
+                      >
+                        {child.name}
+                        {child.count > 0 && <span class="text-xs text-gray-400">{child.count}</span>}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {props.projectCount > 0 && (
+              <section class="mb-12" id="projects">
+                <div class="flex items-baseline justify-between mb-6">
+                  <h2 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
+                    Projects in {props.location.name}
+                  </h2>
+                  <a href={`/locations/${props.location.path}/projects/`} class="text-sm text-gray-500 hover:underline dark:text-gray-400">
+                    All {props.projectCount} →
+                  </a>
+                </div>
+                <div class="space-y-8 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-12 md:space-y-0">
+                  {props.previewProjects.map((project: any) => <ProjectCard project={project} />)}
+                </div>
+              </section>
+            )}
+
+            {props.stayCount > 0 && (
+              <section class="mb-12" id="stays">
+                <div class="flex items-baseline justify-between mb-6">
+                  <h2 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
+                    Stays in {props.location.name}
+                  </h2>
+                  <a href={`/locations/${props.location.path}/stays/`} class="text-sm text-gray-500 hover:underline dark:text-gray-400">
+                    All {props.stayCount} →
+                  </a>
+                </div>
+                <div class="space-y-8 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-12 md:space-y-0">
+                  {props.previewStays.map((stay: any) => <StayCard stay={stay} />)}
+                </div>
+              </section>
+            )}
+
+            {posts.length > 0 && (
+              <section>
+                <h2 class="mb-6 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
+                  Reading about {props.location.name}
+                </h2>
+                <ul class="grid gap-4 sm:grid-cols-2">
+                  {posts.map((post) => (
+                    <li>
+                      <a href={post.href} class="text-gray-700 hover:underline dark:text-gray-300">{post.title}</a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </>
+        ) : (
+          <>
+            <div class="max-w-screen-md mb-8">
+              <h1 class="mb-4 text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white">
+                {props.kind === "project" ? "Projects" : "Stays"} in {placeTitle}
+              </h1>
+              <p class="text-gray-500 sm:text-xl dark:text-gray-400">
+                Showing {props.listings.length} of {props.total}
+                {props.lastPage > 1 ? ` · page ${props.currentPage} of ${props.lastPage}` : ""}
+              </p>
+            </div>
+
+            <div class="space-y-8 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-12 md:space-y-0">
+              {props.kind === "project"
+                ? props.listings.map((project: any) => <ProjectCard project={project} />)
+                : props.listings.map((stay: any) => <StayCard stay={stay} />)}
+            </div>
+
+            {props.lastPage > 1 && (
+              <div class="mt-10">
+                <Pagination
+                  currentPage={props.currentPage}
+                  lastPage={props.lastPage}
+                  prevUrl={props.currentPage > 1 ? (props.currentPage === 2 ? `${props.baseUrl}/` : `${props.baseUrl}/${props.currentPage - 1}/`) : null}
+                  nextUrl={props.currentPage < props.lastPage ? `${props.baseUrl}/${props.currentPage + 1}/` : null}
+                  baseUrl={props.baseUrl}
+                />
+              </div>
+            )}
+
+            <p class="mt-8">
+              <a href={`/locations/${props.location.path}/`} class="text-sm text-gray-500 hover:underline dark:text-gray-400">
+                ← Back to {props.location.name}
+              </a>
+            </p>
+          </>
+        )
+      }
+    </div>
+  </section>
+</MainLayout>

@@ -11,6 +11,7 @@ import { readItems } from "@directus/sdk";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { directus, type DirectusBlogPost } from "./directus";
+import { derivePlaces, getLocations } from "./locations";
 
 const cacheFile = path.join(process.cwd(), ".cache", "directus", "blog.json");
 
@@ -18,6 +19,8 @@ const FIELDS = [
   "*",
   { tags: [{ blog_tags_id: ["name"] }] },
   { authors: [{ authors_id: ["name"] }] },
+  // `country` and `locale` are derived from the locations tree below, because
+  // they are no longer stored as strings on the listing.
   {
     related_projects: [
       {
@@ -27,8 +30,7 @@ const FIELDS = [
           "title",
           "slug",
           "image",
-          "country",
-          "locale",
+          { locations: ["sort", { locations_id: ["id"] }] },
         ],
       },
     ],
@@ -36,11 +38,30 @@ const FIELDS = [
   {
     related_stays: [
       {
-        stays_id: ["id", "title", "slug", "image", "country", "locale"],
+        stays_id: ["id", "title", "slug", "image", { locations: ["sort", { locations_id: ["id"] }] }],
       },
     ],
   },
 ];
+
+/** Resolve a listing's junction rows into display place strings. */
+function placesFor(
+  listing: { locations?: Array<{ sort?: number; locations_id?: { id?: number } | number | null }> | null } | null,
+  locationsById: Map<number, Awaited<ReturnType<typeof getLocations>>[number]>,
+) {
+  const tagged = (listing?.locations ?? [])
+    .map((junction) => {
+      const raw = junction?.locations_id;
+      const id = typeof raw === "number" ? raw : raw?.id;
+      const node = typeof id === "number" ? locationsById.get(id) : undefined;
+      if (!node) return null;
+      return { node, sort: typeof junction?.sort === "number" ? junction.sort : 0 };
+    })
+    .filter((entry): entry is { node: NonNullable<typeof entry>["node"]; sort: number } => entry !== null);
+
+  const places = derivePlaces(tagged);
+  return { country: places.country || null, locale: places.locale || null };
+}
 
 async function fetchPosts(): Promise<DirectusBlogPost[]> {
   const posts = await directus.request(
@@ -111,6 +132,9 @@ export function directusBlogLoader(): Loader {
         );
       }
 
+      const locationRows = await getLocations();
+      const locationsById = new Map(locationRows.map((node) => [node.id, node]));
+
       for (const post of posts) {
         const publishedAt = post.published_at ?? post.updated_at ?? null;
 
@@ -138,12 +162,14 @@ export function directusBlogLoader(): Loader {
               (
                 project,
               ): project is NonNullable<typeof project> => Boolean(project),
-            ),
+            )
+            .map((project) => ({ ...project, ...placesFor(project, locationsById) })),
           relatedStays: (post.related_stays ?? [])
             .map((relation) => relation.stays_id)
             .filter(
               (stay): stay is NonNullable<typeof stay> => Boolean(stay),
-            ),
+            )
+            .map((stay) => ({ ...stay, ...placesFor(stay, locationsById) })),
         };
 
         const parsed = await parseData({ id: post.slug, data });

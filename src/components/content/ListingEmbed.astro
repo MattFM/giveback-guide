@@ -33,28 +33,28 @@ let listingData: ListingData | null = null;
 
 if (type === "projects" && slug) {
   const allProjects = await getCollection("projects");
-  const listing = allProjects.find((p: CollectionEntry<"projects">) => p.data.properties.pSlug === slug);
+  const listing = allProjects.find((p: CollectionEntry<"projects">) => p.data.slug === slug);
   if (listing) {
     const props = listing.data.properties;
     listingData = {
-      title: props.pTitle,
-      imageUrl: props.pImageURL ?? "/giveback-guide-placeholder.jpg",
-      description: props.pReview ? props.pReview.substring(0, 120) + (props.pReview.length > 120 ? "..." : "") : "",
+      title: props.title,
+      imageUrl: props.image ?? "/giveback-guide-placeholder.jpg",
+      description: props.review ? props.review.substring(0, 120) + (props.review.length > 120 ? "..." : "") : "",
       ctaText: "Find out more about this project",
-      href: `/projects/${props.pSlug}/`,
+      href: `/projects/${props.slug}/`,
     };
   }
 } else if (type === "stays" && slug) {
   const allStays = await getCollection("stays");
-  const listing = allStays.find((s: CollectionEntry<"stays">) => s.data.properties.sSlug === slug);
+  const listing = allStays.find((s: CollectionEntry<"stays">) => s.data.slug === slug);
   if (listing) {
     const props = listing.data.properties;
     listingData = {
-      title: props.sTitle,
-      imageUrl: props.sImageURL1 ?? "/giveback-guide-placeholder.jpg",
-      description: props.sReview ? props.sReview.substring(0, 120) + (props.sReview.length > 120 ? "..." : "") : "",
+      title: props.title,
+      imageUrl: props.image ?? "/giveback-guide-placeholder.jpg",
+      description: props.review ? props.review.substring(0, 120) + (props.review.length > 120 ? "..." : "") : "",
       ctaText: "Find out more about this stay",
-      href: `/stays/${props.sSlug}/`,
+      href: `/stays/${props.slug}/`,
     };
   }
 }
