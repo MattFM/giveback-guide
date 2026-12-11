@@ -8,13 +8,16 @@
  *
  *   1. "Studio app access"  — app_access, comments, user names, notifications,
  *                             saved layouts. No admin access.
- *   2. "Listings editor"    — create/read/update on projects, stays and trips.
- *                             No delete. The junctions need create/read/update/
- *                             delete, because Directus writes many-to-many
- *                             assignments through them: without it the item
- *                             saves and the relations silently fail.
+ *   2. "Listings editor"    — create/read/update/delete on projects, stays and
+ *                             trips. The junctions need the same, because
+ *                             Directus writes many-to-many assignments through
+ *                             them: with read alone the item saves and the
+ *                             relations silently fail.
  *   3. "Taxonomy read-only" — read on the five taxonomies so the relation
  *                             pickers work. They stay browse-only.
+ *   4. "Locations: add and remove" — create and delete a location, without
+ *                             parent, status or the derived path, so a new
+ *                             place waits as a draft for the administrator.
  *
  * The role "Editor" is the lane a user is put in. This script does not create
  * the user; apply the role to the account in the Studio.
@@ -37,6 +40,7 @@ const ROLE_NAME = "Editor";
 const STUDIO_POLICY = "Studio app access";
 const LISTINGS_POLICY = "Listings editor";
 const TAXONOMY_POLICY = "Taxonomy read-only";
+const LOCATIONS_POLICY = "Locations: add and remove";
 
 const LISTINGS = ["projects", "stays", "trips"];
 
@@ -276,7 +280,10 @@ const listingsPolicy = await ensurePolicy({
 
 await applyPermissionSet(listingsPolicy, [
   ...LISTINGS.flatMap((collection) =>
-    ["read", "create", "update"].map((action) => ({ collection, action })),
+    ["read", "create", "update", "delete"].map((action) => ({
+      collection,
+      action,
+    })),
   ),
   ...JUNCTIONS.flatMap((collection) =>
     ["read", "create", "update", "delete"].map((action) => ({
@@ -305,13 +312,51 @@ await applyPermissionSet(
 );
 
 // ---------------------------------------------------------------------------
-// 4. Role
+// 4. Locations: add and remove
+// ---------------------------------------------------------------------------
+
+log(`Policy: ${LOCATIONS_POLICY}`);
+const locationsPolicy = await ensurePolicy({
+  name: LOCATIONS_POLICY,
+  description:
+    "Add and remove locations. Parent, status and the derived path stay with the administrator, so a new place arrives as a draft with no place in the tree yet.",
+  appAccess: false,
+  adminAccess: false,
+});
+
+// Where the place sits is a judgement call, and a published location gets a URL
+// immediately. Both stay with the administrator.
+const LOCATION_EXCLUDED = new Set([
+  "id",
+  "parent",
+  "status",
+  "full_path",
+  "children",
+]);
+
+const locationFields = (await api("/fields/locations?limit=-1&fields=field")).data
+  .map((row) => row.field)
+  .filter((name) => !LOCATION_EXCLUDED.has(name));
+
+await applyPermissionSet(locationsPolicy, [
+  { collection: "locations", action: "create", fields: locationFields },
+  { collection: "locations", action: "delete" },
+]);
+log(
+  `    create with ${locationFields.length} fields (parent, status and path excluded)`,
+);
+
+// ---------------------------------------------------------------------------
+// 5. Role
 // ---------------------------------------------------------------------------
 
 log(`Role: ${ROLE_NAME}`);
-const policyIds = [studioPolicy, listingsPolicy, taxonomyPolicy].map(
-  (policy) => ({ policy }),
-);
+const policyIds = [
+  studioPolicy,
+  listingsPolicy,
+  taxonomyPolicy,
+  locationsPolicy,
+].map((policy) => ({ policy }));
 
 const existingRole = (
   await api(
@@ -336,7 +381,7 @@ if (existingRole) {
       method: "PATCH",
       body: { policies: policyIds },
     });
-    log("  policies: set to the three editor policies");
+    log("  policies: set to the editor policies");
   }
 } else {
   const created = await api("/roles", {
@@ -364,6 +409,7 @@ for (const [policyId, name] of [
   [studioPolicy, STUDIO_POLICY],
   [listingsPolicy, LISTINGS_POLICY],
   [taxonomyPolicy, TAXONOMY_POLICY],
+  [locationsPolicy, LOCATIONS_POLICY],
 ]) {
   const rows = (await permissionsFor(policyId)).sort((a, b) =>
     `${a.collection}:${a.action}`.localeCompare(`${b.collection}:${b.action}`),

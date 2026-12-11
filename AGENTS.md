@@ -168,12 +168,21 @@ may render on demand.
   access to the junction collections (`blog_posts_tags`, `blog_posts_authors`,
   `blog_posts_related_projects`, …), or Directus silently drops the relations.
   The loader fails loudly if no published post has tags or authors.
-- **Publishing**: editors press **Publish site** on Globals (a Button Links field
+- **Publishing**: Matt presses **Publish site** on Globals (a Button Links field
   driving a manual Flow). It dispatches `repository_dispatch` type
   `directus-publish`, which runs the normal deploy workflow. There is no
-  scheduled build yet.
-- **MCP user**: content only — read, create, update, drafts. No deletes and no
-  schema changes.
+  scheduled build yet. Editors do not have access to Globals, so they save and
+  ask for a build.
+- **MCP user**: content only — read, create, update, drafts. No item deletes
+  (junction rows are the exception, since that is how a relation is removed)
+  and no schema changes.
+- **Editor role (Jade)**: four policies — studio access (comments,
+  notifications, saved layouts), listings (projects, stays and trips, including
+  delete), read-only taxonomies, and add/remove locations. Settings, blog,
+  Flows and taxonomy editing are absent rather than locked. A new location is
+  created without a parent or status, so it stays a draft until Matt places it
+  in the tree; a Flow notifies him when one is added. Codified in
+  `scripts/directus/editor-access.mjs` and `location-notification.mjs`.
 - **Schema changes**: additive fields/collections can go straight to production
   after a snapshot. Renames, removals, type or relation changes need a database
   dump, a paused build and a rehearsal. See
