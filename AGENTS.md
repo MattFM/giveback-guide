@@ -176,13 +176,14 @@ may render on demand.
 - **MCP user**: content only — read, create, update, drafts. No item deletes
   (junction rows are the exception, since that is how a relation is removed)
   and no schema changes.
-- **Editor role (Jade)**: four policies — studio access (comments,
-  notifications, saved layouts), listings (projects, stays and trips, including
-  delete), read-only taxonomies, and add/remove locations. Settings, blog,
-  Flows and taxonomy editing are absent rather than locked. A new location is
-  created without a parent or status, so it stays a draft until Matt places it
-  in the tree; a Flow notifies him when one is added. Codified in
-  `scripts/directus/editor-access.mjs` and `location-notification.mjs`.
+- **Editor role (Jade)**: four policies — studio access (comments, notifications,
+  saved layouts), listings (projects, stays and trips, including delete),
+  read-only taxonomies, and locations (add, edit and remove). Settings, blog,
+  Flows and taxonomy editing are absent rather than locked. `parent` and
+  `status` are withheld on locations, so a new place stays a draft until Matt
+  places it in the tree; a Flow notifies him, attributed to the editor who
+  added it. Codified in `scripts/directus/editor-access.mjs` and
+  `location-notification.mjs`.
 - **Schema changes**: additive fields/collections can go straight to production
   after a snapshot. Renames, removals, type or relation changes need a database
   dump, a paused build and a rehearsal. See

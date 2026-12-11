@@ -77,10 +77,11 @@ const operationOptions = {
   subject: "New location added",
   message:
     "{{$trigger.payload.name}} was added as a {{$trigger.payload.type}}. Set its parent, then publish it.",
-  // $trigger would run the insert as the editor, whose role has no create
-  // permission on directus_notifications, so the notification was silently
-  // dropped. $full writes it as the system instead; the sender shows as blank.
-  permissions: "$full",
+  // Runs as the editor who added the place, so the notification is attributed
+  // to them. This depends on the Editor role holding create on
+  // directus_notifications; without it the insert is refused and the flow
+  // fails silently.
+  permissions: "$trigger",
   collection: "locations",
   item: "{{$trigger.key}}",
 };

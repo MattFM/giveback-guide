@@ -15,9 +15,9 @@
  *                             relations silently fail.
  *   3. "Taxonomy read-only" — read on the five taxonomies so the relation
  *                             pickers work. They stay browse-only.
- *   4. "Locations: add and remove" — create and delete a location, without
- *                             parent, status or the derived path, so a new
- *                             place waits as a draft for the administrator.
+ *   4. "Locations editor" — add, edit and remove a location, without parent,
+ *                             status or the derived path, so a new place waits
+ *                             as a draft for the administrator.
  *
  * The role "Editor" is the lane a user is put in. This script does not create
  * the user; apply the role to the account in the Studio.
@@ -40,7 +40,8 @@ const ROLE_NAME = "Editor";
 const STUDIO_POLICY = "Studio app access";
 const LISTINGS_POLICY = "Listings editor";
 const TAXONOMY_POLICY = "Taxonomy read-only";
-const LOCATIONS_POLICY = "Locations: add and remove";
+const LOCATIONS_POLICY = "Locations editor";
+const LOCATIONS_POLICY_LEGACY = "Locations: add and remove";
 
 const LISTINGS = ["projects", "stays", "trips"];
 
@@ -248,9 +249,11 @@ await applyPermissionSet(studioPolicy, [
     action: "read",
     fields: ["id", "first_name", "last_name", "avatar", "title"],
   },
-  // The notification bell.
+  // The notification bell, and the new-location flow writes through it so the
+  // notification is attributed to the editor who added the place.
   { collection: "directus_notifications", action: "read" },
   { collection: "directus_notifications", action: "update" },
+  { collection: "directus_notifications", action: "create" },
   // Layouts and saved views; without these the Studio fails quietly on save.
   { collection: "directus_presets", action: "read" },
   {
@@ -312,20 +315,37 @@ await applyPermissionSet(
 );
 
 // ---------------------------------------------------------------------------
-// 4. Locations: add and remove
+// 4. Locations: add, edit and remove
 // ---------------------------------------------------------------------------
+
+// Rename in place if the earlier name is still there, so the role keeps one
+// policy instead of gaining a duplicate.
+const legacyPolicy = (
+  await api(
+    `/policies?limit=1&fields=id&filter=${encodeURIComponent(
+      JSON.stringify({ name: { _eq: LOCATIONS_POLICY_LEGACY } }),
+    )}`,
+  )
+).data?.[0];
+if (legacyPolicy) {
+  await api(`/policies/${legacyPolicy.id}`, {
+    method: "PATCH",
+    body: { name: LOCATIONS_POLICY },
+  });
+  log(`Policy: ${LOCATIONS_POLICY_LEGACY} renamed to ${LOCATIONS_POLICY}`);
+}
 
 log(`Policy: ${LOCATIONS_POLICY}`);
 const locationsPolicy = await ensurePolicy({
   name: LOCATIONS_POLICY,
   description:
-    "Add and remove locations. Parent, status and the derived path stay with the administrator, so a new place arrives as a draft with no place in the tree yet.",
+    "Add, edit and remove locations. Parent, status and the derived path stay with the administrator, so a new place arrives as a draft with no place in the tree yet.",
   appAccess: false,
   adminAccess: false,
 });
 
 // Where the place sits is a judgement call, and a published location gets a URL
-// immediately. Both stay with the administrator.
+// immediately. Both stay with the administrator, on create and on edit.
 const LOCATION_EXCLUDED = new Set([
   "id",
   "parent",
@@ -340,10 +360,11 @@ const locationFields = (await api("/fields/locations?limit=-1&fields=field")).da
 
 await applyPermissionSet(locationsPolicy, [
   { collection: "locations", action: "create", fields: locationFields },
+  { collection: "locations", action: "update", fields: locationFields },
   { collection: "locations", action: "delete" },
 ]);
 log(
-  `    create with ${locationFields.length} fields (parent, status and path excluded)`,
+  `    create and update with ${locationFields.length} fields (parent, status and path excluded)`,
 );
 
 // ---------------------------------------------------------------------------
