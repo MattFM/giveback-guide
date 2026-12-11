@@ -13,6 +13,11 @@
  *    this through an explicit `fields` list on the permission, so the list is
  *    generated from the live schema rather than typed by hand.
  *
+ * 3. The MCP user needs write access to the junctions, not just read. Directus
+ *    writes a many-to-many assignment through the junction collection, so with
+ *    read alone the item saves and the relations are silently dropped. It also
+ *    needs to read comments, which are a second channel the editors use.
+ *
  * Idempotent. Run after locations-schema.mjs and listings-schema.mjs.
  *
  * Usage: node --env-file=.env scripts/directus/stage4-permissions.mjs
@@ -36,12 +41,36 @@ const NEW_COLLECTIONS = [
   "stay_facilities",
   "stays_facilities",
   "blog_posts_locations",
-  // Trips was pulled forward from Stage 8, so its permissions live here too.
-  "trips",
+  // Trips was pulled forward from Stage 8, so its junction lives here too. The
+  // collection itself is handled with projects and stays below, where its
+  // editorial fields are hidden; listing it here too would rewrite its fields
+  // on every run.
   "trips_locations",
 ];
 
-const EDITABLE = ["locations", "stay_types", "stay_facilities", "trips"];
+const EDITABLE = ["locations", "stay_types", "stay_facilities"];
+
+// Edited with the editorial fields hidden, so their permissions carry an
+// explicit field list and are handled separately, once, after the rest.
+const FIELD_RESTRICTED = ["projects", "stays", "trips"];
+
+// Every relation the content collections write through, including the blog's.
+// Read is not enough: the junction row is created or removed on save.
+const JUNCTIONS = [
+  "blog_posts_authors",
+  "blog_posts_locations",
+  "blog_posts_related_projects",
+  "blog_posts_related_stays",
+  "blog_posts_tags",
+  "projects_impact_areas",
+  "projects_locations",
+  "projects_types",
+  "stays_facilities",
+  "stays_impact_areas",
+  "stays_locations",
+  "stays_types",
+  "trips_locations",
+];
 
 // Pre-existing gap found by the Stage 4 check: the MCP user could read the
 // projects→types junction but not the taxonomy itself.
@@ -109,14 +138,15 @@ for (const collection of NEW_COLLECTIONS) {
   await ensurePermission(buildPolicy, collection, "read");
 }
 
-for (const collection of ["projects", "stays", "trips"]) {
+for (const collection of FIELD_RESTRICTED) {
   const fields = await readableFields(collection);
   await ensurePermission(buildPolicy, collection, "read", fields);
   log(`    ${collection}: ${fields.length} readable fields (editorial fields hidden)`);
 }
 
 // ---------------------------------------------------------------------------
-// MCP user: content editing, no editorial fields, no deletes
+// MCP user: content editing, no editorial fields, no item deletes. Junction
+// rows are the exception: they are how a relation is added or removed.
 // ---------------------------------------------------------------------------
 
 log(`MCP user (${MCP_POLICY})`);
@@ -125,14 +155,28 @@ for (const collection of EDITABLE) {
   await ensurePermission(mcpPolicy, collection, "create");
   await ensurePermission(mcpPolicy, collection, "update");
 }
-for (const collection of NEW_COLLECTIONS.filter((name) => !EDITABLE.includes(name))) {
+for (const collection of NEW_COLLECTIONS.filter(
+  (name) =>
+    !EDITABLE.includes(name) &&
+    !FIELD_RESTRICTED.includes(name) &&
+    !JUNCTIONS.includes(name),
+)) {
   await ensurePermission(mcpPolicy, collection, "read");
 }
 for (const collection of MCP_READ_ONLY) {
   await ensurePermission(mcpPolicy, collection, "read");
 }
 
-for (const collection of ["projects", "stays", "trips"]) {
+for (const collection of JUNCTIONS) {
+  for (const action of ["read", "create", "update", "delete"]) {
+    await ensurePermission(mcpPolicy, collection, action);
+  }
+}
+
+// Comments are a second channel the editors use; the agent should see them.
+await ensurePermission(mcpPolicy, "directus_comments", "read");
+
+for (const collection of FIELD_RESTRICTED) {
   const fields = await readableFields(collection);
   for (const action of ["read", "create", "update"]) {
     await ensurePermission(mcpPolicy, collection, action, fields);
