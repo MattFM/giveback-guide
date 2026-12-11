@@ -77,7 +77,10 @@ const operationOptions = {
   subject: "New location added",
   message:
     "{{$trigger.payload.name}} was added as a {{$trigger.payload.type}}. Set its parent, then publish it.",
-  permissions: "$trigger",
+  // $trigger would run the insert as the editor, whose role has no create
+  // permission on directus_notifications, so the notification was silently
+  // dropped. $full writes it as the system instead; the sender shows as blank.
+  permissions: "$full",
   collection: "locations",
   item: "{{$trigger.key}}",
 };
