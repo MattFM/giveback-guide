@@ -15,7 +15,7 @@
  */
 
 import { api, collectionExists, fieldExists } from "./client.mjs";
-import { tags, rawGroup, str, text, integer, pk } from "./lib/fields.mjs";
+import { tags, rawGroup, groupTabs, str, text, integer, pk } from "./lib/fields.mjs";
 import { statusFieldMeta } from "./lib/status-colours.mjs";
 
 const log = (message) => console.log(message);
@@ -140,11 +140,11 @@ if (!(await collectionExists("trips"))) {
         },
         text("internal_notes", { group: "tab_internal" }),
         text("ai_notes", { group: "tab_internal" }),
-        rawGroup("tabs", -100),
         rawGroup("tab_content", 1, { group: "tabs" }),
         rawGroup("tab_relations", 2, { group: "tabs" }),
         rawGroup("tab_seo", 3, { group: "tabs" }),
         rawGroup("tab_internal", 4, { group: "tabs" }),
+        groupTabs(1),
       ],
     },
   });
@@ -159,6 +159,41 @@ for (const field of ["title", "slug", "status", "body", "image", "url", "instagr
 }
 await api("/fields/trips/seo", { method: "PATCH", body: { meta: { group: "tab_seo" } } });
 log("  tabs populated");
+
+// The tab container must carry the group-tabs interface. The first version of
+// this script created it as a raw group, which renders the four groups flat
+// instead of as tabs. Patching on every run keeps an existing collection right.
+await api("/fields/trips/tabs", {
+  method: "PATCH",
+  body: {
+    meta: {
+      interface: "group-tabs",
+      options: { fillWidth: true },
+      width: "full",
+      sort: 1,
+    },
+  },
+});
+log("  tab container set to group-tabs");
+
+// Labels, so the tabs read like the other collections rather than falling back
+// to the field name. The first version of this script set none of them.
+const TAB_LABELS = {
+  tabs: "Tabs",
+  tab_content: "Content",
+  tab_relations: "Taxonomy",
+  tab_seo: "SEO",
+  tab_internal: "Internal",
+};
+for (const [field, label] of Object.entries(TAB_LABELS)) {
+  await api(`/fields/trips/${field}`, {
+    method: "PATCH",
+    body: {
+      meta: { translations: [{ language: "en-GB", translation: label }] },
+    },
+  });
+}
+log("  tab labels set");
 
 // Status colours must be written on an existing collection too: the labels
 // display reads display_options.choices, which creation alone does not cover

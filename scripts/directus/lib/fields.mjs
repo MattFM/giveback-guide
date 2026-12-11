@@ -112,6 +112,23 @@ export const rawGroup = (field, sort, meta = {}) => ({
   schema: null,
 });
 
+/**
+ * The tab container. A `rawGroup` here renders the child groups flat instead of
+ * as tabs, which is silent and easy to miss.
+ */
+export const groupTabs = (sort = 1) => ({
+  field: "tabs",
+  type: "alias",
+  meta: {
+    interface: "group-tabs",
+    special: ["alias", "group", "no-data"],
+    options: { fillWidth: true },
+    width: "full",
+    sort,
+  },
+  schema: null,
+});
+
 /** A many-to-one integer column (the relation is created separately). */
 export const m2oColumn = (field, meta = {}) => ({
   field,
