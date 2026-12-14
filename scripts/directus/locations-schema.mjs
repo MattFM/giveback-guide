@@ -24,6 +24,7 @@ import {
   listO2M,
   m2oColumn,
   pk,
+  rawGroup,
   rich,
   seo,
   status,
@@ -121,7 +122,18 @@ await ensureCollection({
 
 // Self-relation for the hierarchy.
 log("  hierarchy");
-await ensureField("locations", m2oColumn("parent", { note: "Leave empty for a country" }));
+// The M2O dropdown needs a template or it renders 900+ unlabelled rows.
+await ensureField(
+  "locations",
+  m2oColumn("parent", {
+    note: "Leave empty for a country",
+    options: { template: "{{name}}" },
+  }),
+);
+await api("/fields/locations/parent", {
+  method: "PATCH",
+  body: { meta: { options: { template: "{{name}}" } } },
+});
 await ensureField("locations", listO2M("children", "{{name}}"));
 
 const relations = await api("/relations?limit=-1&fields=collection,field");
@@ -232,3 +244,67 @@ await api("/fields/locations/full_path", {
   body: { meta: { hidden: true, readonly: true } },
 });
 log("  full_path hidden in the Studio");
+
+// ---- layout: Content / Relations / SEO -------------------------------------
+
+// The top-level `tabs` field must use the group-tabs interface; anything else
+// renders as a single collapsible block rather than a tab bar.
+await ensureField("locations", {
+  field: "tabs",
+  type: "alias",
+  meta: {
+    special: ["alias", "group", "no-data"],
+    interface: "group-tabs",
+    sort: -100,
+    hidden: false,
+  },
+  schema: null,
+});
+
+for (const [field, sort] of [
+  ["tab_content", 1],
+  ["tab_relations", 2],
+  ["tab_seo", 3],
+]) {
+  await ensureField("locations", rawGroup(field, sort, { group: "tabs" }));
+  await api(`/fields/locations/${field}`, { method: "PATCH", body: { meta: { group: "tabs", sort } } });
+}
+
+const CONTENT_FIELDS = [
+  "name",
+  "slug",
+  "status",
+  "type",
+  "country_code",
+  "iso_3166_2",
+  "aliases",
+  "latitude",
+  "longitude",
+  "intro",
+  "image",
+  "featured",
+  "wikidata_id",
+];
+
+for (const [index, field] of CONTENT_FIELDS.entries()) {
+  await api(`/fields/locations/${field}`, {
+    method: "PATCH",
+    body: { meta: { group: "tab_content", sort: index + 1 } },
+  });
+}
+
+for (const [field, sort] of [
+  ["parent", 1],
+  ["children", 2],
+]) {
+  await api(`/fields/locations/${field}`, {
+    method: "PATCH",
+    body: { meta: { group: "tab_relations", sort } },
+  });
+}
+
+await api("/fields/locations/seo", {
+  method: "PATCH",
+  body: { meta: { group: "tab_seo", sort: 1 } },
+});
+log("  tabs: content / relations / seo");

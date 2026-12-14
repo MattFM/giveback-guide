@@ -34,6 +34,43 @@ interface TitleOptions {
     alwaysBrand?: boolean;
 }
 
+/** The Directus SEO plugin payload, as far as the site consumes it. */
+export interface SeoValues {
+    title?: string | null;
+    meta_description?: string | null;
+}
+
+/**
+ * Use an editor's SEO title only when it is a genuine override.
+ *
+ * The content migration copied every listing's title into `seo.title`, so most
+ * rows hold a duplicate rather than a decision. Treating those as overrides
+ * would rewrite every page title at once. Comparing against the record's own
+ * title means only values someone actually changed take effect.
+ */
+export function resolveSeoTitle({
+    generated,
+    seo,
+    ownTitle,
+}: {
+    generated: string;
+    seo: SeoValues | null | undefined;
+    ownTitle: string;
+}): string {
+    const candidate = normalise(seo?.title ?? "");
+    if (!candidate) return generated;
+    if (candidate.toLowerCase() === normalise(ownTitle).toLowerCase()) return generated;
+    return candidate;
+}
+
+/** Use the authored description when there is one, otherwise the generated sentence. */
+export function resolveSeoDescription(
+    generated: string,
+    seo: SeoValues | null | undefined,
+): string {
+    return normalise(seo?.meta_description ?? "") || generated;
+}
+
 /** Collapse runs of whitespace, which Notion titles sometimes carry. */
 function normalise(value: string): string {
     return value.trim().replace(/\s+/g, " ");

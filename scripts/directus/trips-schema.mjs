@@ -135,7 +135,21 @@ if (!(await collectionExists("trips"))) {
         {
           field: "seo",
           type: "json",
-          meta: { interface: "seo-interface", options: {}, width: "full" },
+          meta: {
+            interface: "seo-interface",
+            width: "full",
+            options: {
+              titleTemplate: "{{title}}",
+              descriptionTemplate: "{{body}}",
+              showFocusKeyphrase: true,
+              slugField: "slug",
+              contentFields: ["body"],
+              showSearchControls: true,
+              showSitemap: true,
+              defaultChangeFrequency: "weekly",
+              defaultPriority: "0.5",
+            },
+          },
           schema: {},
         },
         text("internal_notes", { group: "tab_internal" }),
@@ -200,7 +214,10 @@ log("  tab labels set");
 // when the collection already exists.
 await api("/fields/trips/status", {
   method: "PATCH",
-  body: { meta: statusFieldMeta(TRIP_STATUSES, { allowNone: true }) },
+  body: {
+    meta: statusFieldMeta(TRIP_STATUSES, { allowNone: true }),
+    schema: { default_value: "Incomplete" },
+  },
 });
 log("  status colours set");
 

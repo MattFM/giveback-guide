@@ -19,6 +19,7 @@ import ProjectCard from "../../components/content/ProjectCard.astro";
 import StayCard from "../../components/content/StayCard.astro";
 import Pagination from "../../components/ui/Pagination.astro";
 import { findPostsForPlace } from "../../utils/related";
+import { resolveSeoDescription, resolveSeoTitle } from "../../utils/seo";
 import { getBuiltLocationPaths, getLocationCounts } from "../../lib/location-hubs";
 
 export async function getStaticPaths() {
@@ -112,16 +113,32 @@ const crumbs = [
   ...(props.mode === "list" ? [{ label: props.kind === "project" ? "Projects" : "Stays" }] : []),
 ];
 
-const title =
+const generatedTitle =
   props.mode === "list"
     ? `${props.kind === "project" ? "Projects" : "Stays"} in ${placeTitle}${props.currentPage > 1 ? ` (page ${props.currentPage})` : ""} | Give Back Guide`
     : `${placeTitle} — Projects and Stays | Give Back Guide`;
 
-const description =
+const generatedDescription =
   props.mode === "list"
     ? `${props.total} ${props.kind === "project" ? "projects" : "places to stay"} in ${placeTitle} that support the local community.`
     : props.location.intro?.replace(/<[^>]+>/g, " ").trim().slice(0, 155) ||
       `${props.projectCount} projects and ${props.stayCount} places to stay in ${placeTitle}.`;
+
+// The SEO field belongs to the place, not to each of its pages, so it applies to
+// the overview only; the per-type lists fall back to generated copy.
+const title =
+  props.mode === "overview"
+    ? resolveSeoTitle({
+        generated: generatedTitle,
+        seo: props.location.seo,
+        ownTitle: props.location.name,
+      })
+    : generatedTitle;
+
+const description =
+  props.mode === "overview"
+    ? resolveSeoDescription(generatedDescription, props.location.seo)
+    : generatedDescription;
 
 const posts = props.mode === "overview" ? await findPostsForPlace([props.location.name]) : [];
 ---

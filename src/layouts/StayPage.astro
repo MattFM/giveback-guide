@@ -14,15 +14,26 @@ import TextAd from "../components/features/ads/TextAd.astro";
 import Breadcrumbs from "../components/layout/Breadcrumbs.astro";
 import StockPhotoNotice from "../components/content/StockPhotoNotice.astro";
 import { getAllSearchTerms } from "../data/country-aliases";
-import { DESCRIPTION_MAX, buildTitle } from "../utils/seo";
+import {
+    DESCRIPTION_MAX,
+    buildTitle,
+    resolveSeoDescription,
+    resolveSeoTitle,
+} from "../utils/seo";
 import { parseCountryList } from "../lib/card-rendering";
 import { itemPageSchema } from "../utils/schema";
 
 type Props = CollectionEntry<"stays">["data"];
 
 const properties = Astro.props as any;
-const title = buildTitle(properties.title || "Default Title", {
+const generatedTitle = buildTitle(properties.title || "Default Title", {
     alwaysBrand: true,
+});
+// An editor's SEO title wins only when it differs from the listing's own title.
+const title = resolveSeoTitle({
+    generated: generatedTitle,
+    seo: properties.seo,
+    ownTitle: properties.title ?? "",
 });
 const image = properties.image || "/giveback-guide-placeholder.jpg"; // Fallback image
 
@@ -39,7 +50,10 @@ const descriptionSuffix =
     descriptionSuffixes.find(
         (suffix) => baseDescription.length + suffix.length <= DESCRIPTION_MAX,
     ) ?? "";
-const description = baseDescription + descriptionSuffix;
+const description = resolveSeoDescription(
+    baseDescription + descriptionSuffix,
+    properties.seo,
+);
 
 // A directory page, not the property's own page. The subject carries the
 // property's official URL; the page keeps the Give Back Guide canonical URL.

@@ -249,7 +249,13 @@ for (const field of ["reference", "notion_id"]) {
   await patchField("projects", field, { meta: { readonly: true } });
 }
 
-await patchField("projects", "status", { meta: statusFieldMeta(PROJECT_STATUSES) });
+// New listings start as Incomplete: the editorial workflow treats a row as
+// unfinished until someone has checked it. "draft" was the pilot default and is
+// not even one of the options.
+await patchField("projects", "status", {
+  meta: statusFieldMeta(PROJECT_STATUSES),
+  schema: { default_value: "Incomplete" },
+});
 log("    status choices set to the 10 Notion values");
 
 // ---------------------------------------------------------------------------
@@ -362,7 +368,10 @@ for (const field of ["reference", "notion_id"]) {
   await patchField("stays", field, { meta: { readonly: true } });
 }
 
-await patchField("stays", "status", { meta: statusFieldMeta(STAY_STATUSES) });
+await patchField("stays", "status", {
+  meta: statusFieldMeta(STAY_STATUSES),
+  schema: { default_value: "Incomplete" },
+});
 log("    status choices set to the 8 Notion values");
 
 // ---------------------------------------------------------------------------
