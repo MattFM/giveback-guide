@@ -12,6 +12,8 @@ type ItemIndexEntry = {
   url: string;
   image?: string | null;
   location?: string | null;
+  /** Kept so saved lists still resolve listings that have since closed. */
+  closed?: boolean;
 };
 
 /**
@@ -24,14 +26,16 @@ type ItemIndexEntry = {
  *   slug        the old pre-reference form
  */
 export async function GET() {
-  const [projects, stays] = await Promise.all([
+  const [projects, stays, closedProjects, closedStays] = await Promise.all([
     getCollection('projects'),
     getCollection('stays'),
+    getCollection('closedProjects'),
+    getCollection('closedStays'),
   ]);
 
   const items: ItemIndexEntry[] = [];
 
-  for (const project of projects) {
+  for (const project of [...projects, ...closedProjects]) {
     const data = project.data;
     const slug = String(data.slug ?? '').trim();
     if (!slug) continue;
@@ -50,10 +54,11 @@ export async function GET() {
       url: `/projects/${slug}`,
       image: data.image || null,
       location,
+      ...(data.status === 'Closed' ? { closed: true } : {}),
     });
   }
 
-  for (const stay of stays) {
+  for (const stay of [...stays, ...closedStays]) {
     const data = stay.data;
     const slug = String(data.slug ?? '').trim();
     if (!slug) continue;
@@ -72,6 +77,7 @@ export async function GET() {
       url: `/stays/${slug}`,
       image: data.image || data.image2 || data.image3 || null,
       location,
+      ...(data.status === 'Closed' ? { closed: true } : {}),
     });
   }
 

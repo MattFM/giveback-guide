@@ -23,12 +23,16 @@ import {
 import { parseCountryList } from "../lib/card-rendering";
 import { itemPageSchema } from "../utils/schema";
 
-type Props = CollectionEntry<"stays">["data"];
+type Props =
+    | CollectionEntry<"stays">["data"]
+    | CollectionEntry<"closedStays">["data"];
 
 const properties = Astro.props as any;
-const generatedTitle = buildTitle(properties.title || "Default Title", {
-    alwaysBrand: true,
-});
+const isClosed = properties.status === "Closed";
+const generatedTitle = buildTitle(
+    `${properties.title || "Default Title"}${isClosed ? " (Closed)" : ""}`,
+    { alwaysBrand: true },
+);
 // An editor's SEO title wins only when it differs from the listing's own title.
 const title = resolveSeoTitle({
     generated: generatedTitle,
@@ -41,15 +45,20 @@ const localeString = properties.locale || "";
 
 // Generate the description. The suffix fills a short SERP snippet, but is
 // dropped when it would spill past the point where Google truncates.
-const baseDescription = `Give back to the local community in ${localeString} by engaging with ${properties.name} on your next trip.`;
+const baseDescription = isClosed
+    ? `This stay is now closed. ${properties.name} is no longer accepting guests${
+          localeString ? ` in ${localeString}` : ""
+      }; this page is kept as a historical record.`
+    : `Give back to the local community in ${localeString} by engaging with ${properties.name} on your next trip.`;
 const descriptionSuffixes = [
     " See what they do and how you can visit.",
     " See how to visit.",
 ];
-const descriptionSuffix =
-    descriptionSuffixes.find(
-        (suffix) => baseDescription.length + suffix.length <= DESCRIPTION_MAX,
-    ) ?? "";
+const descriptionSuffix = isClosed
+    ? ""
+    : (descriptionSuffixes.find(
+          (suffix) => baseDescription.length + suffix.length <= DESCRIPTION_MAX,
+      ) ?? "");
 const description = resolveSeoDescription(
     baseDescription + descriptionSuffix,
     properties.seo,
@@ -57,14 +66,19 @@ const description = resolveSeoDescription(
 
 // A directory page, not the property's own page. The subject carries the
 // property's official URL; the page keeps the Give Back Guide canonical URL.
+// Closed listings omit outbound signals that may now be dead.
 const site = Astro.site ?? new URL("https://giveback.guide");
 const countryString = Array.isArray(properties.country)
     ? properties.country.join(", ")
     : properties.country || "";
-const officialUrl = properties.url ?? properties.otherUrl ?? undefined;
-const sameAs = [properties.url, properties.otherUrl].filter(
-    (value): value is string => Boolean(value),
-);
+const officialUrl = isClosed
+    ? undefined
+    : (properties.url ?? properties.otherUrl ?? undefined);
+const sameAs = isClosed
+    ? []
+    : [properties.url, properties.otherUrl].filter(
+          (value): value is string => Boolean(value),
+      );
 const schemaImages = [
     properties.image,
     properties.image2,
@@ -89,6 +103,7 @@ const schema = itemPageSchema({
             schemaImages.length > 0
                 ? schemaImages.map((src) => new URL(src, site).href)
                 : new URL(image, site).href,
+        ...(isClosed ? { disambiguatingDescription: "Permanently closed" } : {}),
         ...(officialUrl ? { url: officialUrl } : {}),
         ...(sameAs.length > 0 ? { sameAs } : {}),
         ...(Object.keys(address).length > 0
@@ -107,7 +122,9 @@ const schema = itemPageSchema({
 });
 
 const allStays = await getCollection("stays");
-const actionId = String(properties.reference ?? properties.slug ?? "").trim();
+const actionId = isClosed
+    ? ""
+    : String(properties.reference ?? properties.slug ?? "").trim();
 
 // Pick up to 3 related stays: matching by locale wins over matching by
 // country. Build O(1) lookup sets for the current stay's locales / countries
@@ -159,7 +176,13 @@ if (images.length === 0) {
 }
 ---
 
-<MainLayout title={title} description={description} image={image} schema={schema}>
+<MainLayout
+    title={title}
+    description={description}
+    image={image}
+    schema={schema}
+    pagefindIgnore={isClosed}
+>
     <div class="bg-white dark:bg-gray-900">
         <div
             class="mx-auto max-w-screen-xl grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-8 px-0 lg:px-6"
@@ -176,6 +199,25 @@ if (images.length === 0) {
                         ]}
                     />
                 </section>
+
+                <!-- Closed notice -->
+                {
+                    isClosed && (
+                        <section class="px-4 pt-2">
+                            <div
+                                role="note"
+                                class="rounded-lg border border-amber-300 bg-amber-50 p-4 dark:border-amber-700 dark:bg-amber-950/40"
+                            >
+                                <p class="text-sm leading-relaxed text-amber-900 dark:text-amber-100">
+                                    <strong>This stay is closed.</strong> It is no
+                                    longer accepting guests, so we are not
+                                    suggesting it as somewhere to stay. We keep
+                                    this page as a record of what it offered.
+                                </p>
+                            </div>
+                        </section>
+                    )
+                }
 
                 <!-- Featured Image -->
                 <section class="py-6 px-4">
@@ -197,7 +239,7 @@ if (images.length === 0) {
                         stayName={properties.name}
                         types={properties.types}
                         locations={properties.locations}
-                        verificationStatus={properties.verified}
+                        verificationStatus={isClosed ? null : properties.verified}
                         isFree={false}
                     >
                         <h1
@@ -212,7 +254,7 @@ if (images.length === 0) {
 
                 <!-- Action Bar (mobile/tablet only) -->
                 {
-                    actionId && (
+                    !isClosed && actionId && (
                         <section class="py-6 px-4 lg:hidden">
                             <ActionBar
                                 itemType="stay"
@@ -393,7 +435,7 @@ if (images.length === 0) {
                         </h2>
                         <article
                             class="prose prose-sm sm:prose-base lg:prose-lg max-w-none prose-teal dark:prose-invert"
-                            data-pagefind-body
+                            data-pagefind-body={isClosed ? undefined : ""}
                             data-pagefind-filter="type:stay"
                         >
                             <div set:html={properties.html} />
@@ -476,9 +518,13 @@ if (images.length === 0) {
                 </section>
 
                 <!-- Sponsored placement -->
-                <section class="pt-3 pb-3 px-4">
-                    <TextAd slot="listing" />
-                </section>
+                {
+                    !isClosed && (
+                        <section class="pt-3 pb-3 px-4">
+                            <TextAd slot="listing" />
+                        </section>
+                    )
+                }
 
                 <!-- Stock Photo Notice -->
                 {
@@ -490,21 +536,31 @@ if (images.length === 0) {
                 }
 
                 <!-- Verification Section -->
-                <section class="pt-3 pb-3 px-4">
-                    <VerificationBox
-                        verificationStatus={properties.verified}
-                        testimonial={properties.review}
-                    />
-                </section>
+                {
+                    !isClosed && (
+                        <section class="pt-3 pb-3 px-4">
+                            <VerificationBox
+                                verificationStatus={properties.verified}
+                                testimonial={properties.review}
+                            />
+                        </section>
+                    )
+                }
 
                 <!-- Support CTA (mobile/tablet only) -->
-                <section class="pt-3 pb-6 px-4 lg:hidden">
-                    <SupportCTA />
-                </section>
+                {
+                    !isClosed && (
+                        <section class="pt-3 pb-6 px-4 lg:hidden">
+                            <SupportCTA />
+                        </section>
+                    )
+                }
 
                 <!-- Verify/Report Buttons -->
-                <section class="pt-6 pb-8 px-4">
-                    <div class="flex justify-center items-center gap-3">
+                {
+                    !isClosed && (
+                        <section class="pt-6 pb-8 px-4">
+                            <div class="flex justify-center items-center gap-3">
                         <a
                             href="/verify"
                             class="inline-flex items-center gap-2 text-sm font-medium text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white transition-colors border border-gray-200 rounded-lg px-3 py-2 hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-800"
@@ -545,8 +601,10 @@ if (images.length === 0) {
                             </svg>
                             Report a problem
                         </a>
-                    </div>
-                </section>
+                            </div>
+                        </section>
+                    )
+                }
             </main>
 
             <!-- Aside column (desktop only) -->
@@ -554,7 +612,7 @@ if (images.length === 0) {
                 <div class="sticky top-24 space-y-6 pb-24">
                     <!-- Action Bar (sticky in sidebar) -->
                     {
-                        actionId && (
+                        !isClosed && actionId && (
                             <ActionBar
                                 itemType="stay"
                                 itemId={actionId}
@@ -618,13 +676,15 @@ if (images.length === 0) {
                     }
 
                     <!-- Support CTA (desktop only) -->
-                    <SupportCTA />
+                    {!isClosed && <SupportCTA />}
                 </div>
             </aside>
         </div>
     </div>
     <!-- Related Projects -->
-    <section class="py-10 px-4 bg-gray-50 dark:bg-gray-900">
+    {
+        !isClosed && (
+            <section class="py-10 px-4 bg-gray-50 dark:bg-gray-900">
         <div class="mx-auto w-full max-w-screen-xl">
             <h2
                 class="mb-6 text-2xl font-bold tracking-tight text-gray-900 dark:text-white"
@@ -651,7 +711,9 @@ if (images.length === 0) {
                 }
             </div>
         </div>
-    </section>
+            </section>
+        )
+    }
 
-    <SkimlinksScript />
+    {!isClosed && <SkimlinksScript />}
 </MainLayout>

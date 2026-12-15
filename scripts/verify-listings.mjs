@@ -72,6 +72,7 @@ function normalise(href) {
 }
 
 const items = JSON.parse(readFileSync(ITEMS, "utf8")).items;
+const closedCount = items.filter((item) => item.closed).length;
 const files = htmlFiles(DIST);
 
 const pages = new Set();
@@ -105,9 +106,11 @@ for (const item of items) {
         problems.push(`${item.type} ${item.slug}: slug contains whitespace or an escape`);
     }
     if (!pages.has(url)) {
-        problems.push(`${url}: published listing has no page`);
+        problems.push(`${url}: listing has no page`);
     }
-    if (!hubLinks.has(url)) {
+    // Closed listings keep a historical page but are deliberately standalone:
+    // no hub lists them, so they are exempt from the crawl-path rule.
+    if (!item.closed && !hubLinks.has(url)) {
         problems.push(`${url}: no hub page links to this listing`);
     }
 
@@ -121,7 +124,7 @@ for (const item of items) {
 }
 
 console.log(
-    `Listing guard — ${items.length} published listings across ${files.length} built pages`,
+    `Listing guard — ${items.length} listings (${items.length - closedCount} active, ${closedCount} closed) across ${files.length} built pages`,
 );
 console.log(`Hub pages checked for links: ${hubCount}`);
 console.log(`Listings with no page: ${problems.filter((p) => p.includes("has no page")).length}`);

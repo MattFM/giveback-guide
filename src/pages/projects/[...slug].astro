@@ -3,13 +3,30 @@ import { type CollectionEntry, getCollection } from 'astro:content';
 import ProjectPage from '../../layouts/ProjectPage.astro';
 
 export async function getStaticPaths() {
-	const projects = await getCollection('projects');
-	return projects.map((project) => ({
+	const [projects, closedProjects] = await Promise.all([
+		getCollection('projects'),
+		getCollection('closedProjects'),
+	]);
+
+	const seen = new Map<string, string>();
+	for (const project of [...projects, ...closedProjects]) {
+		const slug = project.data.slug;
+		if (!slug) continue;
+		const previous = seen.get(slug);
+		if (previous) {
+			throw new Error(
+				`Duplicate project slug "${slug}" across ${previous} and ${project.data.status}.`,
+			);
+		}
+		seen.set(slug, project.data.status);
+	}
+
+	return [...projects, ...closedProjects].map((project) => ({
 		params: { slug: project.data.slug },
 		props: project,
 	}));
 }
-type Props = CollectionEntry<'projects'>;
+type Props = CollectionEntry<'projects'> | CollectionEntry<'closedProjects'>;
 
 const project = Astro.props;
 ---

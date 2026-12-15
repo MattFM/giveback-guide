@@ -3,13 +3,30 @@ import { type CollectionEntry, getCollection } from 'astro:content';
 import StayPage from '../../layouts/StayPage.astro';
 
 export async function getStaticPaths() {
-	const stays = await getCollection('stays');
-	return stays.map((stay) => ({
+	const [stays, closedStays] = await Promise.all([
+		getCollection('stays'),
+		getCollection('closedStays'),
+	]);
+
+	const seen = new Map<string, string>();
+	for (const stay of [...stays, ...closedStays]) {
+		const slug = stay.data.slug;
+		if (!slug) continue;
+		const previous = seen.get(slug);
+		if (previous) {
+			throw new Error(
+				`Duplicate stay slug "${slug}" across ${previous} and ${stay.data.status}.`,
+			);
+		}
+		seen.set(slug, stay.data.status);
+	}
+
+	return [...stays, ...closedStays].map((stay) => ({
 		params: { slug: stay.data.slug },
 		props: stay,
 	}));
 }
-type Props = CollectionEntry<'stays'>;
+type Props = CollectionEntry<'stays'> | CollectionEntry<'closedStays'>;
 
 const stay = Astro.props;
 ---

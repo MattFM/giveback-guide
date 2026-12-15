@@ -363,6 +363,7 @@ import AccountBreadcrumb from "@/components/account/AccountBreadcrumb.astro";
     url: string;
     image?: string | null;
     location?: string | null;
+    closed?: boolean;
   }
 
   interface EnrichedItem {
@@ -374,6 +375,7 @@ import AccountBreadcrumb from "@/components/account/AccountBreadcrumb.astro";
     url: string;
     image?: string | null;
     location?: string | null;
+    closed: boolean;
     visited: boolean;
   }
 
@@ -568,6 +570,9 @@ import AccountBreadcrumb from "@/components/account/AccountBreadcrumb.astro";
       ? `<img src="${escapeHtml(item.image)}" alt="${safeTitle}" loading="lazy" class="size-14 sm:size-16 rounded object-cover" />`
       : `<div class="size-14 sm:size-16 rounded bg-muted flex items-center justify-center text-xs text-muted-foreground">No image</div>`;
     const typeTag = item.item_type === "stay" ? "Stay" : "Project";
+    const closedTag = item.closed
+      ? `<span class="inline-flex items-center rounded-sm bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-900 dark:bg-amber-950/50 dark:text-amber-100">Closed</span>`
+      : "";
     const visitedState = item.visited ? "checked" : "unchecked";
     const visitedLabel = item.visited ? "Visited" : "Mark visited";
     const location = item.location
@@ -587,6 +592,7 @@ import AccountBreadcrumb from "@/components/account/AccountBreadcrumb.astro";
             <span class="block font-medium hover:underline line-clamp-2 text-sm">${safeTitle}</span>
             <div class="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
               <span class="inline-flex items-center rounded-sm bg-secondary px-2 py-0.5 text-xs font-medium text-secondary-foreground">${typeTag}</span>
+              ${closedTag}
               ${location}
             </div>
           </div>
@@ -1116,6 +1122,7 @@ import AccountBreadcrumb from "@/components/account/AccountBreadcrumb.astro";
           url: meta?.url ?? "#",
           image: meta?.image ?? null,
           location: meta?.location ?? null,
+          closed: Boolean(meta?.closed),
           visited: key in statuses ? !!statuses[key].is_completed : false,
         };
       });

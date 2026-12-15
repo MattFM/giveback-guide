@@ -177,11 +177,19 @@ async function writeSnapshot(file: string, rows: unknown): Promise<void> {
   await writeFile(file, JSON.stringify(rows));
 }
 
-export function directusCollectionLoader(collection: CollectionKey): Loader {
+type ListingMode = "active" | "closed";
+
+export function directusCollectionLoader(
+  collection: CollectionKey,
+  mode: ListingMode = "active",
+): Loader {
+  const closed = mode === "closed";
+  const label = closed ? `${collection}-closed` : collection;
+
   return {
-    name: `directus-${collection}`,
+    name: `directus-${label}`,
     async load({ store, logger, parseData, generateDigest }) {
-      const cacheFile = path.join(CACHE_DIR, `${collection}.json`);
+      const cacheFile = path.join(CACHE_DIR, `${label}.json`);
       const config = CONFIG[collection];
 
       const locations = await getLocations();
@@ -191,7 +199,11 @@ export function directusCollectionLoader(collection: CollectionKey): Loader {
       try {
         rows = (await directus.request(
           readItems(collection, {
-            filter: { status: { _eq: "Published" } },
+            // Every Closed row keeps a historical page, including rows whose
+            // `published_at` was never stamped.
+            filter: closed
+              ? { status: { _eq: "Closed" } }
+              : { status: { _eq: "Published" } },
             sort: ["-published_at"],
             limit: -1,
             fields: config.fields as never,
@@ -200,16 +212,22 @@ export function directusCollectionLoader(collection: CollectionKey): Loader {
         await writeSnapshot(cacheFile, rows);
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
-        logger.error(`Directus ${collection} fetch failed: ${message}`);
+        logger.error(`Directus ${label} fetch failed: ${message}`);
         const snapshot = await readSnapshot<Row>(cacheFile);
         if (!snapshot) throw error;
-        logger.warn(`Directus unavailable; using the cached ${collection} snapshot.`);
+        logger.warn(`Directus unavailable; using the cached ${label} snapshot.`);
         rows = snapshot;
       }
 
       // The junction read is the silent-failure trap: without permission on the
       // junction collections Directus omits the relation rather than erroring.
-      if (rows.length > 0 && !rows.some((row) => Array.isArray(row.locations) && row.locations.length > 0)) {
+      // Closed listings may predate the location migration, so only the active
+      // collections fail the build on a missing relation.
+      if (
+        !closed &&
+        rows.length > 0 &&
+        !rows.some((row) => Array.isArray(row.locations) && row.locations.length > 0)
+      ) {
         throw new Error(
           `Directus returned no locations for any ${collection}. Check the build token's read access to the junction collections.`,
         );

@@ -18,6 +18,8 @@ interface Props {
     published?: Date;
     modified?: Date;
     schema?: SchemaNode | SchemaNode[];
+    /** Keep the whole page out of the Pagefind on-site search index. */
+    pagefindIgnore?: boolean;
 }
 
 const {
@@ -32,6 +34,7 @@ const {
     published,
     modified,
     schema,
+    pagefindIgnore = false,
 } = Astro.props;
 ---
 
@@ -40,7 +43,7 @@ const {
     <head>
         <BaseHead title={title} description={description} image={image} noindex={noindex} robots={robots} ogType={ogType} published={published} modified={modified} schema={schema} />
     </head>
-    <body>
+    <body data-pagefind-ignore={pagefindIgnore ? "" : undefined}>
         <a
             href="#main-content"
             class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-md focus:bg-card focus:text-card-foreground focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-ring"

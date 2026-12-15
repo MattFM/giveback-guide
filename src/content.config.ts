@@ -110,52 +110,71 @@ const listingBase = {
   seo: seoSchema,
 };
 
+const projectSchema = z.object({
+  ...listingBase,
+  name: z.string().nullable().default(null),
+  url: z.string().nullable().default(null),
+  mapsUrl: z.string().nullable().default(null),
+  instagramUrl: z.string().nullable().default(null),
+  gygUrl: z.string().nullable().default(null),
+  viatorUrl: z.string().nullable().default(null),
+  klookUrl: z.string().nullable().default(null),
+  image: z.string().nullable().default(null),
+  imageSource: z.array(z.string()).default([]),
+  free: z.boolean().default(false),
+  getInvolved: z.string().nullable().default(null),
+  review: z.string().nullable().default(null),
+  verified: z.string().nullable().default(null),
+  organisation: z.string().nullable().default(null),
+  types: z.array(z.string()).default([]),
+  impactAreas: z.array(z.string()).default([]),
+});
+
+const staySchema = z.object({
+  ...listingBase,
+  name: z.string().nullable().default(null),
+  url: z.string().nullable().default(null),
+  otherUrl: z.string().nullable().default(null),
+  bookingUrl: z.string().nullable().default(null),
+  hotelsUrl: z.string().nullable().default(null),
+  agodaUrl: z.string().nullable().default(null),
+  mapsUrl: z.string().nullable().default(null),
+  instagramUrl: z.string().nullable().default(null),
+  image: z.string().nullable().default(null),
+  image2: z.string().nullable().default(null),
+  image3: z.string().nullable().default(null),
+  imageSource: z.array(z.string()).default([]),
+  stockPhoto: z.boolean().default(false),
+  review: z.string().nullable().default(null),
+  verified: z.string().nullable().default(null),
+  types: z.array(z.string()).default([]),
+  impactAreas: z.array(z.string()).default([]),
+  facilities: z.array(z.string()).default([]),
+});
+
 const projects = defineCollection({
   loader: directusCollectionLoader("projects"),
-  schema: z.object({
-    ...listingBase,
-    name: z.string().nullable().default(null),
-    url: z.string().nullable().default(null),
-    mapsUrl: z.string().nullable().default(null),
-    instagramUrl: z.string().nullable().default(null),
-    gygUrl: z.string().nullable().default(null),
-    viatorUrl: z.string().nullable().default(null),
-    klookUrl: z.string().nullable().default(null),
-    image: z.string().nullable().default(null),
-    imageSource: z.array(z.string()).default([]),
-    free: z.boolean().default(false),
-    getInvolved: z.string().nullable().default(null),
-    review: z.string().nullable().default(null),
-    verified: z.string().nullable().default(null),
-    organisation: z.string().nullable().default(null),
-    types: z.array(z.string()).default([]),
-    impactAreas: z.array(z.string()).default([]),
-  }),
+  schema: projectSchema,
 });
 
 const stays = defineCollection({
   loader: directusCollectionLoader("stays"),
-  schema: z.object({
-    ...listingBase,
-    name: z.string().nullable().default(null),
-    url: z.string().nullable().default(null),
-    otherUrl: z.string().nullable().default(null),
-    bookingUrl: z.string().nullable().default(null),
-    hotelsUrl: z.string().nullable().default(null),
-    agodaUrl: z.string().nullable().default(null),
-    mapsUrl: z.string().nullable().default(null),
-    instagramUrl: z.string().nullable().default(null),
-    image: z.string().nullable().default(null),
-    image2: z.string().nullable().default(null),
-    image3: z.string().nullable().default(null),
-    imageSource: z.array(z.string()).default([]),
-    stockPhoto: z.boolean().default(false),
-    review: z.string().nullable().default(null),
-    verified: z.string().nullable().default(null),
-    types: z.array(z.string()).default([]),
-    impactAreas: z.array(z.string()).default([]),
-    facilities: z.array(z.string()).default([]),
-  }),
+  schema: staySchema,
+});
+
+/**
+ * Listings marked Closed. They keep their pages as a historical record, but are
+ * kept out of the active collections so hubs, search, related listings and
+ * feeds cannot pick them up by accident.
+ */
+const closedProjects = defineCollection({
+  loader: directusCollectionLoader("projects", "closed"),
+  schema: projectSchema,
+});
+
+const closedStays = defineCollection({
+  loader: directusCollectionLoader("stays", "closed"),
+  schema: staySchema,
 });
 
 const trips = defineCollection({
@@ -189,4 +208,12 @@ const locations = defineCollection({
   }),
 });
 
-export const collections = { blog, projects, stays, trips, locations };
+export const collections = {
+  blog,
+  projects,
+  stays,
+  trips,
+  locations,
+  closedProjects,
+  closedStays,
+};
